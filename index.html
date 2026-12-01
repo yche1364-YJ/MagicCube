@@ -114,6 +114,13 @@
   @keyframes bankblink{50%{background:#ffd166;box-shadow:0 0 18px #ffd166;color:#312407}}
   @media (max-width:560px){#help{font-size:11px;max-width:175px;padding:7px 10px}#help b{font-size:13px}.ctl{display:none}}
 
+  body.house-view #help,body.house-view #side,body.house-view #inv,body.house-view #bar,body.house-view #gest,body.house-view #demoQuick,body.house-view #toast:empty,body.house-view #devlink,body.house-view #cs-open,body.house-view #charsel,body.house-view #title,body.house-view #playroomBg{display:none!important}
+  body.house-view{background:radial-gradient(circle at 50% 40%,#fbf6ea,#e6dcc6)}
+  #houseUI{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:30;background:rgba(251,246,234,.95);border:1.5px solid #e2d6bd;border-radius:999px;padding:8px 16px;font:600 13px -apple-system,'Segoe UI',sans-serif;color:#4a3d2f;box-shadow:0 6px 18px rgba(107,90,69,.14);white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}
+  #houseUI b{color:#b9561f;letter-spacing:.06em}#houseUI button{margin-left:8px;border:1.5px solid #e2d6bd;background:#fff;border-radius:999px;padding:3px 10px;font:700 12px -apple-system,sans-serif;color:#4a3d2f;cursor:pointer}
+  @media (max-width:640px){#houseUI span{display:none}}
+  #houseBack{position:fixed;left:12px;top:12px;z-index:70;border:1.5px solid #e2d6bd;border-radius:999px;background:#e8743a;color:#fff;font:800 13px -apple-system,'Segoe UI',sans-serif;padding:9px 14px;box-shadow:0 4px 0 #b9561f;cursor:pointer}
+  body:has(#houseBack) #side{top:60px}
   /* ===== UI pass: one light style for every panel and button ===== */
   #help,#stat,#map,#inv,#sudokuUI,#panel,#side>div{background:rgba(251,246,234,.94);border:1.5px solid var(--line);box-shadow:0 6px 18px rgba(107,90,69,.14);color:var(--ink)}
   .seg{background:var(--paper2)}.segb{color:var(--ink2)}.segb.on{background:var(--acc);color:#fff}
@@ -1864,6 +1871,7 @@ async function useItem(item){act();if(busy)return;if(item.power)return usePower(
 let az=35,el=32,viewZoom=1;const camLook=V(0,0,0);
 function faceCamTo(n){if(Math.abs(n.y)>.5){el=n.y>0?55:-55}else{el=25;az=Math.atan2(n.x,n.z)*180/Math.PI+20}}
 function camGoal(){let tgt,d,e=el;
+  if(where==='house'){const dd=HOUSE_DIST*viewZoom*Math.max(1,.75/cam.aspect*.75+.25),a=az*Math.PI/180,er=el*Math.PI/180,tg=V(0,0,0);return{tgt:tg,pos:tg.clone().add(V(Math.sin(a)*Math.cos(er)*dd,Math.sin(er)*dd,Math.cos(a)*Math.cos(er)*dd))}}
   if(where==='surface'){if(mode==='puzzle'){tgt=V(0,0,0);d=8.6}else{tgt=player.getWorldPosition(V(0,0,0));d=5.2}}
   else if(where==='room'){
     if(room&&room.kind==='blueAlign'&&room.phase==='puzzle'&&room.firstPerson){const eye=player.position.clone().add(V(0,.51,0)),a=az*Math.PI/180,er=el*Math.PI/180,forward=V(-Math.sin(a)*Math.cos(er),-Math.sin(er),-Math.cos(a)*Math.cos(er));return{tgt:eye.clone().add(forward.multiplyScalar(8)),pos:eye}}
@@ -1888,7 +1896,7 @@ ren.domElement.addEventListener('pointerdown',e=>{ren.domElement.setPointerCaptu
 ren.domElement.addEventListener('pointermove',e=>{if(!drag)return;const d=drag;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>14){d.moved=true;clearTimeout(d.timer)}
   if(where==='surface'&&d.button===2&&d.st&&d.moved&&!d.turned&&!turning&&!busy){const sw=new THREE.Vector2(e.clientX-d.x,e.clientY-d.y);if(sw.length()>=20){const n=frame(d.st).N,P=d.pt,s0=toScreen(P);let best=null;AX.forEach(ax=>{if(Math.abs(ax.dot(n))>.5)return;const dd=toScreen(P.clone().add(ax.clone().cross(P).multiplyScalar(.3))).sub(s0),sc=dd.normalize().dot(sw.clone().normalize());if(!best||Math.abs(sc)>Math.abs(best.sc))best={ax,sc}});if(best&&Math.abs(best.sc)>.5){d.turned=true;act();const mv={ax:best.ax,idx:Math.round(d.st.cubie.position.dot(best.ax)/G),dir:Math.sign(best.sc)};myTurns.push(mv);turn(mv.ax,mv.idx,mv.dir).then(()=>{afterChange();hud()})}}return}
   if(d.moved&&((where==='surface'&&d.button===1)||where!=='surface')){if(where==='room'&&room&&room.kind==='blueAlign'&&room.phase==='puzzle'&&!room.firstPerson){room.firstPerson=true;az=14;el=0}az-=(e.clientX-d.lx)*.35;const lo=where==='room'&&room&&room.kind==='blueAlign'&&room.phase==='puzzle'?-65:-80,hi=where==='room'&&room&&room.kind==='blueAlign'&&room.phase==='puzzle'?65:80;el=Math.max(lo,Math.min(hi,el+(e.clientY-d.ly)*.3))}d.lx=e.clientX;d.ly=e.clientY});
-ren.domElement.addEventListener('pointerup',e=>{const d=drag;drag=null;if(!d)return;clearTimeout(d.timer);if(d.moved&&where==='room'&&room&&room.kind==='blueAlign')checkBlueAlignment();if(d.moved||d.held||busy||turning)return;
+ren.domElement.addEventListener('pointerup',e=>{const d=drag;drag=null;if(!d)return;clearTimeout(d.timer);if(where==='house'){if(!d.moved)houseClick(e);return}if(d.moved&&where==='room'&&room&&room.kind==='blueAlign')checkBlueAlignment();if(d.moved||d.held||busy||turning)return;
   if(where==='surface'&&d.st){if(d.button===2)spinTile(d.st);else if(d.button===0)(painting?paintTile(d.st):walkTo(d.st))}
   else if(where==='room'){
     if(room.kind==='sudoku6'&&room.phase==='puzzle'){const h=pick(e,[...room.cells,...room.bankWall,room.helpBack,room.helpSign]);if(h){const d=h.object.userData;d.sudokuHelp?sudokuRoomHelp():d.bankValue?wallNumberClick(d.bankValue):selectSudokuCell(d.r,d.c)}}
@@ -1899,7 +1907,7 @@ ren.domElement.addEventListener('pointerup',e=>{const d=drag;drag=null;if(!d)ret
     else if(room.kind==='blueAlign'){if(room.phase==='traversal'){const h=pick(e,room.traversalHits);if(h){const d=h.object.userData.blueCell;walkBlueTraversal(d.r,d.c)}}else{const h=pick(e,room.sh.floor);if(h){const i=room.sh.floor.indexOf(h.object);stepBlueFloor(Math.floor(i/3),i%3)}}}
     else if(room.hits){const h=pick(e,room.hits);if(h)tapRoomThing(h.object)}else{const h=pick(e,room.sh.floor);if(h){const i=room.sh.floor.indexOf(h.object);tapRoomCell(Math.floor(i/3),i%3)}}}});
 ren.domElement.addEventListener('contextmenu',e=>e.preventDefault());
-ren.domElement.addEventListener('wheel',e=>{if(where!=='surface')return;e.preventDefault();viewZoom=Math.max(.52,Math.min(1.65,viewZoom*Math.exp(e.deltaY*.001)))},{passive:false});
+ren.domElement.addEventListener('wheel',e=>{if(where!=='surface'&&where!=='house')return;e.preventDefault();viewZoom=Math.max(.32,Math.min(1.65,viewZoom*Math.exp(e.deltaY*.001)))},{passive:false});
 addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();toggleMode();return}const K={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'}[e.key];
   if(K){e.preventDefault();keyStep(K)}if((e.key===' '||e.key==='Enter')&&where==='room'&&room&&room.kind==='waterReveal'&&room.phase==='puzzle'){e.preventDefault();toggleWaterShell(rr,rc)}else if(e.key==='Enter'&&where==='surface'&&entAt(on))enterRoom();if(e.key.toLowerCase()==='r'&&where==='room'&&room&&room.kind==='solar'){e.preventDefault();solarRotate()}if(e.key==='Escape')leaveRooms()});
 
@@ -1963,7 +1971,7 @@ function toast(s,duration=2000){const el=$('toast');el.innerHTML=s.replace(/\n/g
 
 // ================= loop =================
 const clock=new THREE.Clock();
-function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime,now=performance.now();player.visible=!(where==='room'&&room&&room.kind==='blueAlign'&&room.phase==='puzzle'&&room.firstPerson);if(window.CHAR){CHAR.item.visible=inv.length>0;CHAR.g.position.y=Math.abs(Math.sin(t*2.2))*.012}
+function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime,now=performance.now();player.visible=where!=='house'&&!(where==='room'&&room&&room.kind==='blueAlign'&&room.phase==='puzzle'&&room.firstPerson);if(window.CHAR){CHAR.item.visible=inv.length>0;CHAR.g.position.y=Math.abs(Math.sin(t*2.2))*.012}
   stickers.forEach(s=>{if(s.black)s.cover.material.emissive.setRGB(.22+.18*Math.sin(t*4),.06+.05*Math.sin(t*4),0)});
   halo.position.z=.5+Math.sin(t*3)*.03;ENT.forEach((e,i)=>{if(!e.solved&&e.dot.userData.glow)e.dot.userData.glow.material.opacity=.18+.14*Math.sin(t*2+i);const icon=e.dot.userData.icon;if(icon&&icon.visible&&icon.parent){const q=new THREE.Quaternion();icon.parent.getWorldQuaternion(q);const normal=V(0,0,1).applyQuaternion(q),camUp=V(0,1,0).applyQuaternion(cam.quaternion),desired=camUp.clone().sub(normal.clone().multiplyScalar(camUp.dot(normal)));if(desired.lengthSq()>1e-5){desired.normalize().applyQuaternion(q.clone().invert());icon.rotation.set(0,0,Math.atan2(-desired.x,desired.y))}}});NUMBER_ORBS.forEach((o,i)=>{o.g.position.z=o.g.userData.baseZ+Math.sin(t*2.4+i)*.035;const p=o.g.getWorldPosition(V(0,0,0));o.sprite.visible=frame(o.st).N.dot(cam.position.clone().sub(p))>.02});if(beacon.visible){beacon.userData.fr.material.opacity=.6+.4*Math.sin(t*4);beacon.userData.col.material.opacity=.2+.15*Math.sin(t*4)}
   
@@ -1973,7 +1981,7 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.
   if(room&&room.kind==='blueAlign'&&!busy){if(room.phase==='puzzle')room.stars.forEach((s,i)=>s.scale.setScalar(.78+.22*Math.sin(t*(3.1+i%3*.35)+s.userData.twinkle)));room.ambientStars.forEach((s,i)=>s.scale.setScalar(.55+.45*Math.sin(t*(2.2+i%4*.27)+s.userData.twinkle)));if(room.starVoid)room.starVoid.underStars.forEach((s,i)=>s.scale.setScalar(.65+.35*Math.sin(t*(1.8+i%5*.21)+s.userData.twinkle)))}
   if(room&&room.kind==='blueAlign'&&!room.done&&room.phase==='puzzle')checkBlueAlignment();
   if(room&&room.kind==='core')room.holo.rotation.y=t*.4;if(room&&room.ring)room.ring.material.opacity=.55+.45*Math.sin(t*4);
-  camUpdate(dt);ren.render(scene,cam)}
+  if(where==='house')houseFrame();camUpdate(dt);ren.render(scene,cam)}
 stickers.forEach(s=>s.homeW=worldExits(s));// remember how every tile is drawn on the finished cube
 var csResolve;var charReady=new Promise(r=>csResolve=r);
 scramble(20);queue.push({axis:AX[0],idx:9,dir:0,dur:0,res:()=>{log.length=log.length;standOn(startSticker());setTimeout(()=>started=true,50);faceCamTo(V(0,1,0));camSnap();jumbleTiles();makeEntrances();tuneStart();refreshGoal();hud();charReady.then(()=>setTimeout(()=>toast('Find a way to the glowing tile'),400))}});
@@ -2070,6 +2078,52 @@ function csShow(){csOpen=true;document.getElementById('charsel').style.display='
 document.getElementById('cs-go').onclick=()=>{try{localStorage.setItem('mc-explorer',JSON.stringify(csPick))}catch(e){}applyExplorer();csOpen=false;document.getElementById('charsel').style.display='none';csResolve()};
 document.getElementById('cs-open').onclick=()=>{if(where==='surface'&&!busy)csShow()};
 applyExplorer();
+
+// ================= HOUSE VIEW (?house=1) =================
+// Every room is built with the game's own builders, then stacked at its piece's home position,
+// so the whole cube can be seen like an apartment block. Click a room to play it.
+const HOUSE_GAP=6.4,HOUSE_VGAP=4.6,HOUSE_DIST=40;let house=null;
+function homePos(st){const f=FACES.find(x=>x.k===st.face);return f.n.clone().add(f.u.clone().multiplyScalar(st.cu)).add(f.v.clone().multiplyScalar(st.cv))}
+const HOUSE_NAME={white:'White',blue:'Blue',orange:'Orange',yellow:'Yellow',pink:'Pink',green:'Green'},HOUSE_COL={white:'#e2dbc9',blue:'#63b3c2',orange:'#e99d56',yellow:'#e9c46e',pink:'#e48c77',green:'#8bb86c'};
+function houseLevelName(e,col,n){try{if(col==='white')return`Sudoku ${n}`;if(col==='blue')return e.type==='blueHard'?'Deep Blue':e.type==='water'?'Water numbers':'Sky numbers';
+  if(col==='orange')return SolarEngine.levels[n-1].name;if(col==='yellow'||col==='pink')return YP_LEVELS[col][n-1].name;if(col==='green')return'Gate to the core'}catch(err){}return''}
+function houseLabel(top,main,col){const c=document.createElement('canvas');c.width=512;c.height=150;const x=c.getContext('2d');
+  x.fillStyle='rgba(251,246,234,.96)';x.beginPath();x.roundRect?x.roundRect(6,6,500,138,26):x.rect(6,6,500,138);x.fill();x.lineWidth=5;x.strokeStyle='#6b5a45';x.stroke();
+  x.fillStyle=col;x.fillRect(26,30,26,90);x.fillStyle='#8a7a62';x.font='800 30px ui-monospace,Menlo,monospace';x.fillText(top,70,62);
+  x.fillStyle='#3a2f24';x.font='800 40px -apple-system,Segoe UI,sans-serif';x.fillText(main.length>20?main.slice(0,19)+'…':main,70,112);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:true}));sp.scale.set(3.1,.91,1);sp.renderOrder=30;return sp}
+function buildHouse(){
+  const B={sudoku6:buildSudoku6,sky:buildBlueAlignment,water:buildWaterReveal,blueHard:buildBlueAlignment,solar:buildSolar,yellow:buildYP,pink:buildYP};
+  where='house';cube.visible=false;document.body.classList.add('house-view');clearRoom();house={rooms:[]};
+  const place=(hp,build,info)=>{const g=new THREE.Group();
+    try{build()}catch(err){console.warn('house: could not build',info.id,err)}
+    roomG.children.slice().forEach(o=>g.add(o));room=null;
+    g.traverse(o=>{if(o.isLight)o.visible=false});// one shared light rig instead of ~40 room lights
+    g.position.set(hp.x*HOUSE_GAP,hp.y*HOUSE_VGAP-RY,hp.z*HOUSE_GAP);scene.add(g);
+    const walls=[];g.children.forEach(o=>{if(o.userData&&o.userData.n)walls.push(o)});
+    const lab=houseLabel(info.top,info.main,info.col);lab.position.set(0,RY+3.2,0);g.add(lab);house.labels=(house.labels||[]).concat(lab);
+    house.rooms.push({g,walls,spec:info.spec,id:info.id})};
+  ENT.forEach(e=>{const col=colorRole(e),n=e.devIndex||5,hp=homePos(e.st),r=hp.z+1,c=hp.x+1;
+    if(col==='white')initWhiteEntry(e,n);if(col==='orange')e.solarLevel=n-1;if(col==='yellow'||col==='pink')e.ypLevel=n-1;
+    const kind=e.st.center?'CENTRE':Math.abs(hp.x)+Math.abs(hp.y)+Math.abs(hp.z)===3?'CORNER':'EDGE';
+    place(hp,()=>{if(e.type==='todo'){shell(1,r,c,'#e9e6df','#cfe3c4');sign('Gate to the core · to design')}
+      else{room=B[e.type](r,c,e);room.ent=e;if(room.kind==='yp')ypDraw()}},
+      {id:e.id,spec:e.type==='todo'?null:`${col}-${n}`,col:HOUSE_COL[col],top:`${kind} · ${col==='green'?'GATE':n===5&&e.st.center?'L5 CENTRE':'L'+n}`,main:`${HOUSE_NAME[col]} · ${houseLevelName(e,col,n)}`})});
+  place(V(0,0,0),()=>{shell(1,1,1,'#3b3456','#2a2350');sign('The core')},{id:'core',spec:null,col:'#6b5a45',top:'CORE · 27th PIECE',main:'The core'});
+  const hemi=new THREE.HemisphereLight(0xfff6e6,0x8a7a62,.85),sun=new THREE.DirectionalLight(0xffffff,.75);sun.position.set(30,60,40);scene.add(hemi,sun);house.lights=[hemi,sun];
+  az=38;el=26;viewZoom=1;camSnap();
+  const ui=document.createElement('div');ui.id='houseUI';ui.innerHTML='<b>27 ROOMS</b> <span>· drag to look · scroll to zoom · click a room to play</span> <button id="houseLabels">Labels: on</button>';document.body.appendChild(ui);
+  document.getElementById('houseLabels').onclick=ev=>{const on=!house.labels[0].visible;house.labels.forEach(l=>l.visible=on);ev.target.textContent='Labels: '+(on?'on':'off')}}
+function houseFrame(){const cp=cam.position;house.rooms.forEach(h=>{const dx=cp.x-h.g.position.x,dz=cp.z-h.g.position.z,l=Math.hypot(dx,dz)||1;
+  h.walls.forEach(w=>{const vis=w.userData.n.x*dx/l+w.userData.n.z*dz/l<.35;w.visible=vis;if(w.userData.win){w.userData.win.visible=vis;if(w.userData.fr)w.userData.fr.visible=vis}})})}
+function houseClick(ev){const r=ren.domElement.getBoundingClientRect();ndc.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
+  const hit=ray.intersectObjects(house.rooms.map(h=>h.g),true).find(x=>x.object.visible);if(!hit)return;let o=hit.object;while(o.parent&&!house.rooms.some(h=>h.g===o))o=o.parent;
+  const h=house.rooms.find(h=>h.g===o);if(!h)return;if(!h.spec){toast(h.id==='core'?'The core opens with the green key':'The green gate room is still being designed');return}
+  location.href=location.pathname+'?room='+h.spec+'&from=house'}
+(function(){const q=new URLSearchParams(location.search);
+  if(q.get('from')==='house'){const b=document.createElement('button');b.id='houseBack';b.textContent='← All 27 rooms';b.onclick=()=>location.href=location.pathname+'?house=1';document.body.appendChild(b)}
+  if(q.get('house')!=='1')return;const t=document.getElementById('title');if(t)t.style.display='none';csResolve();
+  const go=()=>{if(!(ENT.length&&started&&where==='surface'&&!busy))return setTimeout(go,200);buildHouse()};setTimeout(go,400)})();
 (function(){const spec=new URLSearchParams(location.search).get('room');if(!spec)return;const t=document.getElementById('title');if(t)t.style.display='none';csResolve();
   const go=()=>{if(!(ENT.length&&started&&where==='surface'&&!busy))return setTimeout(go,200);devOpenEntry(spec)};setTimeout(go,400)})();
 document.getElementById('t-start').onclick=()=>{document.getElementById('title').classList.add('hide');setTimeout(()=>document.getElementById('title').style.display='none',460);csShow()};

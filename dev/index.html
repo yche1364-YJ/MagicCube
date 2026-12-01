@@ -72,6 +72,10 @@
   .lv a{flex:0 0 auto;color:#1a1530;background:#ffd166;border-radius:999px;padding:2px 9px;font:800 11px -apple-system,sans-serif;text-decoration:none}
   .lv.centre{background:rgba(255,209,102,.06)}
   @media (max-width:560px){#head .t small,#save{display:none}#tabs button{padding:6px 9px}}
+  .housebox{position:relative;height:min(78vh,820px);min-height:420px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.14);margin-top:8px}
+  #houseframe{width:100%;height:100%;border:0;display:block;background:#efe8d8}
+  .hopen{position:absolute;right:10px;bottom:10px;background:#ffd166;color:#1a1530;border-radius:999px;padding:6px 12px;font:800 12px -apple-system,sans-serif;text-decoration:none}
+  details.lvl{margin-top:18px}details.lvl summary{cursor:pointer;font:800 12px ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#ffd166;margin-bottom:10px}
   #pzfoot{color:#8a86a8;font-size:11.5px;margin-top:16px}
   #toast{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);background:rgba(10,12,20,.88);padding:8px 16px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
 </style>
@@ -276,11 +280,11 @@ const PUZ=/*PUZZLE_DATA_START*/{"generated":"2026-12-01","entrances":[{"key":"D-
     <h3>THE 27 PIECES</h3>
     <p class="lead">The cube is split into its 27 small pieces. The 26 outer pieces each hold one room; the hidden 27th is the core.</p>
     <div class="flow"><span>20 corners + edges</span><i>→</i><span>4 per colour = key pieces</span><i>→</i><span>colour key 4/4 opens its centre</span><i>→</i><span>5 centres give 5 green pieces</span><i>→</i><span>green gate</span><i>→</i><span>★ core</span></div>
-    <div class="legend">${['white','blue','orange','yellow','pink','green'].map(c=>`<span><b style="background:${COL[c]}"></b>${NAME[c]} · ${count(c)}</span>`).join('')}<span>Small squares = the piece's sticker colours</span></div>
-    <div class="layers">${layer(1,'TOP LAYER · seen from above')}${layer(0,'MIDDLE LAYER')}${layer(-1,'BOTTOM LAYER · seen from above')}</div>
-    <h3>LEVELS BY COLOUR</h3>
+    <div class="housebox"><iframe id="houseframe" data-src="../index.html?house=1" title="All 27 rooms"></iframe><a class="hopen" href="../index.html?house=1" target="_blank">Open full screen ↗</a></div>
+    <details class="lvl"><summary>LEVEL LIST (text reference)</summary>
     <p class="lead">Outer rooms are not tied to a position: the 1st one you enter is level 1, the 2nd is level 2, and so on. The centre is always level 5. “Play ▶” opens that exact room.</p>
     <div class="cols">${['white','blue','orange','yellow','pink','green'].map(colCard).join('')}</div>
+    </details>
     <div id="pzfoot">Generated ${PUZ.generated} from the game files · run <code>node scripts/build-puzzle-map.js</code> after changing levels or entrances.</div>`;
   // click a piece → highlight its colour's level list
   el.addEventListener('click',ev=>{const p=ev.target.closest('.pz');if(!p)return;const c=p.dataset.col;
@@ -288,7 +292,7 @@ const PUZ=/*PUZZLE_DATA_START*/{"generated":"2026-12-01","entrances":[{"key":"D-
     const col=el.querySelector(`.col[data-col="${c}"]`);if(col){col.classList.add('sel');col.scrollIntoView({behavior:'smooth',block:'nearest'})}});
   // tabs
   const tabs=document.getElementById('tabs');
-  const show=t=>{tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));document.body.classList.toggle('tab-puzzles',t==='puzzles');
+  const show=t=>{tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));document.body.classList.toggle('tab-puzzles',t==='puzzles');if(t==='puzzles'){const f=document.getElementById('houseframe');if(f&&!f.src)f.src=f.dataset.src}
     try{sessionStorage.setItem('mc-dev-tab',t)}catch(e){}if(t==='path')dispatchEvent(new Event('resize'))};
   tabs.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)show(b.dataset.tab)});
   let t0='path';try{t0=sessionStorage.getItem('mc-dev-tab')||'path'}catch(e){}if(location.hash==='#puzzles')t0='puzzles';show(t0);
