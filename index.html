@@ -1741,7 +1741,7 @@ function solarDevSolve(){const R=room;if(!R||R.kind!=='solar'||R.done)return;con
 const ypVisits={yellow:0,pink:0};
 const YP_LEVELS={
   yellow:[{g:'hide',name:'Hide the teddy',cfg:{tiles:[['#2f3e74','#5aa65a','#6a4c9c'],['#f08a3c',null,'#3b3b46'],['#2f8f8a','#ef8fa8','#4f8f4f']],robots:[{at:[1,1],lenses:['red']}],toys:[{kind:'teddy',col:'#d9473b',at:[0,1]}],tip:'When the robot ducks and spins, it sees only RED. Hide Teddy on a tile where he disappears.'}},{g:'hide',name:'Blue teddy',cfg:{tiles:[['#f2c94c','#ef8fa8','#f08a3c'],['#f5f1e8',null,'#d9473b'],['#2f3e74','#f7d4a0','#5aa65a']],robots:[{at:[1,1],lenses:['red']}],toys:[{kind:'teddy',col:'#3d7fd1',at:[0,0]}],tip:'This teddy is BLUE. Through red glasses, blue looks dark. Find a tile that looks just as dark.'}},{g:'hide',name:'Two robots',cfg:{tiles:[['#ef8fa8',null,'#3d7fd1'],['#f5f1e8',null,'#2f3e74'],['#f08a3c','#e9a3c9','#5aa65a']],robots:[{at:[1,1],lenses:['red']},{at:[0,1],lenses:['blue']}],toys:[{kind:'teddy',col:'#d9473b',at:[1,0]}],tip:'One robot wears RED glasses, the other BLUE. Only one tile fools them both.'}},{g:'hide',name:'New glasses',cfg:{tiles:[['#f08a3c','#2f3e74','#8fd08a'],['#3b3b46',null,'#6a4c9c'],['#ef8fa8','#3d7fd1','#6cc0c8']],robots:[{at:[1,1],lenses:['red','green']}],need:2,toys:[{kind:'teddy',col:'#f2c94c',at:[1,0]}],tip:'The robot changes glasses after each look: RED, then GREEN. Stay hidden twice — move Teddy in between.'}},{g:'hide',name:'Hide everything',cfg:{tiles:[['#e8603a',null,'#2f8f8a'],['#f5f1e8',null,'#ef8fa8'],['#3d3d6a','#f2c94c','#8fd08a']],robots:[{at:[1,1],lenses:['red']},{at:[0,1],lenses:['green']}],toys:[{kind:'teddy',col:'#d9473b',at:[1,0]},{kind:'ball',col:'#3d7fd1',at:[2,2]}],tip:'Two robots, RED and GREEN glasses, two toys. Each toy has one tile where both robots miss it.'}}],
-  pink:[{g:'puppet',name:'Shadow puppets'},{g:'push',name:'Push the pieces'},{g:'sorter',name:'Shape sorter'},{g:'stroke',name:'Walk the shape'},{g:'net',name:'Fold the net'}]};
+  pink:[{g:'puppet',name:'Shadow puppets',cfg:{items:{'0,0':'ball','0,2':'cup','2,0':'book','2,2':'hat'},stools:[{at:[1,1]}],goal:{stack:[{obj:'hat',orient:'up'}],name:'A TENT'},title:'Make a TENT shadow',tip:'Walk onto a thing to pick it up, then onto the stool to place it. Tap it on the stool to turn it.'}},{g:'puppet',name:'Full moon',cfg:{items:{'0,0':'cup','0,2':'book','2,0':'pencil','2,2':'hat'},stools:[{at:[1,1]}],goal:{stack:[{obj:'hat',orient:'lamp'}],name:'A FULL MOON'},title:'Make a FULL MOON shadow',tip:'There is no ball here. Something else can make a circle if you turn it the right way.'}},{g:'puppet',name:'Lollipop',cfg:{items:{'0,0':'ball','0,2':'cup','2,0':'pencil','2,2':'book'},stools:[{at:[1,1]}],goal:{stack:[{obj:'pencil',orient:'up'},{obj:'ball',orient:'up'}],name:'A LOLLIPOP'},title:'Make a LOLLIPOP shadow',tip:'Two things can stand on the stool, one on top of the other. Build the lollipop.'}},{g:'puppet',name:'Small tent',cfg:{items:{'0,0':'ball','0,2':'hat','2,0':'cup','2,2':'book'},stools:[{at:[0,1]},{at:[1,1]}],goal:{stool:0,stack:[{obj:'hat',orient:'up'}],name:'A SMALL TENT'},title:'Make a SMALL tent',tip:'Things closer to the lamp make bigger shadows. Pick the stool that makes the tent fit.'}},{g:'puppet',name:'Two lamps',cfg:{items:{'0,0':'ball','0,2':'book','2,0':'can','2,2':'hat'},stools:[{at:[1,1]}],walls:['back','left'],goal:{stack:[{obj:'can',orient:'lamp'}],name:'A MOON AND A DOOR'},title:'Moon on the back · door on the side',tip:'Two lamps, two walls. Find one thing, turned one way, that makes both shadows.'}}]};
 const YC={pink:'#ff6b81',blue:'#5aa2ff',yellow:'#ffcf3f',green:'#4fcf8c',orange:'#ff9a45',purple:'#9b6bff',brown:'#8a5a3c',red:'#e5484d',none:'#d9c7a8'};
 function ypBoard(w=2.6,h=1.3){const c=document.createElement('canvas');c.width=512;c.height=256;const tex=new THREE.CanvasTexture(c);
   const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex}));m.position.set(0,RY+1.3,-1.5*S+.08);roomG.add(m);return{c,x:c.getContext('2d'),tex,m}}
@@ -1766,25 +1766,26 @@ const YP_INIT={
   R.toys.forEach((t,i)=>{R.objs.push(...t.m.children);t.m.children.forEach(c=>c.userData.toy=i);toyPlace(R,i)});
   R.tip=C.tip;setTimeout(()=>hideLoop(R),600)},
  // ---- PINK L1 · Shadow puppets: put the right everyday thing on the stool so the lamp makes the target shadow.
- puppet(R){R.items={'0,0':'ball','0,2':'cup','2,0':'book','2,2':'hat'};R.hand=null;R.stool=null;R.orient='up';R.goal={obj:'hat',orient:'up',name:'TENT'};
+ puppet(R){const C=YP_LEVELS[R.e.type][R.e.ypLevel].cfg;R.cfg=C;R.items=Object.assign({},C.items);R.hand=null;R.goal=C.goal;
+  R.stools=C.stools.map(st=>({at:st.at,stack:[]}));R.lastStool=0;
   R.B.m.scale.set(.5,.5,1);R.B.m.position.set(1.05*S,RY+1.9,-1.5*S+.09);
-  const lamp=new THREE.Group();const base=new THREE.Mesh(new THREE.CylinderGeometry(.16,.2,.06,20),std('#6b5a45'));lamp.add(base);
-  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.84,8),std('#6b5a45'));pole.position.y=.44;lamp.add(pole);
-  const shade=new THREE.Mesh(new THREE.ConeGeometry(.17,.24,20,1,true),std('#e9c46e',{side:2,emissive:new THREE.Color('#e9c46e').multiplyScalar(.35)}));shade.position.set(0,.9,-.04);shade.rotation.x=-Math.PI/2.4;lamp.add(shade);
-  lamp.position.set(0,RY,1.5*S-.22);roomG.add(lamp);
-  const spot=new THREE.SpotLight(0xfff3d6,.9,10,Math.PI/4,.4,1);spot.position.set(0,RY+.95,1.5*S-.3);
-  spot.target.position.set(0,RY+.95,-1.5*S);roomG.add(spot,spot.target);R.spot=spot;
-  const stool=new THREE.Mesh(new THREE.CylinderGeometry(.22,.26,.5,24),std('#e48c77'));stool.position.copy(roomPos(1,1)).setY(RY+.25);stool.castShadow=true;stool.receiveShadow=true;roomG.add(stool);
+  const W=3*S;R.walls=[];
+  const addLamp=(pos,rotY)=>{const lamp=new THREE.Group();const base=new THREE.Mesh(new THREE.CylinderGeometry(.16,.2,.06,20),std('#6b5a45'));lamp.add(base);
+    const pole=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.84,8),std('#6b5a45'));pole.position.y=.44;lamp.add(pole);
+    const shade=new THREE.Mesh(new THREE.ConeGeometry(.17,.24,20,1,true),std('#e9c46e',{side:2,emissive:new THREE.Color('#e9c46e').multiplyScalar(.35)}));shade.position.set(0,.9,-.04);shade.rotation.x=-Math.PI/2.4;lamp.add(shade);
+    lamp.position.copy(pos).setY(RY);lamp.rotation.y=rotY;roomG.add(lamp);const sp=new THREE.SpotLight(0xfff3d6,.7,10,Math.PI/4,.4,1);sp.position.copy(pos).setY(RY+.95);roomG.add(sp,sp.target);return sp};
+  const mkWall=(kind)=>{const sc=document.createElement('canvas');sc.width=sc.height=512;const tex=new THREE.CanvasTexture(sc);const m=new THREE.Mesh(new THREE.PlaneGeometry(W,2.6),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));m.renderOrder=2;
+    let L,proj;if(kind==='back'){L=new THREE.Vector3(0,RY+.95,1.5*S-.3);const sp=addLamp(new THREE.Vector3(0,0,1.5*S-.22),0);sp.target.position.set(0,RY+.95,-1.5*S);const zw=-1.5*S+.01;m.position.set(0,RY+1.3,zw+.03);
+      proj=v=>{const t=(zw-L.z)/(v.z-L.z);return[L.x+(v.x-L.x)*t,L.y+(v.y-L.y)*t]}}
+    else{L=new THREE.Vector3(1.5*S-.3,RY+.95,0);const sp=addLamp(new THREE.Vector3(1.5*S-.22,0,0),Math.PI/2);sp.target.position.set(-1.5*S,RY+.95,0);const xw=-1.5*S+.01;m.position.set(xw+.03,RY+1.3,0);m.rotation.y=Math.PI/2;
+      proj=v=>{const t=(xw-L.x)/(v.x-L.x);return[-(L.z+(v.z-L.z)*t),L.y+(v.y-L.y)*t]}}
+    roomG.add(m);R.walls.push({kind,sc,tex,proj})};
+  (C.walls||['back']).forEach(mkWall);
+  R.stools.forEach(st=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(.22,.26,.5,24),std('#e48c77'));m.position.copy(roomPos(st.at[0],st.at[1])).setY(RY+.25);roomG.add(m);st.m=m});
   R.itemM={};Object.entries(R.items).forEach(([k,n])=>{const[r,c]=k.split(',').map(Number);const m=puppetThing(n);m.position.copy(roomPos(r,c)).setY(RY+.12+m.userData.h/2);roomG.add(m);R.itemM[k]=m});
-  // dashed outline of the goal shadow on the back wall, projected from the lamp
-  const ghost=puppetThing(R.goal.obj);puppetOrient(ghost,R.goal.orient);ghost.position.copy(roomPos(1,1)).setY(RY+.5+puppetHalf(ghost));roomG.add(ghost);roomG.updateMatrixWorld(true);
-  const L=spot.getWorldPosition(new THREE.Vector3()),zw=-1.5*S+.01,pts=[];
-  ghost.traverse(o=>{if(!o.isMesh)return;const pos=o.geometry.attributes.position,v=new THREE.Vector3();for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i).applyMatrix4(o.matrixWorld);const t=(zw-L.z)/(v.z-L.z);pts.push([L.x+(v.x-L.x)*t,L.y+(v.y-L.y)*t])}});
-  roomG.remove(ghost);
-  const sc=document.createElement('canvas');sc.width=sc.height=512;R.shC=sc;R.shT=new THREE.CanvasTexture(sc);const shM=new THREE.Mesh(new THREE.PlaneGeometry(3*S,2.6),new THREE.MeshBasicMaterial({map:R.shT,transparent:true,depthWrite:false}));shM.position.set(0,RY+1.3,zw+.03);shM.renderOrder=2;roomG.add(shM);R.L=L;R.zw=zw;
-  const hull=convexHull2(pts);const seg=[];hull.forEach((p,i)=>{const q=hull[(i+1)%hull.length];seg.push(new THREE.Vector3(p[0],p[1],zw+.012),new THREE.Vector3(q[0],q[1],zw+.012))});
-  const outline=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(seg),new THREE.LineDashedMaterial({color:0xb9561f,dashSize:.06,gapSize:.04}));outline.computeLineDistances();outline.position.z=.035;outline.renderOrder=3;roomG.add(outline);R.outline=outline;puppetShadow();
-  R.tip='Walk onto a thing to pick it up, then onto the stool to place it. Tap it on the stool to turn it. Make a TENT shadow.'},
+  // the goal, as a pale silhouette on each wall
+  const gst=R.stools[R.goal.stool||0],ghost=puppetStackMeshes(R.goal.stack,gst.at);roomG.updateMatrixWorld(true);R.ghostTris=R.walls.map(w=>puppetTris(ghost,w.proj));ghost.forEach(g=>roomG.remove(g));
+  R.tip=C.tip;puppetShadow()},
  paint(R){R.cycle=['none','pink','blue'];R.target=[[1,1,1],[0,2,0],[0,2,0]];R.state=[[0,0,0],[0,0,0],[0,0,0]];R.tip='Tap a floor tile to change its colour. Copy the picture on the wall.'},
  mix(R){R.pads={'2,0':'red','2,2':'yellow','1,0':'blue','1,2':'wash'};R.lamps={'0,0':'orange','0,2':'green'};R.lit={};R.mine=new Set();R.tip='Stop on a paint pad to add its colour. Stop on a lamp with the same colour to light it. ⚪ washes you clean.';
   Object.entries(R.pads).forEach(([k,v])=>{const[r,c]=k.split(',').map(Number);const p=ypPiece(new THREE.CylinderGeometry(.42,.42,.06,28),v==='wash'?'#ffffff':YC[v],r,c,.15)});
@@ -1825,8 +1826,7 @@ function ypDraw(){const R=room;if(!R||R.kind!=='yp')return;const B=R.B;let x;
     const big=R.phase==='calm'?String(R.left):R.phase==='duck'?'!':'👀';x.fillStyle=R.phase==='calm'?'#e9c46e':(R.active?LENS[R.active.lens].hex:'#e5484d');x.beginPath();x.arc(256,166,38,0,7);x.fill();
     x.fillStyle='#3b3b46';x.font='800 38px -apple-system,Segoe UI,Arial,sans-serif';x.fillText(big,256,180);x.font='17px -apple-system,Segoe UI,Arial,sans-serif';x.fillStyle='#fbf5e6';
     x.fillText(R.phase==='calm'?'seconds until it looks':R.phase==='duck'?'Here it comes…':'It\'s looking!',256,232)}
-  if(R.g==='puppet'){x=boardClear(B,'Make a TENT shadow');x.strokeStyle='#e9c46e';x.lineWidth=6;x.setLineDash([10,7]);x.beginPath();x.moveTo(256,70);x.lineTo(326,190);x.lineTo(186,190);x.closePath();x.stroke();x.setLineDash([]);
-    x.font='18px -apple-system,Segoe UI,Arial,sans-serif';x.fillStyle='#fbf5e6';x.fillText(R.hand?`Holding: ${PUPPET_NAMES[R.hand]}`:'Find something in the room',256,226)}
+  if(R.g==='puppet'){x=boardClear(B,R.cfg.title);x.font='18px -apple-system,Segoe UI,Arial,sans-serif';x.fillStyle='#fbf5e6';x.fillText('Fill the orange shape on the wall',256,110);x.fillText(R.hand?`Holding: ${PUPPET_NAMES[R.hand]}`:'Find something in the room',256,200)}
   if(R.g==='paint'){x=boardClear(B,'Copy this');boardGrid(x,196,52,62,R.target.map(r=>r.map(v=>v?YC[R.cycle[v]]:'#e9e6df')))}
   if(R.g==='mix'){x=boardClear(B,'Light both lamps');x.font='20px -apple-system,Segoe UI,Arial,sans-serif';x.fillStyle='#f4e7c8';x.fillText('red + yellow = orange   ·   yellow + blue = green',256,90);
     x.fillText('You are carrying:',220,170);x.fillStyle=YC[ypMixName(R.mine)]||'#e9e6df';x.fillRect(320,140,60,44)}
@@ -1855,29 +1855,51 @@ function ypTip(){const R=room;return R&&R.kind==='yp'?R.tip:''}
 // ---------- helpers for Hide the teddy + Shadow puppets ----------
 function convexHull2(P){P=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];
   for(const p of P){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}for(const p of P.slice().reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}lo.pop();up.pop();return lo.concat(up)}
-const PUPPET_NAMES={ball:'ball',cup:'cup',book:'book',hat:'party hat',pencil:'pencil'};
-const PUPPET_SAYS={'ball':'a full moon','cup':'a mug','book':'a door','hat':'a tent'};
+const PUPPET_NAMES={ball:'ball',cup:'cup',book:'book',hat:'party hat',pencil:'pencil',can:'tin can'};
+const PUPPET_SAYS={ball:'a full moon',cup:'a mug',book:'a door',hat:'a tent',pencil:'a stick',can:'a drum'};
 function puppetThing(n){const g=new THREE.Group(),add=(geo,c,f)=>{const m=new THREE.Mesh(geo,std(c,{roughness:.6}));if(f)f(m);m.castShadow=true;m.userData.yp='puppet';g.add(m);return m};
   if(n==='ball'){add(new THREE.SphereGeometry(.2,24,18),'#e48c77');g.userData.h=.4}
   if(n==='cup'){add(new THREE.CylinderGeometry(.14,.12,.32,24),'#63b3c2');add(new THREE.TorusGeometry(.08,.025,8,20,Math.PI),'#448f9f',m=>{m.position.x=.14;m.rotation.z=-Math.PI/2});g.userData.h=.32}
   if(n==='book'){add(new THREE.BoxGeometry(.32,.42,.07),'#8bb86c');g.userData.h=.42}
   if(n==='hat'){add(new THREE.ConeGeometry(.2,.42,24),'#e9c46e');g.userData.h=.42}
   if(n==='pencil'){add(new THREE.CylinderGeometry(.025,.025,.5,10),'#e99d56');g.userData.h=.5}
+  if(n==='can'){add(new THREE.CylinderGeometry(.15,.15,.4,26),'#b9c4cc');add(new THREE.CylinderGeometry(.152,.152,.16,26),'#e48c77');g.userData.h=.4}
   g.userData.name=n;return g}
 function puppetOrient(g,o){g.rotation.set(0,0,0);if(o==='lamp')g.rotation.x=Math.PI/2;if(o==='side')g.rotation.z=Math.PI/2}
-function puppetHalf(g){g.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(g);return(b.max.y-b.min.y)/2}
-function puppetShadow(){const R=room;if(!R||!R.shC)return;let x=R.shC.getContext('2d');const W=3*S,H=2.6;x.clearRect(0,0,512,512);
-  const toPx=(px,py)=>[(px/W+.5)*512,(1-(py-RY)/H)*512];
-  const cast=g=>{if(!g)return;g.updateMatrixWorld(true);g.traverse(o=>{if(!o.isMesh)return;const geo=o.geometry.index?o.geometry.toNonIndexed():o.geometry,pos=geo.attributes.position,v=new THREE.Vector3(),L=R.L;
-    for(let i=0;i<pos.count;i+=3){x.beginPath();for(let k=0;k<3;k++){v.fromBufferAttribute(pos,i+k).applyMatrix4(o.matrixWorld);const t=(R.zw-L.z)/(v.z-L.z),p=toPx(L.x+(v.x-L.x)*t,L.y+(v.y-L.y)*t);k?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])}x.closePath();x.fill();x.stroke()}})};
-  // draw solid on a scratch canvas, then lay it on the wall at one even opacity
-  const t=document.createElement('canvas');t.width=t.height=512;const x0=x;x=t.getContext('2d');x.fillStyle=x.strokeStyle='#46424f';x.lineWidth=1.5;x.lineJoin='round';
-  cast(R.stoolM);x0.globalAlpha=.8;x0.drawImage(t,0,0);x0.globalAlpha=1;R.shT.needsUpdate=true}
-function puppetSetStool(){const R=room;if(R.stoolM){roomG.remove(R.stoolM);R.stoolM=null}if(!R.stool){puppetShadow();return}const m=puppetThing(R.stool);puppetOrient(m,R.orient);m.position.copy(roomPos(1,1));m.position.y=0;roomG.add(m);m.position.y=RY+.5+puppetHalf(m);R.stoolM=m;R.objs=[...m.children];puppetShadow()}
-function puppetCheck(){const R=room;if(R.done||!R.stool)return;
-  if(R.stool===R.goal.obj&&R.orient===R.goal.orient){ypWin(`A ${R.goal.name} SHADOW!`);return}
-  toast(R.stool===R.goal.obj?`Almost! Tap the ${PUPPET_NAMES[R.stool]} to turn it`:`That shadow looks like ${PUPPET_SAYS[R.stool]||'something else'}\nTry another thing`)}
-function puppetTurn(){const R=room;if(!R||R.g!=='puppet'||R.done||!R.stool||busy)return;act();const O=['up','lamp','side'];R.orient=O[(O.indexOf(R.orient)+1)%3];puppetSetStool();ypDraw();puppetCheck();hud()}
+function puppetBox(g){g.updateMatrixWorld(true);return new THREE.Box3().setFromObject(g)}
+// build the meshes for a stack (bottom first) sitting on a stool at tile `at`
+function puppetStackMeshes(stack,at){let y=RY+.5;return stack.map(it=>{const m=puppetThing(it.obj);puppetOrient(m,it.orient);m.position.copy(roomPos(at[0],at[1]));m.position.y=0;roomG.add(m);
+  const b=puppetBox(m);m.position.y=y-b.min.y;y+=b.max.y-b.min.y;m.updateMatrixWorld(true);return m})}
+function puppetTris(groups,proj){const out=[],v=new THREE.Vector3();groups.forEach(g=>{g.updateMatrixWorld(true);g.traverse(o=>{if(!o.isMesh)return;const geo=o.geometry.index?o.geometry.toNonIndexed():o.geometry,pos=geo.attributes.position;
+  for(let i=0;i<pos.count;i+=3){const t=[];for(let k=0;k<3;k++){v.fromBufferAttribute(pos,i+k).applyMatrix4(o.matrixWorld);t.push(proj(v))}out.push(t)}})});return out}
+function puppetShadow(){const R=room;if(!R||!R.walls)return;const W=3*S,H=2.6,toPx=(u,y)=>[(u/W+.5)*512,(1-(y-RY)/H)*512];
+  const paint=(x,tris,col)=>{x.fillStyle=x.strokeStyle=col;x.lineWidth=1.5;x.lineJoin='round';tris.forEach(t=>{x.beginPath();t.forEach((p,k)=>{const q=toPx(p[0],p[1]);k?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.closePath();x.fill();x.stroke()})};
+  const meshes=R.stools.flatMap(st=>st.meshes||[]);
+  R.walls.forEach((w,wi)=>{const x=w.sc.getContext('2d');x.clearRect(0,0,512,512);
+    const layer=(tris,col,a)=>{const t=document.createElement('canvas');t.width=t.height=512;paint(t.getContext('2d'),tris,col);x.globalAlpha=a;x.drawImage(t,0,0);x.globalAlpha=1};
+    layer(R.ghostTris[wi],'#e8743a',.28);layer(puppetTris(meshes,w.proj),'#46424f',.8);w.tex.needsUpdate=true})}
+function puppetSetStool(i){const R=room,st=R.stools[i];(st.meshes||[]).forEach(m=>roomG.remove(m));st.meshes=puppetStackMeshes(st.stack,st.at);st.meshes.forEach(m=>m.children.forEach(c=>{c.userData.stool=i}));
+  R.objs=R.stools.flatMap(s=>(s.meshes||[]).flatMap(m=>m.children));puppetShadow()}
+function puppetCheck(){const R=room;if(R.done)return;const G=R.goal,gi=G.stool||0,same=(a,b)=>a.length===b.length&&a.every((it,i)=>it.obj===b[i].obj&&it.orient===b[i].orient);
+  const st=R.stools[gi];if(same(st.stack,G.stack)&&R.stools.every((s,i)=>i===gi||!s.stack.length)){ypWin(`${G.name}!`);return}
+  const any=R.stools.find(s=>s.stack.length);if(!any)return;
+  const objs=s=>s.stack.map(i=>i.obj).join('+'),gobjs=G.stack.map(i=>i.obj).join('+');
+  if(R.stools.some((s,i)=>i!==gi&&objs(s)===gobjs)){toast('Right shape — wrong size\nTry the other stool');return}
+  if(objs(st)===gobjs){toast(G.stack.length>1?'Almost! Turn a piece':`Almost! Tap the ${PUPPET_NAMES[G.stack[0].obj]} to turn it`);return}
+  if(st.stack.length&&G.stack.length>1&&st.stack.length===G.stack.length&&[...st.stack].map(i=>i.obj).sort().join()===G.stack.map(i=>i.obj).sort().join()){toast('Right things — try swapping\nwhich one is on top');return}
+  if(st.stack.length===1&&G.stack.length>1){toast('Good start! Something goes on top');return}
+  const top=any.stack[any.stack.length-1];toast(`That shadow looks like ${PUPPET_SAYS[top.obj]||'something else'}\nTry another thing`)}
+function puppetTurn(i){const R=room;if(!R||R.g!=='puppet'||R.done||busy)return;i=i===undefined?R.lastStool:i;const st=R.stools[i];if(!st||!st.stack.length)return;act();
+  const O=['up','lamp','side'],top=st.stack[st.stack.length-1];top.orient=O[(O.indexOf(top.orient)+1)%3];R.lastStool=i;puppetSetStool(i);ypDraw();puppetCheck();hud()}
+function puppetHandMesh(R){if(R.handM){player.remove(R.handM);R.handM=null}if(R.hand){const m=puppetThing(R.hand);m.scale.setScalar(.7);m.position.set(0,1.1,0);m.traverse(o=>o.castShadow=false);m.userData.carry=true;player.add(m);R.handM=m}}
+function puppetArrive(R){const k=rr+','+rc,si=R.stools.findIndex(s=>s.at[0]===rr&&s.at[1]===rc);
+  if(si>=0){const st=R.stools[si];R.lastStool=si;
+    if(R.hand){if(st.stack.length<2){st.stack.push({obj:R.hand,orient:'up'});R.hand=null}else{const top=st.stack.pop();st.stack.push({obj:R.hand,orient:'up'});R.hand=top.obj}puppetSetStool(si);puppetHandMesh(R);puppetCheck()}
+    else if(st.stack.length){R.hand=st.stack.pop().obj;puppetSetStool(si);puppetHandMesh(R);toast(`You took the ${PUPPET_NAMES[R.hand]} back`)}
+    return}
+  if(R.itemM[k]){const take=R.items[k];roomG.remove(R.itemM[k]);delete R.itemM[k];delete R.items[k];
+    if(R.hand){R.items[k]=R.hand;const m=puppetThing(R.hand);m.position.copy(roomPos(rr,rc)).setY(RY+.12+m.userData.h/2);roomG.add(m);R.itemM[k]=m}
+    R.hand=take;puppetHandMesh(R);toast(`You picked up the ${PUPPET_NAMES[take]}`)}}
 // ---------- YELLOW · Hide and seek with colour glasses ----------
 // Each robot sees only one colour channel. A toy is hidden when, through that robot's glasses,
 // it is about as bright as the tile under it. Levels set the tiles, robots (and their glasses per peek) and toys.
@@ -2022,10 +2044,7 @@ function ypCheck(){const R=room;if(R.done)return;
   if(R.g==='sorter'&&Object.keys(R.holes).every(k=>R.filled[k]))ypWin('EVERY SHAPE IS HOME!')}
 function ypArrive(){const R=room,k=rr+','+rc;if(R.g==='drawing'){drawingArrive(R);return}if(R.done)return;
   if(R.g==='hide')hidePick(R);
-  if(R.g==='puppet'){if(R.itemM[k]&&rr!==1){const take=R.items[k];roomG.remove(R.itemM[k]);delete R.itemM[k];delete R.items[k];
-      if(R.hand){R.items[k]=R.hand;const m=puppetThing(R.hand);m.position.copy(roomPos(rr,rc)).setY(RY+.12+m.userData.h/2);roomG.add(m);R.itemM[k]=m}R.hand=take;toast(`You picked up the ${PUPPET_NAMES[take]}`)}
-    else if(rr===1&&rc===1&&R.hand){const prev=R.stool;R.stool=R.hand;R.orient='up';R.hand=prev;puppetSetStool();puppetCheck()}
-    if(R.handM){player.remove(R.handM);R.handM=null}if(R.hand){const m=puppetThing(R.hand);m.scale.setScalar(.7);m.position.set(0,1.1,0);m.traverse(o=>o.castShadow=false);m.userData.carry=true;player.add(m);R.handM=m}}
+  if(R.g==='puppet')puppetArrive(R);
   if(R.g==='mix'){if(R.pads[k]){R.pads[k]==='wash'?R.mine.clear():R.mine.add(R.pads[k]);toast(`You are now ${ypMixName(R.mine)==='none'?'clean':ypMixName(R.mine).toUpperCase()}`)}
     if(R.lamps[k]&&!R.lit[k]){const want=R.lamps[k],have=ypMixName(R.mine);if(have===want){R.lit[k]=true;toast(`${want.toUpperCase()} lamp lit!`)}else toast(`This lamp needs ${want.toUpperCase()}\nYou are ${have==='none'?'clean':have}`)}}
   if(R.g==='light'&&R.btn[k]){R.btn[k].forEach(i=>R.on[i]^=1)}
@@ -2046,7 +2065,7 @@ async function ypMove(r,c,single){const R=room;if(busy||!R||R.kind!=='yp'||(R.do
   busy=true;await roomWalk(path);busy=false;ypArrive()}
 function ypTap(obj){const R=room;if(R.g==='drawing'&&!busy){act();if(obj.userData.yp==='piece'){const c=obj.userData.col;if(R.carry===c)drawingTurn();else{const sp=DRAW_SPOTS[c];if(sp[0]>=0)ypMove(sp[0],sp[1])}return}if(obj.userData.yp==='paper'){if(rr===0&&rc===1)drawingArrive(R);else ypMove(0,1);return}const k=R.sh.floor.indexOf(obj);if(k>=0){const r=Math.floor(k/3),c=k%3;if(r===rr&&c===rc)drawingArrive(R);else ypMove(r,c)}return}if(busy||R.done){if(R.done)toast('Solved ✓ — return to the surface');return}act();
   if(obj.userData.yp==='shape'){ypTurn('turn');return}
-  if(obj.userData.yp==='puppet'){puppetTurn();return}
+  if(obj.userData.yp==='puppet'){const si=obj.userData.stool;if(si===undefined)return;const st=R.stools[si];if(st.at[0]===rr&&st.at[1]===rc||true)puppetTurn(si);return}
   if(obj.userData.yp==='piece'){const c=obj.userData.col;if(R.carry===c)drawingTurn();else{const sp=DRAW_SPOTS[c];if(sp[0]>=0)ypMove(sp[0],sp[1])}return}
   if(obj.userData.yp==='teddy'){const i=obj.userData.toy;if(R.carry===i)hideDrop();else{const t=R.toys[i];if(t.at[0]===rr&&t.at[1]===rc)hidePick(R);else ypMove(t.at[0],t.at[1])}return}
   const k=R.sh.floor.indexOf(obj);if(k<0)return;const r=Math.floor(k/3),c=k%3;
@@ -2076,7 +2095,7 @@ async function enterRoom(){const e=entAt(on);if(!e||busy)return;
   const B={todo:buildGreenDoor,clock:buildClock,sudoku:buildSudoku,sudoku6:buildSudoku6,sky:buildBlueAlignment,water:buildWaterReveal,blueHard:buildBlueAlignment,solar:buildSolar,yellow:buildYP,pink:buildYP,lamps:buildLamps,stroke:buildStroke,gemdoor:buildGemDoor,pedestal:buildPedestal}[e.type];
   room=B(pa.z+1,pa.x+1,e);room.ent=e;where='room';
   if(room.kind==='solar'||room.kind==='yp'){[rr,rc]=room.spawn}else if(room.kind==='A'){lampDraw();rr=1;rc=1}else if(room.kind==='B'){rr=1;rc=1}else if(room.kind==='blueAlign'){rr=1;rc=-1}else if(room.kind==='waterReveal'){rr=room.startCell.r+1;rc=room.startCell.c}else{rr=2;rc=1}
-  enterRoomSpace();if(room.kind==='solar'){az=24;el=50}else if(room.kind==='yp'&&room.g==='puppet'){az=8;el=26}else if(room.kind==='sudoku6'&&room.phase==='floor'){az=-90;el=48}else if(['blueAlign','waterReveal','sudoku6'].includes(room.kind))setSharedPuzzleArrival(room);camSnap();await dropIn();if(room.kind==='solar')solarUpdate();if(room.kind==='yp')ypDraw();if(['blueAlign','waterReveal','sudoku6'].includes(room.kind))player.position.copy(room.entryPad.position).setY(RY+.16);busy=false;leaveGlow=false;hud();
+  enterRoomSpace();if(room.kind==='solar'){az=24;el=50}else if(room.kind==='yp'&&room.g==='puppet'){az=room.walls&&room.walls.length>1?32:8;el=26}else if(room.kind==='sudoku6'&&room.phase==='floor'){az=-90;el=48}else if(['blueAlign','waterReveal','sudoku6'].includes(room.kind))setSharedPuzzleArrival(room);camSnap();await dropIn();if(room.kind==='solar')solarUpdate();if(room.kind==='yp')ypDraw();if(['blueAlign','waterReveal','sudoku6'].includes(room.kind))player.position.copy(room.entryPad.position).setY(RY+.16);busy=false;leaveGlow=false;hud();
   if(room.kind==='sudoku6')showSudokuUI();
   const intro={clock:'One numeral looks different…',sudoku:'An empty square…\nWhich number belongs here?',sudoku6:'SUDOKU\nComplete the grid (1–6)',sky:'Find the number among the twinkling stars.\nHold the correct view steady, then cross it to the door.',water:'Form the signed number using exactly +3 shells and −4 shells.\nA wrong seven-change attempt resets.',blueHard:'FIND TWO NUMBERS\nAfter finding the first, search the sky again for the second.',solar:'Turn the mirrors so sunlight\nreaches every crystal.',yellow:`Yellow ${(e.ypLevel??0)+1} · colour match`,pink:`Pink ${(e.ypLevel??0)+1} · shape puzzle`,lamps:'Step on the buttons\nto light all three lamps',
     stroke:'Draw the shape on the wall\nin one stroke',gemdoor:'This door is missing a gem',pedestal:'Something fits in this pedestal'}[e.type];
@@ -2246,7 +2265,7 @@ function hud(){document.body.classList.toggle('inside-game',where==='room'||wher
     if(painting)B('✕ Cancel pen',()=>{painting=false;hud()});
     else{if(arrived&&entAt(on))B(coarse?'Go inside':'Go inside <kbd>Enter</kbd>',enterRoom,'enterb','go3 pulse');const u=B(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.5 9.5A7.2 7.2 0 1 0 19 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14.5 9.6h4.6V5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${myTurns.length?`<em>${Math.min(99,myTurns.length)}</em>`:''}`,undoTurn,'undodial','dial'+(myTurns.length?'':' dim'));u.title='Undo the last turn';u.setAttribute('aria-label','Undo the last turn')}}
   else if(where==='room'){if(room.kind==='waterReveal'&&room.phase==='puzzle')B('Restart attempt',()=>resetWaterPuzzle(),'waterreset');if((room.kind==='A'||room.kind==='B')&&!room.done)B('⟲ Reset',resetRoom);if(room.kind==='solar'&&!room.done){SolarRooms.controls(B);B('⟲ Reset',solarReset)}if(room.kind==='yp'&&room.g==='drawing'&&room.stage==='door'&&BIG_KEY)B('Walk into the drawing ✨',coreBloom,'bloomb','go3 pulse');if(room.kind==='yp'&&!room.done){if(room.g==='hide'){if(room.carry>=0)B(`Put the ${room.toys[room.carry].name} down`,hideDrop,'hidedrop');if(room.phase==='calm')room.robots.forEach((rb,i)=>B(room.viewLens===rb.lens&&document.body.classList.contains('robot-view')?'Normal eyes':`${rb.lens[0].toUpperCase()+rb.lens.slice(1)} glasses`,()=>{const on=document.body.classList.contains('robot-view');if(on&&room.viewLens===rb.lens)hideToggleView(false);else{if(on)hideToggleView(false);hideToggleView(true,rb.lens)}},i?'hideview'+i:'hideview'));}
-    if(room.g==='puppet'&&room.stool)B('↻ Turn it',puppetTurn,'puppetturn');if(room.g==='drawing'&&room.carry){B('↻ Turn piece',drawingTurn,'drawturn');if(rr===0&&rc===1)B('Put it in',()=>drawingArrive(room),'drawput','go3')}if(room.g==='shadow'){B('↻ Turn',()=>ypTurn('turn'),'ypturn');B('⤾ Tip',()=>ypTurn('tip'),'yptip')}B('⟲ Reset',ypReset,'ypreset')}B('Return to surface',leaveRooms,'leaveb',leaveGlow?'go3 pulse':'')}
+    if(room.g==='puppet'&&room.stools.some(s=>s.stack.length))B('↻ Turn it',()=>puppetTurn(),'puppetturn');if(room.g==='drawing'&&room.carry){B('↻ Turn piece',drawingTurn,'drawturn');if(rr===0&&rc===1)B('Put it in',()=>drawingArrive(room),'drawput','go3')}if(room.g==='shadow'){B('↻ Turn',()=>ypTurn('turn'),'ypturn');B('⤾ Tip',()=>ypTurn('tip'),'yptip')}B('⟲ Reset',ypReset,'ypreset')}B('Return to surface',leaveRooms,'leaveb',leaveGlow?'go3 pulse':'')}
   if(where==='surface'&&ENT.length&&ENT.every(x=>x.solved))B('◉ Enter the Core',()=>{busy=true;fade(1,.5).then(()=>{cube.visible=false;scene.attach(player);body.rotation.set(-Math.PI/2,0,0);toCore()})},'coreb','go3 pulse');
   const g=$('gest');g.textContent=where==='surface'?(painting?(coarse?'Tap any tile to draw a crossroad':'Click any tile to draw a crossroad'):coarse?'Tap: walk · Swipe cube: turn row · Hold tile: turn path · Pinch: zoom':'Click: walk · Drag cube: turn row · Right-click: turn path · Wheel: zoom · Enter: go in'):where==='room'&&room.kind==='sudoku6'&&room.phase==='floor'?'Traverse: WASD / arrow keys · directions follow the camera · Return preserves progress':where==='room'&&['blueAlign','waterReveal'].includes(room.kind)&&room.phase==='traversal'?'Walk the glowing number with WASD/arrows or click adjacent pieces · reach the door':where==='room'&&room.kind==='waterReveal'&&room.phase==='puzzle'?'Move with WASD/arrows · click a shell or press Space · exactly +3 / −4':where==='room'?(room.hits?'Tap things in the room · Tap a bag item to use it':'Move with WASD/arrows or tap · drag to look · Return to surface exits'):'';
   // bag
