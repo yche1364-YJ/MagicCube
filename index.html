@@ -121,6 +121,34 @@
   @media (max-width:640px){#houseUI span{display:none}}
   #houseBack{position:fixed;left:12px;top:12px;z-index:70;border:1.5px solid #e2d6bd;border-radius:999px;background:#e8743a;color:#fff;font:800 13px -apple-system,'Segoe UI',sans-serif;padding:9px 14px;box-shadow:0 4px 0 #b9561f;cursor:pointer}
   body:has(#houseBack) #side{top:60px}
+  /* ===== simplified HUD: key ring · menu · one action + undo dial ===== */
+  #side,#cs-open,#devlink{display:none!important}
+  #demoQuick{display:none!important}body.devquick #demoQuick{display:flex!important}
+  body.on-surface #help{display:none!important}
+  #inv{left:12px!important;top:12px!important;bottom:auto!important;width:auto!important;max-width:min(360px,calc(100vw - 80px))!important;padding:6px!important;gap:6px!important;border-radius:999px!important;background:rgba(251,246,234,.95)!important}
+  #inv.open{border-radius:18px!important;padding:8px 10px 10px!important}
+  .keyring{display:flex;align-items:center;gap:6px;border:0;background:transparent;padding:4px 8px;cursor:pointer}
+  .keyring .ki{width:30px;height:18px}
+  .kd{width:13px;height:13px;border-radius:50%;border:1.6px solid var(--k);background:linear-gradient(to top,var(--c) var(--f),#fbf6ea var(--f))}
+  .kd.full{box-shadow:0 0 0 2px #fbf6ea,0 0 0 3.5px var(--k)}
+  .keypane{display:flex;flex-direction:column;gap:6px;width:min(320px,calc(100vw - 60px))}
+  .keypane .bigkey{width:100%;height:auto}.bigkey.done{filter:drop-shadow(0 0 6px #8bb86c)}
+  .kp-row{display:flex;flex-wrap:wrap;gap:4px 10px;font:700 11px -apple-system,Segoe UI,sans-serif;color:#5a4b3a}
+  .kp-row i{display:inline-block;width:10px;height:10px;border-radius:3px;border:1.2px solid;margin-right:4px;vertical-align:-1px}
+  .kp-note{font:500 11.5px -apple-system,Segoe UI,sans-serif;color:#8a7a62}
+  #inv .legacy{display:flex;flex-direction:column;gap:4px;border-top:1px dashed #d9ccb2;padding-top:6px}
+  #menuBtn{position:fixed;right:12px;top:12px;z-index:40;width:42px;height:42px;border-radius:50%;border:1.5px solid #e2d6bd;background:rgba(251,246,234,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;box-shadow:0 4px 14px rgba(107,90,69,.14)}
+  #menuBtn span{display:block;width:16px;height:2.4px;border-radius:2px;background:#6b5a45}
+  #menuPanel{position:fixed;right:12px;top:60px;z-index:40;display:none;flex-direction:column;min-width:190px;background:#fbf6ea;border:1.5px solid #e2d6bd;border-radius:14px;padding:6px;box-shadow:0 10px 30px rgba(107,90,69,.2)}
+  #menuPanel.open{display:flex}#menuPanel button{border:0;background:transparent;text-align:left;font:600 14px -apple-system,Segoe UI,sans-serif;color:#4a3d2f;padding:10px 12px;border-radius:10px;cursor:pointer}#menuPanel button:hover{background:#f1e8d6}
+  #howtoCard{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(74,61,47,.28)}#howtoCard.open{display:flex}
+  #howtoCard .hc{background:#fbf6ea;border:1.5px solid #e2d6bd;border-radius:18px;padding:18px 20px;width:min(340px,86vw);font:400 14px/1.5 -apple-system,Segoe UI,sans-serif;color:#4a3d2f;box-shadow:0 14px 40px rgba(107,90,69,.25)}
+  #howtoCard .hc>b{font-size:17px;color:#b9561f}#howtoCard p{margin:8px 0}#howtoCard button{margin-top:8px;border:0;border-radius:999px;background:#e8743a;color:#fff;font:700 14px -apple-system,sans-serif;padding:9px 18px;cursor:pointer}
+  .b.dial{width:52px;height:52px;border-radius:50%!important;padding:0!important;display:inline-flex;align-items:center;justify-content:center;position:relative;background:#fbf6ea!important;color:#6b5a45!important;border:2px solid #6b5a45!important;box-shadow:inset 0 0 0 5px #efe5d1,0 4px 0 #d9ccb2!important}
+  .b.dial svg{width:26px;height:26px}.b.dial em{position:absolute;right:-4px;top:-4px;min-width:20px;height:20px;border-radius:10px;background:#e8743a;color:#fff;font:800 11px/20px -apple-system,sans-serif;font-style:normal}
+  .b.dial.dim{opacity:.45}
+  .b kbd{font:700 10.5px ui-monospace,Menlo,monospace;border:1px solid rgba(255,255,255,.65);border-radius:5px;padding:1px 5px;margin-left:6px;opacity:.85}
+  @media (max-width:560px){#gest{display:none}}
   /* ===== UI pass: one light style for every panel and button ===== */
   #help,#stat,#map,#inv,#sudokuUI,#panel,#side>div{background:rgba(251,246,234,.94);border:1.5px solid var(--line);box-shadow:0 6px 18px rgba(107,90,69,.14);color:var(--ink)}
   .seg{background:var(--paper2)}.segb{color:var(--ink2)}.segb.on{background:var(--acc);color:#fff}
@@ -167,6 +195,9 @@
   <button data-entry="blue-1">B1</button><button data-entry="blue-2">B2</button><button data-entry="blue-3">B3</button><button data-entry="blue-4">B4</button><button data-entry="blue-5">B5</button><button data-action="solve">Solve room</button>
 </div>
 <div id="inv"></div>
+<button id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+<div id="menuPanel"><button data-m="howto">How to play</button><button data-m="explorer">Change explorer</button><button data-m="dev">Dev tool</button><button data-m="quick">Dev shortcuts</button></div>
+<div id="howtoCard"><div class="hc"><b>How to play</b><div id="howtoBody"></div><button id="howtoClose">Got it</button></div></div>
 <div id="sudokuUI"><div id="sudokuNote"></div><div id="sudokuBankTitle">AVAILABLE NUMBER TILES</div><div id="sudokuNums"></div></div>
 <div id="bar"></div>
 <div id="gest"></div>
@@ -2054,7 +2085,33 @@ async function devOpenEntry(spec){
 }
 async function devSolveCurrent(){if(!room||room.done)return;if(room.kind==='sudoku6'){if(room.phase==='puzzle'){room.ent.discoveries.forEach(x=>room.ent.unlockedValues.add(x.value));room.values=room.def.solution.map(row=>row.slice());room.ent.values=room.values;refreshSudokuMeshes();showSudokuUI();checkSudoku6()}else if(room.phase==='floor')await qaWalkRoute();return}if(['blueAlign','waterReveal'].includes(room.kind))return devSolveBlue();if(room.kind==='solar')return solarDevSolve();if(room.kind==='yp')return ypDevSolve();toast('No instant solve is registered for this room yet')}
 if(['127.0.0.1','localhost','croth03.github.io'].includes(location.hostname)){const q=$('demoQuick');q.style.display='flex';q.querySelectorAll('[data-entry]').forEach(b=>b.onclick=()=>devOpenEntry(b.dataset.entry));q.querySelector('[data-action="solve"]').onclick=devSolveCurrent}
-function hud(){document.body.classList.toggle('inside-game',where!=='surface');let help='',stat='';const bb='style="display:inline;font-size:inherit"';const gl=(goal&&where==='surface'?'<br><span style="color:#b9561f">★ Walk to the glowing tile.</span>':'')+(painting?'<br><span style="color:#b9561f">✏️ Tap a tile to draw a crossroad.</span>':'');
+
+// ================= BIG KEY: five territories, each 4 room tiles + 1 centre emblem =================
+const TERR={white:{col:'#e2dbc9',ink:'#8a7a62'},blue:{col:'#63b3c2',ink:'#2f6f7c'},orange:{col:'#e99d56',ink:'#a5621f'},yellow:{col:'#e9c46e',ink:'#9a7426'},pink:{col:'#e48c77',ink:'#a04f3c'}};
+const TERR_TILES={
+  white:['M80 85 L80 27 A58 58 0 0 1 138 85 Z','M80 85 L138 85 A58 58 0 0 1 80 143 Z','M80 85 L80 143 A58 58 0 0 1 22 85 Z','M80 85 L22 85 A58 58 0 0 1 80 27 Z'],
+  blue:['M138 63h32v22h-32z','M170 63h32v22h-32z','M138 85h32v22h-32z','M170 85h32v22h-32z'],
+  orange:['M202 71h33v28h-33z','M235 71h33v28h-33z','M268 71h33v28h-33z','M301 71h33v28h-33z'],
+  yellow:['M262 99h17v22h-17z','M279 99h17v22h-17z','M262 121h17v22h-17z','M279 121h17v22h-17z'],
+  pink:['M302 99h15v30h-15z','M317 99h15v30h-15z','M302 129h15v30h-15z','M317 129h15v30h-15z']};
+const TERR_EMBLEM={
+  white:(c)=>`<g transform="translate(80 85)"><rect x="-11" y="-11" width="22" height="22" rx="3" fill="${c}"/><path d="M-4 -11V11M4 -11V11M-11 -4H11M-11 4H11" stroke="#fbf6ea" stroke-width="1.6"/></g>`,
+  blue:(c)=>`<polygon transform="translate(170 85)" points="0,-12 3.5,-4 12,-4 5,1.5 7.5,10 0,5 -7.5,10 -5,1.5 -12,-4 -3.5,-4" fill="${c}"/>`,
+  orange:(c)=>`<g transform="translate(268 85)" stroke="${c}" stroke-width="2.4" stroke-linecap="round"><circle r="6" fill="${c}"/><path d="M0-12V-9M0 9V12M-12 0H-9M9 0H12M-8.5-8.5L-6.4-6.4M8.5-8.5L6.4-6.4M-8.5 8.5L-6.4 6.4M8.5 8.5L6.4 6.4"/></g>`,
+  yellow:(c)=>`<path transform="translate(279 121)" d="M0-10C5-3 7 1 7 4A7 7 0 0 1-7 4C-7 1-5-3 0-10Z" fill="${c}"/>`,
+  pink:(c)=>`<polygon transform="translate(317 129)" points="0,-10 9,7 -9,7" fill="${c}" stroke-linejoin="round"/>`};
+const BIGKEY_OUTLINE='M80 27a58 58 0 1 1 0 116a58 58 0 1 1 0-116z M138 63h64v8h132v28h-2v60h-30v-30h-4v22h-34v-22h-62v8h-64z';
+function bigKeySVG(opts={}){const prog=opts.prog||KEY_PROGRESS,done=KEY_COLORS.every(c=>prog[c].green);let h=`<svg viewBox="0 0 340 170" class="bigkey${done?' done':''}" aria-label="Big key">`;
+  h+=`<path d="${BIGKEY_OUTLINE}" fill="#fbf6ea"/>`;
+  KEY_COLORS.forEach(c=>{const T=TERR[c],p=prog[c];TERR_TILES[c].forEach((d,i)=>{const on=i<p.pieces;h+=`<path d="${d}" fill="${on?T.col:'#fbf6ea'}" stroke="${on?T.ink:'#c9b99a'}" stroke-width="${on?1.4:1}" ${on?'':'stroke-dasharray="3 3"'}/>`});
+    h+=p.green?TERR_EMBLEM[c](T.ink):`<g opacity=".28">${TERR_EMBLEM[c]('#8a7a62')}</g>`});
+  h+=`<circle cx="80" cy="85" r="15" fill="#efe5d1" stroke="#6b5a45" stroke-width="2"/>`;
+  h+=`<path d="${BIGKEY_OUTLINE}" fill="none" stroke="${done?'#4f7a3a':'#6b5a45'}" stroke-width="${done?4:2.5}" stroke-linejoin="round"/></svg>`;return h}
+function legacyKeyCards(iv){const keySvg=p=>`<svg viewBox="0 0 110 60" aria-hidden="true"><path class="keypiece ${p>0?'on':''}" d="M8 30a20 20 0 0 1 20-20v14a6 6 0 0 0-6 6z"/><path class="keypiece ${p>1?'on':''}" d="M22 30a6 6 0 0 0 6 6v14A20 20 0 0 1 8 30z"/><path class="keypiece ${p>2?'on':''}" d="M28 24h48v12H28z"/><path class="keypiece ${p>3?'on':''}" d="M76 24h25v12H90v12H78V36h-2z"/></svg>`;
+  KEY_COLORS.forEach(color=>{const p=KEY_PROGRESS[color],d=document.createElement('div');d.className=`keycard ${color}`;d.innerHTML=`${keySvg(p.pieces)}<div class="keyname">${color.toUpperCase()} KEY<span class="keycount">${p.pieces} / 4 pieces</span></div>`;iv.appendChild(d)});
+  const greenParts=KEY_COLORS.map(c=>KEY_PROGRESS[c].green),greenCount=greenParts.filter(Boolean).length,green=document.createElement('div');green.className='keycard green';green.innerHTML=`<svg viewBox="0 0 110 60" aria-hidden="true"><path class="keypiece ${greenParts[0]?'on':''}" d="M8 30a20 20 0 0 1 20-20v14a6 6 0 0 0-6 6z"/><path class="keypiece ${greenParts[1]?'on':''}" d="M22 30a6 6 0 0 0 6 6v14A20 20 0 0 1 8 30z"/><path class="keypiece ${greenParts[2]?'on':''}" d="M28 24h24v12H28z"/><path class="keypiece ${greenParts[3]?'on':''}" d="M52 24h24v12H52z"/><path class="keypiece ${greenParts[4]?'on':''}" d="M76 24h25v12H90v12H78V36h-2z"/></svg><div class="keyname">GREEN KEY<span class="keycount">${greenCount} / 5 pieces</span></div>`;iv.appendChild(green)}
+let keyOpen=false;
+function hud(){document.body.classList.toggle('inside-game',where!=='surface');document.body.classList.toggle('on-surface',where==='surface');let help='',stat='';const bb='style="display:inline;font-size:inherit"';const gl=(goal&&where==='surface'?'<br><span style="color:#b9561f">★ Walk to the glowing tile.</span>':'')+(painting?'<br><span style="color:#b9561f">✏️ Tap a tile to draw a crossroad.</span>':'');
   if(where==='surface'){help=coarse?`<b style="color:#4f8a3a">EXPLORE THE CUBE</b><i><b ${bb}>Tap</b> a tile to walk · <b ${bb}>swipe</b> the cube to turn a row.<br><b ${bb}>Hold</b> a tile to rotate its path · drag empty space to look · pinch to zoom.</i>`
       :`<b style="color:#4f8a3a">EXPLORE THE CUBE</b><i><b ${bb}>Click</b> a tile to walk (or WASD) · <b ${bb}>drag</b> the cube to turn a row.<br><b ${bb}>Right-click</b> rotates a path · drag empty space to look · wheel zooms.</i>`;
     stat=`FACES <span style="color:#3d8fa1">${facesDone} / 6</span>`}
@@ -2079,21 +2136,39 @@ function hud(){document.body.classList.toggle('inside-game',where!=='surface');l
   const bar0=$('bar');bar0.innerHTML='';const row=document.createElement('div');row.className='row';bar0.appendChild(row);
   const B=(t,f,id,cls='')=>{const b=document.createElement('button');b.className='b '+cls;if(id)b.id=id;b.innerHTML=t;b.onclick=f;row.appendChild(b);return b};
   if(where==='surface'){
-    if(entAt(on)&&arrived&&!painting)B('Enter',enterRoom,'puzb','go3 pulse');
     if(painting)B('✕ Cancel pen',()=>{painting=false;hud()});
-    else{if(arrived&&entAt(on))B('Go inside ↵',enterRoom,'enterb','go3 pulse');B('↶ Undo turn',undoTurn,'',(myTurns.length?'':'dim '))}}
+    else{if(arrived&&entAt(on))B(coarse?'Go inside':'Go inside <kbd>Enter</kbd>',enterRoom,'enterb','go3 pulse');const u=B(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.5 9.5A7.2 7.2 0 1 0 19 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14.5 9.6h4.6V5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${myTurns.length?`<em>${Math.min(99,myTurns.length)}</em>`:''}`,undoTurn,'undodial','dial'+(myTurns.length?'':' dim'));u.title='Undo the last turn';u.setAttribute('aria-label','Undo the last turn')}}
   else if(where==='room'){if(room.kind==='waterReveal'&&room.phase==='puzzle')B('Restart attempt',()=>resetWaterPuzzle(),'waterreset');if((room.kind==='A'||room.kind==='B')&&!room.done)B('⟲ Reset',resetRoom);if(room.kind==='solar'&&!room.done){SolarRooms.controls(B);B('⟲ Reset',solarReset)}if(room.kind==='yp'&&!room.done){if(room.g==='hide'){if(room.carry)B('Put Teddy down',hideDrop,'hidedrop');if(room.phase==='calm')B(document.body.classList.contains('robot-view')?'Normal eyes':'Robot\'s glasses',()=>hideToggleView(),'hideview');}
     if(room.g==='puppet'&&room.stool)B('↻ Turn it',puppetTurn,'puppetturn');if(room.g==='shadow'){B('↻ Turn',()=>ypTurn('turn'),'ypturn');B('⤾ Tip',()=>ypTurn('tip'),'yptip')}B('⟲ Reset',ypReset,'ypreset')}B('Return to surface',leaveRooms,'leaveb',leaveGlow?'go3 pulse':'')}
   if(where==='surface'&&ENT.length&&ENT.every(x=>x.solved))B('◉ Enter the Core',()=>{busy=true;fade(1,.5).then(()=>{cube.visible=false;scene.attach(player);body.rotation.set(-Math.PI/2,0,0);toCore()})},'coreb','go3 pulse');
   const g=$('gest');g.textContent=where==='surface'?(painting?(coarse?'Tap any tile to draw a crossroad':'Click any tile to draw a crossroad'):coarse?'Tap: walk · Swipe cube: turn row · Hold tile: turn path · Pinch: zoom':'Click: walk · Drag cube: turn row · Right-click: turn path · Wheel: zoom · Enter: go in'):where==='room'&&room.kind==='sudoku6'&&room.phase==='floor'?'Traverse: WASD / arrow keys · directions follow the camera · Return preserves progress':where==='room'&&['blueAlign','waterReveal'].includes(room.kind)&&room.phase==='traversal'?'Walk the glowing number with WASD/arrows or click adjacent pieces · reach the door':where==='room'&&room.kind==='waterReveal'&&room.phase==='puzzle'?'Move with WASD/arrows · click a shell or press Space · exactly +3 / −4':where==='room'?(room.hits?'Tap things in the room · Tap a bag item to use it':'Move with WASD/arrows or tap · drag to look · Return to surface exits'):'';
   // bag
-  const iv=$('inv');iv.innerHTML='<div class="ttl">INVENTORY</div>';
-  const keySvg=p=>`<svg viewBox="0 0 110 60" aria-hidden="true"><path class="keypiece ${p>0?'on':''}" d="M8 30a20 20 0 0 1 20-20v14a6 6 0 0 0-6 6z"/><path class="keypiece ${p>1?'on':''}" d="M22 30a6 6 0 0 0 6 6v14A20 20 0 0 1 8 30z"/><path class="keypiece ${p>2?'on':''}" d="M28 24h48v12H28z"/><path class="keypiece ${p>3?'on':''}" d="M76 24h25v12H90v12H78V36h-2z"/></svg>`;
-  KEY_COLORS.forEach(color=>{const p=KEY_PROGRESS[color],d=document.createElement('div');d.className=`keycard ${color}`;d.innerHTML=`${keySvg(p.pieces)}<div class="keyname">${color.toUpperCase()} KEY<span class="keycount">${p.pieces} / 4 pieces</span></div>`;iv.appendChild(d)});
-  const greenParts=KEY_COLORS.map(c=>KEY_PROGRESS[c].green),greenCount=greenParts.filter(Boolean).length,green=document.createElement('div');green.className='keycard green';green.innerHTML=`<svg viewBox="0 0 110 60" aria-hidden="true"><path class="keypiece ${greenParts[0]?'on':''}" d="M8 30a20 20 0 0 1 20-20v14a6 6 0 0 0-6 6z"/><path class="keypiece ${greenParts[1]?'on':''}" d="M22 30a6 6 0 0 0 6 6v14A20 20 0 0 1 8 30z"/><path class="keypiece ${greenParts[2]?'on':''}" d="M28 24h24v12H28z"/><path class="keypiece ${greenParts[3]?'on':''}" d="M52 24h24v12H52z"/><path class="keypiece ${greenParts[4]?'on':''}" d="M76 24h25v12H90v12H78V36h-2z"/></svg><div class="keyname">GREEN KEY<span class="keycount">${greenCount} / 5 pieces</span></div>`;iv.appendChild(green);
-  if(inv.length){const t=document.createElement('div');t.className='invsection';t.textContent='COLLECTED ITEMS';iv.appendChild(t)}else{const t=document.createElement('div');t.className='invsection';t.textContent='NO COLLECTED ITEMS';iv.appendChild(t)}
+  const iv=$('inv');iv.innerHTML='';iv.classList.toggle('open',keyOpen);
+  const ring=document.createElement('button');ring.className='keyring';ring.setAttribute('aria-label','Big key');
+  ring.innerHTML=`<svg viewBox="0 0 34 20" class="ki" aria-hidden="true"><circle cx="8" cy="10" r="6.5" fill="none" stroke="#6b5a45" stroke-width="2.4"/><path d="M14 8.6h18v2.8h-3v4h-3v-4h-2v3h-3v-3h-7z" fill="#6b5a45"/></svg>`+
+    KEY_COLORS.map(c=>{const p=KEY_PROGRESS[c],f=p.green?1:p.pieces/4;return `<span class="kd${p.green?' full':''}" style="--c:${TERR[c].col};--k:${TERR[c].ink};--f:${Math.round(f*100)}%"></span>`}).join('');
+  ring.onclick=()=>{keyOpen=!keyOpen;hud()};iv.appendChild(ring);
+  if(keyOpen){const pane=document.createElement('div');pane.className='keypane';const n=KEY_COLORS.filter(c=>KEY_PROGRESS[c].green).length;
+    pane.innerHTML=bigKeySVG()+`<div class="kp-row">${KEY_COLORS.map(c=>{const p=KEY_PROGRESS[c];return `<span><i style="background:${TERR[c].col};border-color:${TERR[c].ink}"></i>${c[0].toUpperCase()+c.slice(1)} ${p.pieces}/4${p.green?' ✓':''}</span>`}).join('')}</div>`+
+      `<div class="kp-note">${n===5?'The big key is ready. Take it to the green door.':'Each room fills a tile. Each centre room adds its emblem.'}</div>`;iv.appendChild(pane);
+    if(document.body.classList.contains('devquick')){const lg=document.createElement('div');lg.className='legacy';legacyKeyCards(lg);iv.appendChild(lg)}}
+  if(inv.length){const t=document.createElement('div');t.className='invsection';t.textContent='COLLECTED ITEMS';iv.appendChild(t)}
   const shelf=document.createElement('div');shelf.className='itemshelf';iv.appendChild(shelf);inv.forEach(it=>{const d=document.createElement('button');d.className='chip'+(it.kind==='num'?' numchip':'');d.dataset.id=it.id;d.title=it.name;d.innerHTML=`<span style="color:${it.kind==='num'?'#111':it.color}">${it.glyph}</span>`;d.onclick=()=>useItem(it);shelf.appendChild(d)})}
 function toast(s,duration=2000){const el=$('toast');el.innerHTML=s.replace(/\n/g,'<br><span style="font-size:16px;font-weight:600">');el.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.opacity=0,duration)}
+
+// ================= menu: how to play · explorer · Dev · dev shortcuts =================
+(function(){const mb=document.getElementById('menuBtn'),mp=document.getElementById('menuPanel'),hc=document.getElementById('howtoCard');
+  mb.onclick=e=>{e.stopPropagation();mp.classList.toggle('open')};addEventListener('pointerdown',e=>{if(!mp.contains(e.target)&&!mb.contains(e.target))mp.classList.remove('open')});
+  const howto=()=>{const touch=matchMedia('(pointer:coarse)').matches;document.getElementById('howtoBody').innerHTML=(touch?
+    '<p><b>Tap</b> a tile to walk.</p><p><b>Swipe</b> the cube to turn a row and join the paths.</p><p><b>Hold</b> a tile to turn its path.</p><p><b>Drag</b> empty space to look around, <b>pinch</b> to zoom.</p>':
+    '<p><b>Click</b> a tile to walk, or use WASD.</p><p><b>Drag</b> the cube to turn a row and join the paths.</p><p><b>Right-click</b> a tile to turn its path.</p><p><b>Drag</b> empty space to look around, <b>scroll</b> to zoom.</p>')+
+    '<p>Every room you solve fills a tile of the big key. Fill all five colours, then find the green door.</p>';hc.classList.add('open')};
+  document.getElementById('howtoClose').onclick=()=>hc.classList.remove('open');
+  mp.addEventListener('click',e=>{const m=e.target.dataset.m;if(!m)return;mp.classList.remove('open');
+    if(m==='howto')howto();if(m==='explorer'){const b=document.getElementById('cs-open');if(b)b.click()}
+    if(m==='dev'){const a=document.getElementById('devlink');if(a)location.href=a.getAttribute('href')}
+    if(m==='quick'){document.body.classList.toggle('devquick');hud()}});
+  if(new URLSearchParams(location.search).get('dev')==='1')document.body.classList.add('devquick');window.showHowTo=howto})();
 
 // ================= loop =================
 const clock=new THREE.Clock();
