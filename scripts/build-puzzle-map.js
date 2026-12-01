@@ -28,7 +28,9 @@ const engineSrc = grab(/SOLAR ENGINE[^\n]*\n([\s\S]*?)\/\* ===== END SOLAR ENGIN
 const box = { globalThis: {} }; vm.runInNewContext(engineSrc, box);
 const orange = box.globalThis.SolarEngine.levels.map(l => ({ name: l.name, rule: l.lesson + ` (${l.mirrors.length} mirrors, ${l.receivers.length} receiver${l.receivers.length > 1 ? "s" : ""})` }));
 const yp = evalExpr(grab(/const YP_LEVELS=(\{[\s\S]*?\]\});/, "YP_LEVELS"));
-const YP_RULE = { paint: "Change floor colours to copy the picture on the wall.", mix: "Stop on paint pads to mix the target colour.",
+const YP_RULE = { hide: "The robot only sees red. Hide its teddy on a tile where he disappears under the red filter.",
+  puppet: "Put the right everyday thing on the stool so the lamp casts the target shadow (a tent).",
+  paint: "Change floor colours to copy the picture on the wall.", mix: "Stop on paint pads to mix the target colour.",
   light: "Switch coloured lamps so the crystal glows the target colour.", seq: "Watch the wall, then step on the colours in order.",
   latin: "Swap tiles so no colour repeats in a row or column.", shadow: "Turn and tip the block until its shadow matches.",
   push: "Push blocks into both outlines.", sorter: "Carry each shape to the hole it fits.",
