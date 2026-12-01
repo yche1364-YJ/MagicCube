@@ -1740,7 +1740,7 @@ function solarDevSolve(){const R=room;if(!R||R.kind!=='solar'||R.done)return;con
 // Level is chosen by trigger, not position: the Nth time you enter a colour you get its level N.
 const ypVisits={yellow:0,pink:0};
 const YP_LEVELS={
-  yellow:[{g:'hide',name:'Hide the teddy'},{g:'mix',name:'Mix colours'},{g:'light',name:'Coloured light'},{g:'seq',name:'Colour sequence'},{g:'latin',name:'Restore a face'}],
+  yellow:[{g:'hide',name:'Hide the teddy',cfg:{tiles:[['#2f3e74','#5aa65a','#6a4c9c'],['#f08a3c',null,'#3b3b46'],['#2f8f8a','#ef8fa8','#4f8f4f']],robots:[{at:[1,1],lenses:['red']}],toys:[{kind:'teddy',col:'#d9473b',at:[0,1]}],tip:'When the robot ducks and spins, it sees only RED. Hide Teddy on a tile where he disappears.'}},{g:'hide',name:'Blue teddy',cfg:{tiles:[['#f2c94c','#ef8fa8','#f08a3c'],['#f5f1e8',null,'#d9473b'],['#2f3e74','#f7d4a0','#5aa65a']],robots:[{at:[1,1],lenses:['red']}],toys:[{kind:'teddy',col:'#3d7fd1',at:[0,0]}],tip:'This teddy is BLUE. Through red glasses, blue looks dark. Find a tile that looks just as dark.'}},{g:'hide',name:'Two robots',cfg:{tiles:[['#ef8fa8',null,'#3d7fd1'],['#f5f1e8',null,'#2f3e74'],['#f08a3c','#e9a3c9','#5aa65a']],robots:[{at:[1,1],lenses:['red']},{at:[0,1],lenses:['blue']}],toys:[{kind:'teddy',col:'#d9473b',at:[1,0]}],tip:'One robot wears RED glasses, the other BLUE. Only one tile fools them both.'}},{g:'hide',name:'New glasses',cfg:{tiles:[['#f08a3c','#2f3e74','#8fd08a'],['#3b3b46',null,'#6a4c9c'],['#ef8fa8','#3d7fd1','#6cc0c8']],robots:[{at:[1,1],lenses:['red','green']}],need:2,toys:[{kind:'teddy',col:'#f2c94c',at:[1,0]}],tip:'The robot changes glasses after each look: RED, then GREEN. Stay hidden twice — move Teddy in between.'}},{g:'hide',name:'Hide everything',cfg:{tiles:[['#e8603a',null,'#2f8f8a'],['#f5f1e8',null,'#ef8fa8'],['#3d3d6a','#f2c94c','#8fd08a']],robots:[{at:[1,1],lenses:['red']},{at:[0,1],lenses:['green']}],toys:[{kind:'teddy',col:'#d9473b',at:[1,0]},{kind:'ball',col:'#3d7fd1',at:[2,2]}],tip:'Two robots, RED and GREEN glasses, two toys. Each toy has one tile where both robots miss it.'}}],
   pink:[{g:'puppet',name:'Shadow puppets'},{g:'push',name:'Push the pieces'},{g:'sorter',name:'Shape sorter'},{g:'stroke',name:'Walk the shape'},{g:'net',name:'Fold the net'}]};
 const YC={pink:'#ff6b81',blue:'#5aa2ff',yellow:'#ffcf3f',green:'#4fcf8c',orange:'#ff9a45',purple:'#9b6bff',brown:'#8a5a3c',red:'#e5484d',none:'#d9c7a8'};
 function ypBoard(w=2.6,h=1.3){const c=document.createElement('canvas');c.width=512;c.height=256;const tex=new THREE.CanvasTexture(c);
@@ -1758,30 +1758,13 @@ function buildYP(rP,cP,e){
 const sameGrid=(a,b)=>a.every((row,i)=>row.every((v,j)=>v===b[i][j]));
 const YP_INIT={
  // ---- YELLOW L1 · Hide the teddy: the robot only sees RED. Hide Teddy where he blends in under red.
- hide(R){R.tiles=[['#2f3e74','#5aa65a','#6a4c9c'],['#f08a3c','#ece4d2','#3b3b46'],['#2f8f8a','#ef8fa8','#4f8f4f']];R.bearCol='#d9473b';R.bearHome=[0,1];R.bear=[0,1];R.carry=false;R.blocked=['1,1'];R.phase='calm';R.left=7;
-  R.sh.floor.forEach((t,i)=>{t.material.color.set(R.tiles[Math.floor(i/3)][i%3]);t.material.map=null;t.material.needsUpdate=true});
-  // a round, friendly robot on the middle tile
-  const bot=new THREE.Group(),mt=(c,o={})=>std(c,Object.assign({roughness:.45},o));
-  const body=new THREE.Mesh(new THREE.SphereGeometry(.27,28,20),mt('#fbf5e6'));body.scale.set(1,.92,.95);body.position.y=.36;bot.add(body);
-  const belly=new THREE.Mesh(new THREE.CircleGeometry(.11,24),mt('#e48c77'));belly.position.set(0,.33,.255);bot.add(belly);
-  [-1,1].forEach(sx=>{const arm=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.2,12),mt('#e9c46e'));arm.position.set(sx*.29,.36,0);arm.rotation.z=sx*.5;bot.add(arm);
-    const foot=new THREE.Mesh(new THREE.SphereGeometry(.08,14,10),mt('#6b5a45'));foot.scale.set(1,.55,1.25);foot.position.set(sx*.12,.06,.03);bot.add(foot)});
-  const head=new THREE.Group();head.position.y=.74;bot.add(head);R.head=head;R.headY=.74;
-  const dome=new THREE.Mesh(new THREE.SphereGeometry(.24,28,20),mt('#fbf5e6'));dome.scale.set(1.08,.9,1);head.add(dome);
-  const visor=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.14,28,1,true,-Math.PI/2.2,Math.PI/1.1),mt('#3b3b46',{side:2}));visor.position.set(0,0,.06);head.add(visor);
-  const eye=new THREE.Mesh(new THREE.SphereGeometry(.075,20,14),mt('#e5484d',{emissive:new THREE.Color('#e5484d').multiplyScalar(.7)}));eye.scale.z=.5;eye.position.set(0,0,.2);head.add(eye);R.eye=eye;
-  [-1,1].forEach(sx=>{const ck=new THREE.Mesh(new THREE.SphereGeometry(.035,12,8),mt('#f2a9a0'));ck.position.set(sx*.14,-.09,.18);head.add(ck)});
-  const ant=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.16,6),mt('#6b5a45'));ant.position.y=.27;head.add(ant);
-  const bulb=new THREE.Mesh(new THREE.SphereGeometry(.045,12,10),mt('#e9c46e',{emissive:new THREE.Color('#e9c46e').multiplyScalar(.4)}));bulb.position.y=.36;head.add(bulb);R.bulb=bulb;
-  bot.position.copy(roomPos(1,1)).setY(RY+.12);roomG.add(bot);R.bot=bot;
-  const bear=new THREE.Group(),bm=mt(R.bearCol,{roughness:.9,emissive:new THREE.Color(R.bearCol).multiplyScalar(.45)});
-  const bb=new THREE.Mesh(new THREE.SphereGeometry(.16,18,14),bm);bb.scale.set(1,1.15,.9);bb.position.y=.17;bear.add(bb);
-  const bh=new THREE.Mesh(new THREE.SphereGeometry(.12,18,14),bm);bh.position.y=.42;bear.add(bh);
-  [-.09,.09].forEach(x=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.05,12,10),bm);e.position.set(x,.52,0);bear.add(e)});
-  const sn=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),mt('#b5382e'));sn.position.set(0,.4,.11);bear.add(sn);
-  bear.userData.carry=true;bear.traverse(o=>{if(o.isMesh){o.userData.yp='teddy';o.castShadow=true}});R.bearM=bear;roomG.add(bear);R.objs.push(...bear.children);ypPlaceBear();
-  R.tip='When the robot ducks its head and spins, it sees only RED. Hide Teddy on a tile where he disappears before it looks.';
-  setTimeout(()=>hideLoop(R),600)},
+ hide(R){const lv=YP_LEVELS[R.e.type][R.e.ypLevel],C=lv.cfg;R.tiles=C.tiles;R.need=C.need||1;R.survived=0;R.round=0;R.carry=-1;R.phase='calm';R.base=C.time||(C.toys.length>1?13:7);R.left=R.base;
+  R.blocked=C.robots.map(rb=>rb.at.join(','));
+  R.sh.floor.forEach((t,i)=>{const c=C.tiles[Math.floor(i/3)][i%3];t.material.color.set(c||'#ece4d2');t.material.map=null;t.material.needsUpdate=true});
+  R.robots=C.robots.map(rc0=>{const rb=makeRobot(rc0.lenses[0]);rb.lenses=rc0.lenses;rb.lens=rc0.lenses[0];rb.bot.position.copy(roomPos(rc0.at[0],rc0.at[1])).setY(RY+.12);if(rc0.face)rb.bot.rotation.y=rc0.face;roomG.add(rb.bot);return rb});
+  R.toys=C.toys.map(t=>({name:t.name||(t.kind==='ball'?'ball':'teddy'),col:t.col,home:t.at.slice(),at:t.at.slice(),m:makeToy(t.kind||'teddy',t.col)}));
+  R.toys.forEach((t,i)=>{R.objs.push(...t.m.children);t.m.children.forEach(c=>c.userData.toy=i);toyPlace(R,i)});
+  R.tip=C.tip;setTimeout(()=>hideLoop(R),600)},
  // ---- PINK L1 · Shadow puppets: put the right everyday thing on the stool so the lamp makes the target shadow.
  puppet(R){R.items={'0,0':'ball','0,2':'cup','2,0':'book','2,2':'hat'};R.hand=null;R.stool=null;R.orient='up';R.goal={obj:'hat',orient:'up',name:'TENT'};
   R.B.m.scale.set(.5,.5,1);R.B.m.position.set(1.05*S,RY+1.9,-1.5*S+.09);
@@ -1836,10 +1819,12 @@ function ypProj(v){const p=v.map(([x,y])=>[x,y]),mx=Math.min(...p.map(q=>q[0])),
 function ypShadowMesh(){const R=room;R.obj.children.slice().forEach(o=>R.obj.remove(o));const cx=R.vox.reduce((a,v)=>a+v[0],0)/4,cy=R.vox.reduce((a,v)=>a+v[1],0)/4,cz=R.vox.reduce((a,v)=>a+v[2],0)/4;
   R.vox.forEach(([x,y,z])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.36,.36,.36),std('#ff6b81',{emissive:0x3a0a14}));m.position.set((x-cx)*.38,(y-cy)*.38,(z-cz)*.38);m.userData.yp='shape';R.obj.add(m)});R.objs=R.obj.children.slice()}
 function ypDraw(){const R=room;if(!R||R.kind!=='yp')return;const B=R.B;let x;
-  if(R.g==='hide'){x=boardClear(B,'Robot is looking for its teddy!');x.font='800 22px -apple-system,Segoe UI,Arial,sans-serif';x.fillStyle='#fbf5e6';x.fillText('It only sees RED',256,84);
-    x.fillStyle=R.phase==='calm'?'#e9c46e':'#e5484d';x.beginPath();x.arc(256,150,46,0,7);x.fill();x.fillStyle='#3b3b46';x.font='800 44px -apple-system,Segoe UI,Arial,sans-serif';
-    x.fillText(R.phase==='calm'?String(R.left):R.phase==='duck'?'!':'👀',256,166);x.font='18px -apple-system,Segoe UI,Arial,sans-serif';x.fillStyle='#fbf5e6';
-    x.fillText(R.phase==='calm'?'seconds until it peeks':R.phase==='duck'?'Here it comes…':'It\'s looking!',256,226)}
+  if(R.g==='hide'){x=boardClear(B,R.toys.length>1?'The robots are looking for their toys!':R.robots.length>1?'Two robots are looking for '+R.toys[0].name+'!':'Robot is looking for its '+R.toys[0].name+'!');
+    x.font='800 20px -apple-system,Segoe UI,Arial,sans-serif';x.fillStyle='#fbf5e6';x.fillText(R.robots.map(rb=>rb.lens.toUpperCase()).join(' + ')+' glasses'+(R.need>1?`  ·  stay hidden ${R.survived}/${R.need}`:''),256,74);
+    R.robots.forEach((rb,i)=>{const cx=256+(i-(R.robots.length-1)/2)*70;x.fillStyle=LENS[rb.lens].hex;x.beginPath();x.arc(cx,104,13,0,7);x.fill()});
+    const big=R.phase==='calm'?String(R.left):R.phase==='duck'?'!':'👀';x.fillStyle=R.phase==='calm'?'#e9c46e':(R.active?LENS[R.active.lens].hex:'#e5484d');x.beginPath();x.arc(256,166,38,0,7);x.fill();
+    x.fillStyle='#3b3b46';x.font='800 38px -apple-system,Segoe UI,Arial,sans-serif';x.fillText(big,256,180);x.font='17px -apple-system,Segoe UI,Arial,sans-serif';x.fillStyle='#fbf5e6';
+    x.fillText(R.phase==='calm'?'seconds until it looks':R.phase==='duck'?'Here it comes…':'It\'s looking!',256,232)}
   if(R.g==='puppet'){x=boardClear(B,'Make a TENT shadow');x.strokeStyle='#e9c46e';x.lineWidth=6;x.setLineDash([10,7]);x.beginPath();x.moveTo(256,70);x.lineTo(326,190);x.lineTo(186,190);x.closePath();x.stroke();x.setLineDash([]);
     x.font='18px -apple-system,Segoe UI,Arial,sans-serif';x.fillStyle='#fbf5e6';x.fillText(R.hand?`Holding: ${PUPPET_NAMES[R.hand]}`:'Find something in the room',256,226)}
   if(R.g==='paint'){x=boardClear(B,'Copy this');boardGrid(x,196,52,62,R.target.map(r=>r.map(v=>v?YC[R.cycle[v]]:'#e9e6df')))}
@@ -1893,27 +1878,66 @@ function puppetCheck(){const R=room;if(R.done||!R.stool)return;
   if(R.stool===R.goal.obj&&R.orient===R.goal.orient){ypWin(`A ${R.goal.name} SHADOW!`);return}
   toast(R.stool===R.goal.obj?`Almost! Tap the ${PUPPET_NAMES[R.stool]} to turn it`:`That shadow looks like ${PUPPET_SAYS[R.stool]||'something else'}\nTry another thing`)}
 function puppetTurn(){const R=room;if(!R||R.g!=='puppet'||R.done||!R.stool||busy)return;act();const O=['up','lamp','side'];R.orient=O[(O.indexOf(R.orient)+1)%3];puppetSetStool();ypDraw();puppetCheck();hud()}
-function ypPlaceBear(){const R=room,m=R.bearM;if(R.carry){player.add(m);m.position.set(0,1.02,0);m.rotation.set(0,0,0);m.scale.setScalar(.8)}else{roomG.add(m);m.scale.setScalar(1);m.position.copy(roomPos(R.bear[0],R.bear[1])).setY(RY+.12);m.rotation.set(0,0,0)}}
+// ---------- YELLOW · Hide and seek with colour glasses ----------
+// Each robot sees only one colour channel. A toy is hidden when, through that robot's glasses,
+// it is about as bright as the tile under it. Levels set the tiles, robots (and their glasses per peek) and toys.
+const LENS={red:{i:0,w:[1,.12,.09],hex:'#e5484d'},green:{i:1,w:[.12,1,.18],hex:'#4fae5a'},blue:{i:2,w:[.14,.24,1],hex:'#3d7fd1'}};
 const ROBOT_SAVED=new Map();
-function robotTint(on){if(on){const seen=new Set();[roomG,player].forEach(g=>g.traverse(o=>{if(!o.material)return;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(seen.has(m)||!m.color)return;seen.add(m);
-      ROBOT_SAVED.set(m,{c:m.color.clone(),e:m.emissive?m.emissive.clone():null});const v=m.map?1:m.color.r;m.color.setRGB(v,v*.12,v*.09);if(m.emissive){const ev=m.emissive.r;m.emissive.setRGB(ev,ev*.12,ev*.09)}})}))}
-  else{ROBOT_SAVED.forEach((v,m)=>{m.color.copy(v.c);if(v.e&&m.emissive)m.emissive.copy(v.e)});ROBOT_SAVED.clear()}}
-function hideToggleView(on){const want=on===undefined?!document.body.classList.contains('robot-view'):on;if(want===document.body.classList.contains('robot-view'))return hud();document.body.classList.toggle('robot-view',want);robotTint(want);hud()}
-function hideDrop(){const R=room;if(!R||R.g!=='hide'||!R.carry)return;R.carry=false;R.bear=[rr,rc];ypPlaceBear();hud()}
+function robotTint(on,lens='red'){if(!on){ROBOT_SAVED.forEach((v,m)=>{m.color.copy(v.c);if(v.e&&m.emissive)m.emissive.copy(v.e)});ROBOT_SAVED.clear();return}
+  robotTint(false);const L=LENS[lens],seen=new Set(),ch=c=>[c.r,c.g,c.b][L.i];
+  [roomG,player].forEach(g=>g.traverse(o=>{if(!o.material)return;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(seen.has(m)||!m.color)return;seen.add(m);
+    ROBOT_SAVED.set(m,{c:m.color.clone(),e:m.emissive?m.emissive.clone():null});const v=m.map?1:ch(m.color);m.color.setRGB(v*L.w[0],v*L.w[1],v*L.w[2]);if(m.emissive){const ev=ch(m.emissive);m.emissive.setRGB(ev*L.w[0],ev*L.w[1],ev*L.w[2])}})}))}
+function hideToggleView(on,lens){const R=room,cur=document.body.classList.contains('robot-view'),want=on===undefined?!cur:on;
+  lens=lens||(R&&R.robots?R.robots[R.peekLens||0].lens:'red');if(!want&&!cur)return hud();document.body.classList.toggle('robot-view',want);robotTint(want,lens);R&&(R.viewLens=want?lens:null);hud()}
+function makeRobot(lens){const bot=new THREE.Group(),mt=(c,o={})=>std(c,Object.assign({roughness:.45},o));
+  const body=new THREE.Mesh(new THREE.SphereGeometry(.27,28,20),mt('#fbf5e6'));body.scale.set(1,.92,.95);body.position.y=.36;bot.add(body);
+  const belly=new THREE.Mesh(new THREE.CircleGeometry(.11,24),mt('#e48c77'));belly.position.set(0,.33,.255);bot.add(belly);
+  [-1,1].forEach(sx=>{const arm=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.2,12),mt('#e9c46e'));arm.position.set(sx*.29,.36,0);arm.rotation.z=sx*.5;bot.add(arm);
+    const foot=new THREE.Mesh(new THREE.SphereGeometry(.08,14,10),mt('#6b5a45'));foot.scale.set(1,.55,1.25);foot.position.set(sx*.12,.06,.03);bot.add(foot)});
+  const head=new THREE.Group();head.position.y=.74;bot.add(head);
+  const dome=new THREE.Mesh(new THREE.SphereGeometry(.24,28,20),mt('#fbf5e6'));dome.scale.set(1.08,.9,1);head.add(dome);
+  const visor=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.14,28,1,true,-Math.PI/2.2,Math.PI/1.1),mt('#3b3b46',{side:2}));visor.position.set(0,0,.06);head.add(visor);
+  const eye=new THREE.Mesh(new THREE.SphereGeometry(.075,20,14),mt(LENS[lens].hex,{emissive:new THREE.Color(LENS[lens].hex).multiplyScalar(.7)}));eye.scale.z=.5;eye.position.set(0,0,.2);head.add(eye);
+  [-1,1].forEach(sx=>{const ck=new THREE.Mesh(new THREE.SphereGeometry(.035,12,8),mt('#f2a9a0'));ck.position.set(sx*.14,-.09,.18);head.add(ck)});
+  const ant=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.16,6),mt('#6b5a45'));ant.position.y=.27;head.add(ant);
+  const bulb=new THREE.Mesh(new THREE.SphereGeometry(.045,12,10),mt('#e9c46e',{emissive:new THREE.Color('#e9c46e').multiplyScalar(.4)}));bulb.position.y=.36;head.add(bulb);
+  return{bot,head,eye,bulb,headY:.74}}
+function robotLens(rb,lens){rb.lens=lens;rb.eye.material.color.set(LENS[lens].hex);rb.eye.material.emissive.set(LENS[lens].hex).multiplyScalar(.7)}
+function makeToy(kind,col){const g=new THREE.Group(),mt=std(col,{roughness:.9,emissive:new THREE.Color(col).multiplyScalar(.45)});
+  if(kind==='ball'){const b=new THREE.Mesh(new THREE.SphereGeometry(.17,22,16),mt);b.position.y=.17;g.add(b);
+    const band=new THREE.Mesh(new THREE.TorusGeometry(.17,.018,8,30),mt);band.position.y=.17;band.rotation.x=Math.PI/2;g.add(band)}
+  else{const bb=new THREE.Mesh(new THREE.SphereGeometry(.16,18,14),mt);bb.scale.set(1,1.15,.9);bb.position.y=.17;g.add(bb);
+    const bh=new THREE.Mesh(new THREE.SphereGeometry(.12,18,14),mt);bh.position.y=.42;g.add(bh);
+    [-.09,.09].forEach(x=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.05,12,10),mt);e.position.set(x,.52,0);g.add(e)});
+    const sn=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),std(new THREE.Color(col).multiplyScalar(.75).getStyle()));sn.position.set(0,.4,.11);g.add(sn)}
+  g.userData.carry=true;g.traverse(o=>{if(o.isMesh){o.userData.yp='teddy';o.castShadow=true}});return g}
+function toyPlace(R,i){const t=R.toys[i],m=t.m;if(R.carry===i){player.add(m);m.position.set(0,1.02,0);m.rotation.set(0,0,0);m.scale.setScalar(.8)}
+  else{roomG.add(m);m.scale.setScalar(1);m.position.copy(roomPos(t.at[0],t.at[1])).setY(RY+.12);m.rotation.set(0,0,0)}}
+function hideDrop(){const R=room;if(!R||R.g!=='hide'||R.carry<0)return;if(R.toys.some((t,j)=>j!==R.carry&&t.at[0]===rr&&t.at[1]===rc)){toast('Something is already here');return}
+  const i=R.carry;R.carry=-1;R.toys[i].at=[rr,rc];toyPlace(R,i);hud()}
+function hidePick(R){if(R.carry>=0)return false;const i=R.toys.findIndex(t=>t.at[0]===rr&&t.at[1]===rc);if(i<0)return false;R.carry=i;toyPlace(R,i);toast(`You picked up the ${R.toys[i].name}`);hud();return true}
 const hideWait=ms=>new Promise(r=>setTimeout(r,ms));
+const chan=(h,i)=>parseInt(h.slice(1+i*2,3+i*2),16);
+function hideSeen(R,rb){const L=LENS[rb.lens];if(R.carry>=0)return R.toys[R.carry].name;
+  for(const t of R.toys){const tile=R.tiles[t.at[0]][t.at[1]];if(Math.abs(chan(tile,L.i)-chan(t.col,L.i))>=34)return t.name}return null}
 async function hideLoop(R){const alive=()=>room===R&&!R.done;
+  while(alive()&&(busy||where!=='room'))await hideWait(150);
   while(alive()){
-    R.phase='calm';for(R.left=R.left||6;R.left>0;R.left--){if(!alive())return;ypDraw();const t0=R.head.rotation.y;await tween(1,k=>{R.head.rotation.y=t0+Math.sin((R.left+k)*1.3)*.6*(1-k)+(k)*0});if(!alive())return}
-    // warning: the head ducks a little and the antenna blinks
-    R.phase='duck';ypDraw();await tween(.7,k=>{R.head.position.y=R.headY-.09*k;R.bulb.material.emissive.setRGB(.9*k,.2*k,.15*k)});if(!alive())return;
-    // scan: the room turns red while the head spins once
-    R.phase='scan';ypDraw();hideToggleView(true);const h0=R.head.rotation.y;await tween(2.8,k=>R.head.rotation.y=h0+k*Math.PI*2);if(!alive())return;
-    const t=R.tiles[R.bear[0]][R.bear[1]],red=h=>parseInt(h.slice(1,3),16),hidden=!R.carry&&Math.abs(red(t)-red(R.bearCol))<34;
-    if(hidden){toast('Hmm… where is my teddy?');await hideWait(1400);hideToggleView(false);await tween(.4,k=>R.head.position.y=R.headY-.09*(1-k));ypWin('TEDDY STAYED HIDDEN!');return}
-    toast(R.carry?'Found you — and Teddy!':'Found you, Teddy!');await tween(.5,k=>R.bot.position.y=RY+.12+Math.sin(k*Math.PI)*.25);await hideWait(700);
-    hideToggleView(false);await tween(.4,k=>R.head.position.y=R.headY-.09*(1-k));R.bulb.material.emissive.setRGB(.36,.31,.17);
-    if(R.carry&&R.bearM.parent===player){player.remove(R.bearM)}R.carry=false;R.bear=R.bearHome.slice();ypPlaceBear();R.left=6;toast('Teddy is back where he started\nTry another tile');hud()}}
-async function hideSeek(){}
+    R.phase='calm';for(R.left=R.left||6;R.left>0;R.left--){if(!alive())return;ypDraw();const hs=R.robots.map(rb=>rb.head.rotation.y);await tween(1,k=>R.robots.forEach((rb,i)=>rb.head.rotation.y=hs[i]+Math.sin(k*Math.PI)*.35*(i%2?-1:1)));if(!alive())return}
+    if(document.body.classList.contains('robot-view'))hideToggleView(false);
+    let found=null,finder=null;
+    for(const rb of R.robots){
+      R.phase='duck';R.active=rb;ypDraw();await tween(.7,k=>{rb.head.position.y=rb.headY-.09*k;rb.bulb.material.emissive.setRGB(.9*k,.2*k,.15*k)});if(!alive())return;
+      R.phase='scan';ypDraw();hideToggleView(true,rb.lens);const h0=rb.head.rotation.y;await tween(2.6,k=>rb.head.rotation.y=h0+k*Math.PI*2);if(!alive())return;
+      found=hideSeen(R,rb);hideToggleView(false);await tween(.35,k=>rb.head.position.y=rb.headY-.09*(1-k));rb.bulb.material.emissive.setRGB(.36,.31,.17);
+      if(found){finder=rb;break}}
+    if(!found){R.survived++;if(R.survived>=R.need){toast(R.toys.length>1?'Hmm… where are my toys?':'Hmm… where is my '+R.toys[0].name+'?');await hideWait(1300);ypWin(R.toys.length>1?'EVERYTHING STAYED HIDDEN!':'STAYED HIDDEN!');return}
+      R.round++;R.robots.forEach(rb=>robotLens(rb,rb.lenses[R.round%rb.lenses.length]));
+      toast(`Phew! ${R.survived} / ${R.need}\nNow it wears ${R.robots.map(rb=>rb.lens.toUpperCase()).join(' + ')} glasses`,2600);R.left=7;hud();continue}
+    toast(R.carry>=0?`Found you — and the ${found}!`:`Found the ${found}!`);await tween(.5,k=>finder.bot.position.y=RY+.12+Math.sin(k*Math.PI)*.25);await hideWait(600);
+    if(R.carry>=0){const m=R.toys[R.carry].m;if(m.parent===player)player.remove(m)}R.carry=-1;R.toys.forEach((t,i)=>{t.at=t.home.slice();toyPlace(R,i)});
+    R.survived=0;R.round=0;R.robots.forEach(rb=>robotLens(rb,rb.lenses[0]));R.left=R.base;toast('Everything went back to the start\nTry again',2200);hud()}}
+
 
 // ================= GREEN DOOR · The imagination drawing =================
 // A child's crayon drawing of the big key, missing five pieces. Carry each colour's piece to the easel,
@@ -1997,7 +2021,7 @@ function ypCheck(){const R=room;if(R.done)return;
   if(R.g==='seq'&&R.prog===R.seq.length)ypWin('SEQUENCE COMPLETE!');
   if(R.g==='sorter'&&Object.keys(R.holes).every(k=>R.filled[k]))ypWin('EVERY SHAPE IS HOME!')}
 function ypArrive(){const R=room,k=rr+','+rc;if(R.g==='drawing'){drawingArrive(R);return}if(R.done)return;
-  if(R.g==='hide'&&!R.carry&&R.bear[0]===rr&&R.bear[1]===rc){R.carry=true;ypPlaceBear();toast('You picked up Teddy')}
+  if(R.g==='hide')hidePick(R);
   if(R.g==='puppet'){if(R.itemM[k]&&rr!==1){const take=R.items[k];roomG.remove(R.itemM[k]);delete R.itemM[k];delete R.items[k];
       if(R.hand){R.items[k]=R.hand;const m=puppetThing(R.hand);m.position.copy(roomPos(rr,rc)).setY(RY+.12+m.userData.h/2);roomG.add(m);R.itemM[k]=m}R.hand=take;toast(`You picked up the ${PUPPET_NAMES[take]}`)}
     else if(rr===1&&rc===1&&R.hand){const prev=R.stool;R.stool=R.hand;R.orient='up';R.hand=prev;puppetSetStool();puppetCheck()}
@@ -2024,7 +2048,7 @@ function ypTap(obj){const R=room;if(R.g==='drawing'&&!busy){act();if(obj.userDat
   if(obj.userData.yp==='shape'){ypTurn('turn');return}
   if(obj.userData.yp==='puppet'){puppetTurn();return}
   if(obj.userData.yp==='piece'){const c=obj.userData.col;if(R.carry===c)drawingTurn();else{const sp=DRAW_SPOTS[c];if(sp[0]>=0)ypMove(sp[0],sp[1])}return}
-  if(obj.userData.yp==='teddy'){if(R.carry)hideDrop();else if(R.bear[0]===rr&&R.bear[1]===rc){R.carry=true;ypPlaceBear();hud()}else ypMove(R.bear[0],R.bear[1]);return}
+  if(obj.userData.yp==='teddy'){const i=obj.userData.toy;if(R.carry===i)hideDrop();else{const t=R.toys[i];if(t.at[0]===rr&&t.at[1]===rc)hidePick(R);else ypMove(t.at[0],t.at[1])}return}
   const k=R.sh.floor.indexOf(obj);if(k<0)return;const r=Math.floor(k/3),c=k%3;
   if(R.g==='paint'){R.state[r][c]=(R.state[r][c]+1)%3;ypDraw();ypCheck();return}
   if(R.g==='latin'){if(!R.sel){R.sel=[r,c]}else{const[a,b]=R.sel;[R.state[a][b],R.state[r][c]]=[R.state[r][c],R.state[a][b]];R.sel=null}ypDraw();ypCheck();return}
@@ -2221,7 +2245,7 @@ function hud(){document.body.classList.toggle('inside-game',where==='room'||wher
   if(where==='surface'){
     if(painting)B('✕ Cancel pen',()=>{painting=false;hud()});
     else{if(arrived&&entAt(on))B(coarse?'Go inside':'Go inside <kbd>Enter</kbd>',enterRoom,'enterb','go3 pulse');const u=B(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.5 9.5A7.2 7.2 0 1 0 19 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14.5 9.6h4.6V5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${myTurns.length?`<em>${Math.min(99,myTurns.length)}</em>`:''}`,undoTurn,'undodial','dial'+(myTurns.length?'':' dim'));u.title='Undo the last turn';u.setAttribute('aria-label','Undo the last turn')}}
-  else if(where==='room'){if(room.kind==='waterReveal'&&room.phase==='puzzle')B('Restart attempt',()=>resetWaterPuzzle(),'waterreset');if((room.kind==='A'||room.kind==='B')&&!room.done)B('⟲ Reset',resetRoom);if(room.kind==='solar'&&!room.done){SolarRooms.controls(B);B('⟲ Reset',solarReset)}if(room.kind==='yp'&&room.g==='drawing'&&room.stage==='door'&&BIG_KEY)B('Walk into the drawing ✨',coreBloom,'bloomb','go3 pulse');if(room.kind==='yp'&&!room.done){if(room.g==='hide'){if(room.carry)B('Put Teddy down',hideDrop,'hidedrop');if(room.phase==='calm')B(document.body.classList.contains('robot-view')?'Normal eyes':'Robot\'s glasses',()=>hideToggleView(),'hideview');}
+  else if(where==='room'){if(room.kind==='waterReveal'&&room.phase==='puzzle')B('Restart attempt',()=>resetWaterPuzzle(),'waterreset');if((room.kind==='A'||room.kind==='B')&&!room.done)B('⟲ Reset',resetRoom);if(room.kind==='solar'&&!room.done){SolarRooms.controls(B);B('⟲ Reset',solarReset)}if(room.kind==='yp'&&room.g==='drawing'&&room.stage==='door'&&BIG_KEY)B('Walk into the drawing ✨',coreBloom,'bloomb','go3 pulse');if(room.kind==='yp'&&!room.done){if(room.g==='hide'){if(room.carry>=0)B(`Put the ${room.toys[room.carry].name} down`,hideDrop,'hidedrop');if(room.phase==='calm')room.robots.forEach((rb,i)=>B(room.viewLens===rb.lens&&document.body.classList.contains('robot-view')?'Normal eyes':`${rb.lens[0].toUpperCase()+rb.lens.slice(1)} glasses`,()=>{const on=document.body.classList.contains('robot-view');if(on&&room.viewLens===rb.lens)hideToggleView(false);else{if(on)hideToggleView(false);hideToggleView(true,rb.lens)}},i?'hideview'+i:'hideview'));}
     if(room.g==='puppet'&&room.stool)B('↻ Turn it',puppetTurn,'puppetturn');if(room.g==='drawing'&&room.carry){B('↻ Turn piece',drawingTurn,'drawturn');if(rr===0&&rc===1)B('Put it in',()=>drawingArrive(room),'drawput','go3')}if(room.g==='shadow'){B('↻ Turn',()=>ypTurn('turn'),'ypturn');B('⤾ Tip',()=>ypTurn('tip'),'yptip')}B('⟲ Reset',ypReset,'ypreset')}B('Return to surface',leaveRooms,'leaveb',leaveGlow?'go3 pulse':'')}
   if(where==='surface'&&ENT.length&&ENT.every(x=>x.solved))B('◉ Enter the Core',()=>{busy=true;fade(1,.5).then(()=>{cube.visible=false;scene.attach(player);body.rotation.set(-Math.PI/2,0,0);toCore()})},'coreb','go3 pulse');
   const g=$('gest');g.textContent=where==='surface'?(painting?(coarse?'Tap any tile to draw a crossroad':'Click any tile to draw a crossroad'):coarse?'Tap: walk · Swipe cube: turn row · Hold tile: turn path · Pinch: zoom':'Click: walk · Drag cube: turn row · Right-click: turn path · Wheel: zoom · Enter: go in'):where==='room'&&room.kind==='sudoku6'&&room.phase==='floor'?'Traverse: WASD / arrow keys · directions follow the camera · Return preserves progress':where==='room'&&['blueAlign','waterReveal'].includes(room.kind)&&room.phase==='traversal'?'Walk the glowing number with WASD/arrows or click adjacent pieces · reach the door':where==='room'&&room.kind==='waterReveal'&&room.phase==='puzzle'?'Move with WASD/arrows · click a shell or press Space · exactly +3 / −4':where==='room'?(room.hits?'Tap things in the room · Tap a bag item to use it':'Move with WASD/arrows or tap · drag to look · Return to surface exits'):'';

@@ -35,7 +35,7 @@ const YP_RULE = { hide: "The robot only sees red. Hide its teddy on a tile where
   latin: "Swap tiles so no colour repeats in a row or column.", shadow: "Turn and tip the block until its shadow matches.",
   push: "Push blocks into both outlines.", sorter: "Carry each shape to the hole it fits.",
   stroke: "Paint the wall's shape in one walk, no repeats.", net: "Pick the net that folds into a closed cube." };
-const ypList = k => yp[k].map(l => ({ name: l.name, rule: YP_RULE[l.g] || l.g }));
+const ypList = k => yp[k].map(l => ({ name: l.name, rule: (l.cfg && l.cfg.tip) || YP_RULE[l.g] || l.g }));
 const blueRewards = evalExpr(grab(/blueOuter=blues\.filter\(e=>!isCenter\(e\)\),blueCenter=blues\.find\(isCenter\),rewards=(\[[^\]]*\])/, "blue rewards"));
 const blue = blueRewards.map((v, i) => i % 2 === 0
   ? { name: `Sky ${v}`, rule: `Move until the stars line up into the number ${v}, then cross the glowing pieces to the door. Gives number ${v}.` }
