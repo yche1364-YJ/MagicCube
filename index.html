@@ -1016,9 +1016,9 @@ async function walk(path){for(const st of path){const a=frame(on),b=frame(st);co
     await tween(wrap?.45:.3,k=>{if(wrap){const k1=Math.min(1,k*2),k2=Math.max(0,k*2-1);player.position.copy(k<.5?p0.clone().lerp(mid,k1):mid.clone().lerp(p1,k2))}
       else{player.position.lerpVectors(p0,p1,k);player.position.add(a.N.clone().multiplyScalar(Math.sin(k*Math.PI)*.1))}player.quaternion.slerpQuaternions(q0,q1,k)});
     standOn(st);const orb=NUMBER_ORBS.find(x=>x.st===st);if(orb)collectNumberOrb(orb);if(wrap)faceCamTo(b.N)}}
-async function walkTo(st){if(st===on)return;arrived=false;const path=bfs(s=>s===st);act();if(!path){toast('No path there yet\nTry Puzzle mode');return}
+async function walkTo(st){if(st===on)return;arrived=false;const path=bfs(s=>s===st);act();if(!path){toast(coarse?'No path there yet\nSwipe the cube to turn a row':'No path there yet\nDrag the cube to turn a row');return}
   busy=true;await walk(path);if(on.black)await fallInto(on);else{busy=false;arrivedSurface()}hud()}
-function arrivedSurface(){arrived=true;const orb=NUMBER_ORBS.find(x=>x.st===on);if(orb){collectNumberOrb(orb)}else if(entAt(on)){toast(on===goal?'You found it!\nPress Enter to go inside':'A room entrance\nPress Enter to go inside')}hud()}
+function arrivedSurface(){arrived=true;const orb=NUMBER_ORBS.find(x=>x.st===on);if(orb){collectNumberOrb(orb)}else if(entAt(on)){toast((on===goal?'You found it!\n':'A room entrance\n')+(coarse?'Tap Go inside':'Press Enter or click it to go inside'))}hud()}
 // arrow keys: pick the tile direction that best matches the screen direction
 const camDir=k=>{const r=V(1,0,0).applyQuaternion(cam.quaternion),u=V(0,1,0).applyQuaternion(cam.quaternion);return k==='up'?u:k==='down'?u.negate():k==='right'?r:r.negate()};
 async function keyStep(k){if(busy||turning)return;act();const want=camDir(k);
@@ -1886,7 +1886,7 @@ let az=35,el=32,viewZoom=1;const camLook=V(0,0,0);
 function faceCamTo(n){if(Math.abs(n.y)>.5){el=n.y>0?55:-55}else{el=25;az=Math.atan2(n.x,n.z)*180/Math.PI+20}}
 function camGoal(){let tgt,d,e=el;
   if(where==='house'){const dd=HOUSE_DIST*viewZoom*Math.max(1,1.15/cam.aspect),a=az*Math.PI/180,er=el*Math.PI/180,tg=house&&house.layout==='rows'?V(-3.4,1.4,0):V(0,0,0);return{tgt:tg,pos:tg.clone().add(V(Math.sin(a)*Math.cos(er)*dd,Math.sin(er)*dd,Math.cos(a)*Math.cos(er)*dd))}}
-  if(where==='surface'){if(mode==='puzzle'){tgt=V(0,0,0);d=8.6}else{tgt=player.getWorldPosition(V(0,0,0));d=5.2}}
+  if(where==='surface'){tgt=player.getWorldPosition(V(0,0,0)).multiplyScalar(.4);d=8.2}
   else if(where==='room'){
     if(room&&room.kind==='blueAlign'&&room.phase==='puzzle'&&room.firstPerson){const eye=player.position.clone().add(V(0,.51,0)),a=az*Math.PI/180,er=el*Math.PI/180,forward=V(-Math.sin(a)*Math.cos(er),-Math.sin(er),-Math.cos(a)*Math.cos(er));return{tgt:eye.clone().add(forward.multiplyScalar(8)),pos:eye}}
     else if(room&&['blueAlign','waterReveal','sudoku6'].includes(room.kind)&&room.phase==='puzzle'){tgt=room.arrivalTarget||V(0,RY+.05,0);d=7.6;e=el}
@@ -1900,18 +1900,25 @@ function camUpdate(dt){const g=camGoal();cam.position.lerp(g.pos,Math.min(1,dt*6
 
 // ================= input: tap / hold / swipe =================
 let drag=null;const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+const coarse=matchMedia('(pointer:coarse)').matches,touchPts=new Map();let pinch0=null;
 function pick(e,objs){const r=ren.domElement.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);return ray.intersectObjects(objs,false)[0]}
 const stickerMeshes=()=>stickers.flatMap(s=>[s.base,s.cover]);
 function toScreen(p){const v=p.clone().project(cam);return new THREE.Vector2((v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight)}
 ren.domElement.addEventListener('pointerdown',e=>{ren.domElement.setPointerCapture(e.pointerId);
+  if(e.pointerType==='touch'){touchPts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(touchPts.size===2){const[a,b]=[...touchPts.values()];pinch0={d:Math.hypot(a.x-b.x,a.y-b.y),z:viewZoom};if(drag){clearTimeout(drag.timer);drag.turned=drag.moved=true}return}}
   const h=where==='surface'?pick(e,stickerMeshes()):null;
-  drag={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,button:e.button,moved:false,held:false,turned:false,st:h?h.object.userData.st:null,pt:h?h.point.clone():null};
+  drag={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,button:e.button,moved:false,held:false,turned:false,st:h?h.object.userData.st:null,pt:h?h.point.clone():null,touch:e.pointerType==='touch'};
+  // phone: hold a tile to rotate its path
+  if(drag.touch&&drag.st){const d0=drag;d0.timer=setTimeout(()=>{if(drag===d0&&!d0.moved&&!busy&&!turning){d0.held=true;spinTile(d0.st)}},480)}
   });
-ren.domElement.addEventListener('pointermove',e=>{if(!drag)return;const d=drag;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>14){d.moved=true;clearTimeout(d.timer)}
-  if(where==='surface'&&d.button===2&&d.st&&d.moved&&!d.turned&&!turning&&!busy){const sw=new THREE.Vector2(e.clientX-d.x,e.clientY-d.y);if(sw.length()>=20){const n=frame(d.st).N,P=d.pt,s0=toScreen(P);let best=null;AX.forEach(ax=>{if(Math.abs(ax.dot(n))>.5)return;const dd=toScreen(P.clone().add(ax.clone().cross(P).multiplyScalar(.3))).sub(s0),sc=dd.normalize().dot(sw.clone().normalize());if(!best||Math.abs(sc)>Math.abs(best.sc))best={ax,sc}});if(best&&Math.abs(best.sc)>.5){d.turned=true;act();const mv={ax:best.ax,idx:Math.round(d.st.cubie.position.dot(best.ax)/G),dir:Math.sign(best.sc)};myTurns.push(mv);turn(mv.ax,mv.idx,mv.dir).then(()=>{afterChange();hud()})}}return}
-  if(d.moved&&((where==='surface'&&d.button===1)||where!=='surface')){if(where==='room'&&room&&room.kind==='blueAlign'&&room.phase==='puzzle'&&!room.firstPerson){room.firstPerson=true;az=14;el=0}az-=(e.clientX-d.lx)*.35;const lo=where==='room'&&room&&room.kind==='blueAlign'&&room.phase==='puzzle'?-65:-80,hi=where==='room'&&room&&room.kind==='blueAlign'&&room.phase==='puzzle'?65:80;el=Math.max(lo,Math.min(hi,el+(e.clientY-d.ly)*.3))}d.lx=e.clientX;d.ly=e.clientY});
-ren.domElement.addEventListener('pointerup',e=>{const d=drag;drag=null;if(!d)return;clearTimeout(d.timer);if(where==='house'){if(!d.moved)houseClick(e);return}if(d.moved&&where==='room'&&room&&room.kind==='blueAlign')checkBlueAlignment();if(d.moved||d.held||busy||turning)return;
-  if(where==='surface'&&d.st){if(d.button===2)spinTile(d.st);else if(d.button===0)(painting?paintTile(d.st):walkTo(d.st))}
+ren.domElement.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch'&&touchPts.has(e.pointerId)){touchPts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(touchPts.size===2&&pinch0){const[a,b]=[...touchPts.values()];if(where==='surface'||where==='house')viewZoom=Math.max(.52*(where==='house'?.6:1),Math.min(1.65,pinch0.z*pinch0.d/Math.max(20,Math.hypot(a.x-b.x,a.y-b.y))));return}}
+  if(!drag)return;const d=drag;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>14){d.moved=true;clearTimeout(d.timer)}
+  if(where==='surface'&&(d.button===2||d.button===0)&&d.st&&!painting&&d.moved&&!d.turned&&!turning&&!busy){const sw=new THREE.Vector2(e.clientX-d.x,e.clientY-d.y);if(sw.length()>=(d.touch?30:20)){const n=frame(d.st).N,P=d.pt,s0=toScreen(P);let best=null;AX.forEach(ax=>{if(Math.abs(ax.dot(n))>.5)return;const dd=toScreen(P.clone().add(ax.clone().cross(P).multiplyScalar(.3))).sub(s0),sc=dd.normalize().dot(sw.clone().normalize());if(!best||Math.abs(sc)>Math.abs(best.sc))best={ax,sc}});if(best&&Math.abs(best.sc)>.32){d.turned=true;act();const mv={ax:best.ax,idx:Math.round(d.st.cubie.position.dot(best.ax)/G),dir:Math.sign(best.sc)};myTurns.push(mv);turn(mv.ax,mv.idx,mv.dir).then(()=>{afterChange();hud()})}}return}
+  if(d.moved&&!d.turned&&((where==='surface'&&(d.button===1||!d.st))||where!=='surface')){if(where==='room'&&room&&room.kind==='blueAlign'&&room.phase==='puzzle'&&!room.firstPerson){room.firstPerson=true;az=14;el=0}az-=(e.clientX-d.lx)*.35;const lo=where==='room'&&room&&room.kind==='blueAlign'&&room.phase==='puzzle'?-65:-80,hi=where==='room'&&room&&room.kind==='blueAlign'&&room.phase==='puzzle'?65:80;el=Math.max(lo,Math.min(hi,el+(e.clientY-d.ly)*.3))}d.lx=e.clientX;d.ly=e.clientY});
+const touchEnd=e=>{touchPts.delete(e.pointerId);if(touchPts.size<2)pinch0=null};ren.domElement.addEventListener('pointercancel',e=>{touchEnd(e);if(drag)clearTimeout(drag.timer);drag=null});
+ren.domElement.addEventListener('pointerup',e=>{touchEnd(e);const d=drag;drag=null;if(!d)return;clearTimeout(d.timer);if(where==='house'){if(!d.moved)houseClick(e);return}if(d.moved&&where==='room'&&room&&room.kind==='blueAlign')checkBlueAlignment();if(d.moved||d.held||busy||turning)return;
+  if(where==='surface'&&d.st){if(d.button===2)spinTile(d.st);else if(d.button===0){if(painting)paintTile(d.st);else if(d.st===on&&entAt(on)&&arrived)enterRoom();else walkTo(d.st)}}
   else if(where==='room'){
     if(room.kind==='sudoku6'&&room.phase==='puzzle'){const h=pick(e,[...room.cells,...room.bankWall,room.helpBack,room.helpSign]);if(h){const d=h.object.userData;d.sudokuHelp?sudokuRoomHelp():d.bankValue?wallNumberClick(d.bankValue):selectSudokuCell(d.r,d.c)}}
     else if(room.kind==='sudoku6'&&room.phase==='floor'){const h=pick(e,room.cells);if(h){const d=h.object.userData;walkSudokuFloor(d.r,d.c)}}
@@ -1922,7 +1929,7 @@ ren.domElement.addEventListener('pointerup',e=>{const d=drag;drag=null;if(!d)ret
     else if(room.hits){const h=pick(e,room.hits);if(h)tapRoomThing(h.object)}else{const h=pick(e,room.sh.floor);if(h){const i=room.sh.floor.indexOf(h.object);tapRoomCell(Math.floor(i/3),i%3)}}}});
 ren.domElement.addEventListener('contextmenu',e=>e.preventDefault());
 ren.domElement.addEventListener('wheel',e=>{if(where!=='surface'&&where!=='house')return;e.preventDefault();viewZoom=Math.max(.52*(where==='house'?.6:1),Math.min(1.65,viewZoom*Math.exp(e.deltaY*.001)))},{passive:false});
-addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();toggleMode();return}const K={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'}[e.key];
+addEventListener('keydown',e=>{const K={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'}[e.key];
   if(K){e.preventDefault();keyStep(K)}if((e.key===' '||e.key==='Enter')&&where==='room'&&room&&room.kind==='waterReveal'&&room.phase==='puzzle'){e.preventDefault();toggleWaterShell(rr,rc)}else if(e.key==='Enter'&&where==='surface'&&entAt(on))enterRoom();if(e.key.toLowerCase()==='r'&&where==='room'&&room&&room.kind==='solar'){e.preventDefault();solarRotate()}if(e.key==='Escape')leaveRooms()});
 
 // ================= HUD =================
@@ -1942,8 +1949,8 @@ async function devOpenEntry(spec){
 async function devSolveCurrent(){if(!room||room.done)return;if(room.kind==='sudoku6'){if(room.phase==='puzzle'){room.ent.discoveries.forEach(x=>room.ent.unlockedValues.add(x.value));room.values=room.def.solution.map(row=>row.slice());room.ent.values=room.values;refreshSudokuMeshes();showSudokuUI();checkSudoku6()}else if(room.phase==='floor')await qaWalkRoute();return}if(['blueAlign','waterReveal'].includes(room.kind))return devSolveBlue();if(room.kind==='solar')return solarDevSolve();if(room.kind==='yp')return ypDevSolve();toast('No instant solve is registered for this room yet')}
 if(['127.0.0.1','localhost','croth03.github.io'].includes(location.hostname)){const q=$('demoQuick');q.style.display='flex';q.querySelectorAll('[data-entry]').forEach(b=>b.onclick=()=>devOpenEntry(b.dataset.entry));q.querySelector('[data-action="solve"]').onclick=devSolveCurrent}
 function hud(){document.body.classList.toggle('inside-game',where!=='surface');let help='',stat='';const bb='style="display:inline;font-size:inherit"';const gl=(goal&&where==='surface'?'<br><span style="color:#b9561f">★ Walk to the glowing tile.</span>':'')+(painting?'<br><span style="color:#b9561f">✏️ Tap a tile to draw a crossroad.</span>':'');
-  if(where==='surface'){help=mode==='puzzle'?`<b style="color:#b9561f">ROTATE THE CUBE</b><i><b ${bb}>Right-drag</b> a tile to turn its row.<br><b ${bb}>Right-click</b> rotates its path · middle-drag orbits.</i>`
-      :`<b style="color:#4f8a3a">WALK THE SURFACE</b><i><b ${bb}>Left-click</b> a connected tile to move.<br><b ${bb}>Right-click</b> rotates a path · right-drag turns a row.</i>`;
+  if(where==='surface'){help=coarse?`<b style="color:#4f8a3a">EXPLORE THE CUBE</b><i><b ${bb}>Tap</b> a tile to walk · <b ${bb}>swipe</b> the cube to turn a row.<br><b ${bb}>Hold</b> a tile to rotate its path · drag empty space to look · pinch to zoom.</i>`
+      :`<b style="color:#4f8a3a">EXPLORE THE CUBE</b><i><b ${bb}>Click</b> a tile to walk (or WASD) · <b ${bb}>drag</b> the cube to turn a row.<br><b ${bb}>Right-click</b> rotates a path · drag empty space to look · wheel zooms.</i>`;
     stat=`FACES <span style="color:#3d8fa1">${facesDone} / 6</span>`}
   else if(where==='room'){const c=entry.a,e=room.ent,nm=`<b style="color:#b9561f">${NAMES[e.type].toUpperCase()} · ${layerName(c)} ${typeOf(c).toUpperCase()}</b>`;
     const blueTip=room.phase==='traversal'?'Cross only the glowing number pieces and reach the door.':room.phase==='complete'?'Door reached. This entrance is complete.':room.kind==='waterReveal'?`Form ${room.targetValue} using exactly +3 and −4 shells. Current: +${room.added}/3, −${room.removed}/4.`:'Find the number among the twinkling stars and hold the view steady.';
@@ -1967,13 +1974,11 @@ function hud(){document.body.classList.toggle('inside-game',where!=='surface');l
   const B=(t,f,id,cls='')=>{const b=document.createElement('button');b.className='b '+cls;if(id)b.id=id;b.innerHTML=t;b.onclick=f;row.appendChild(b);return b};
   if(where==='surface'){
     if(entAt(on)&&arrived&&!painting)B('Enter',enterRoom,'puzb','go3 pulse');
-    const seg=document.createElement('div');seg.className='seg';row.appendChild(seg);
-    [['puzzle','Rotate cube'],['explore','Walk']].forEach(([m,t])=>{const b=document.createElement('button');b.className='segb'+(mode===m?' on':'');b.innerHTML=t;b.onclick=()=>setMode(m);if(m!==mode)b.id='modeb';seg.appendChild(b)});
     if(painting)B('✕ Cancel pen',()=>{painting=false;hud()});
-    else if(mode==='puzzle'){B('↶',undoTurn,'',(myTurns.length?'':'dim ')+'sq').title='Undo';B('◀',()=>{az+=90;act()},'','sq');B('▶',()=>{az-=90;act()},'','sq')}}
+    else{if(arrived&&entAt(on))B('Go inside ↵',enterRoom,'enterb','go3 pulse');B('↶ Undo turn',undoTurn,'',(myTurns.length?'':'dim '))}}
   else if(where==='room'){if(room.kind==='waterReveal'&&room.phase==='puzzle')B('Restart attempt',()=>resetWaterPuzzle(),'waterreset');if((room.kind==='A'||room.kind==='B')&&!room.done)B('⟲ Reset',resetRoom);if(room.kind==='solar'&&!room.done){SolarRooms.controls(B);B('⟲ Reset',solarReset)}if(room.kind==='yp'&&!room.done){if(room.g==='shadow'){B('↻ Turn',()=>ypTurn('turn'),'ypturn');B('⤾ Tip',()=>ypTurn('tip'),'yptip')}B('⟲ Reset',ypReset,'ypreset')}B('Return to surface',leaveRooms,'leaveb',leaveGlow?'go3 pulse':'')}
   if(where==='surface'&&ENT.length&&ENT.every(x=>x.solved))B('◉ Enter the Core',()=>{busy=true;fade(1,.5).then(()=>{cube.visible=false;scene.attach(player);body.rotation.set(-Math.PI/2,0,0);toCore()})},'coreb','go3 pulse');
-  const g=$('gest');g.textContent=where==='surface'?(painting?'Left-click any tile to draw a crossroad':'Left click move · right click path · right-drag row · wheel zoom · middle-drag orbit'):where==='room'&&room.kind==='sudoku6'&&room.phase==='floor'?'Traverse: WASD / arrow keys · directions follow the camera · Return preserves progress':where==='room'&&['blueAlign','waterReveal'].includes(room.kind)&&room.phase==='traversal'?'Walk the glowing number with WASD/arrows or click adjacent pieces · reach the door':where==='room'&&room.kind==='waterReveal'&&room.phase==='puzzle'?'Move with WASD/arrows · click a shell or press Space · exactly +3 / −4':where==='room'?(room.hits?'Tap things in the room · Tap a bag item to use it':'Move with WASD/arrows or tap · drag to look · Return to surface exits'):'';
+  const g=$('gest');g.textContent=where==='surface'?(painting?(coarse?'Tap any tile to draw a crossroad':'Click any tile to draw a crossroad'):coarse?'Tap: walk · Swipe cube: turn row · Hold tile: turn path · Pinch: zoom':'Click: walk · Drag cube: turn row · Right-click: turn path · Wheel: zoom · Enter: go in'):where==='room'&&room.kind==='sudoku6'&&room.phase==='floor'?'Traverse: WASD / arrow keys · directions follow the camera · Return preserves progress':where==='room'&&['blueAlign','waterReveal'].includes(room.kind)&&room.phase==='traversal'?'Walk the glowing number with WASD/arrows or click adjacent pieces · reach the door':where==='room'&&room.kind==='waterReveal'&&room.phase==='puzzle'?'Move with WASD/arrows · click a shell or press Space · exactly +3 / −4':where==='room'?(room.hits?'Tap things in the room · Tap a bag item to use it':'Move with WASD/arrows or tap · drag to look · Return to surface exits'):'';
   // bag
   const iv=$('inv');iv.innerHTML='<div class="ttl">INVENTORY</div>';
   const keySvg=p=>`<svg viewBox="0 0 110 60" aria-hidden="true"><path class="keypiece ${p>0?'on':''}" d="M8 30a20 20 0 0 1 20-20v14a6 6 0 0 0-6 6z"/><path class="keypiece ${p>1?'on':''}" d="M22 30a6 6 0 0 0 6 6v14A20 20 0 0 1 8 30z"/><path class="keypiece ${p>2?'on':''}" d="M28 24h48v12H28z"/><path class="keypiece ${p>3?'on':''}" d="M76 24h25v12H90v12H78V36h-2z"/></svg>`;
