@@ -57,6 +57,8 @@
   .keycard.white .keypiece.on{fill:#fff;stroke:#6b5a45}
   .keycard.blue .keypiece.on{fill:#63b3c2;stroke:#2f6f7c}
   .keycard.green .keypiece.on{fill:#8bb86c;stroke:#4f7a3a}
+  .keycard.orange .keypiece.on{fill:#e99d56;stroke:#a5621f}.keycard.yellow .keypiece.on{fill:#e9c46e;stroke:#9a7426}.keycard.pink .keypiece.on{fill:#e48c77;stroke:#a04f3c}
+  #inv .keycard{padding:3px 6px;gap:5px}#inv .keycard svg{height:26px}
   .keyname{font:800 10px ui-monospace,Menlo,monospace;letter-spacing:.05em}.keycount{display:block;color:#8a7a62;font-size:9px;margin-top:2px}
   .itemshelf{display:flex;flex-wrap:wrap;gap:6px}
   .chip:active{background:rgba(255,255,255,.3)}.pop{animation:pop .9s}.shake{animation:shake .45s}
@@ -1197,7 +1199,8 @@ const PAIRS=[...[3,1,2,4].map(v=>['clock','sudoku',itemOf('num',v)]),...Object.k
 const SOLO=[0,1,2].map(i=>['stroke',itemOf('pen',i)]).concat([0,1,2].map(i=>['lamps',itemOf('compass',i)]));
 const NAMES={clock:'Clock Room',sudoku:'Sudoku Room',sudoku6:'White Sudoku',sky:'Sky Alignment',water:'Water Alignment',blueHard:'Deep Blue Challenge',solar:'Solar Reflection',yellow:'Yellow Colour Room',pink:'Pink Shape Room',lamps:'Lamp Room',gemdoor:'Gem Door',stroke:'One-Stroke Room',pedestal:'Shape Pedestal'};
 let ENT=[],inv=[],tutDone=false,visitedTut=false,leaveGlow=false,activeWhite=null,whiteVisitCount=0,blueTutorialDone=false,NUMBER_ORBS=[],orbRewardQueue=[],orbSlots=[],usedOrbSlots=new Set(),releasedMazeLevels=new Set(),devBypass=false;
-const KEY_PROGRESS={white:{pieces:0,unlocked:false,green:false},blue:{pieces:0,unlocked:false,green:false}};
+const KEY_PROGRESS={white:{pieces:0,unlocked:false,green:false},blue:{pieces:0,unlocked:false,green:false},orange:{pieces:0,unlocked:false,green:false},yellow:{pieces:0,unlocked:false,green:false},pink:{pieces:0,unlocked:false,green:false}};
+const KEY_COLORS=['white','blue','orange','yellow','pink'],KEY_ICON={white:['#fff6e6','#13235f'],blue:['#d7f5ff','#164d77'],orange:['#fde3c8','#8a4a12'],yellow:['#fbefc4','#7a5a10'],pink:['#fadcd4','#8a3a2a']},greenN=()=>KEY_COLORS.filter(c=>KEY_PROGRESS[c].green).length;
 const isCenter=e=>!!(e&&e.st&&e.st.center),colorRole=e=>e&&e.role==='white'?'white':e&&(['sky','water','blue-hard'].includes(e.role))?'blue':e&&e.role;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 // start: turn every tile's path a random way, keeping only a small patch around the traveller connected
@@ -1261,13 +1264,13 @@ function makeNumberOrbs(){NUMBER_ORBS.forEach(x=>x.g.parent&&x.g.parent.remove(x
 function collectNumberOrb(orb){NUMBER_ORBS=NUMBER_ORBS.filter(x=>x!==orb);if(orb.g.parent)orb.g.parent.remove(orb.g);giveItem(itemOf('num',orb.reward.value,orb.reward.id));toast(`NUMBER ${orb.reward.value} COLLECTED\nIt can activate ${orb.reward.value} on a Sudoku wall`);hud()}
 function refreshProgressIcons(){
   if(!ENT.length)return;
-  ['white','blue'].forEach(color=>{const center=ENT.find(e=>colorRole(e)===color&&isCenter(e));if(!center||center.solved)return;const p=KEY_PROGRESS[color];setEntranceIcon(center,p.unlocked?'OPEN':'LOCK',color==='white'?'#fff6e6':'#d7f5ff',color==='white'?'#13235f':'#164d77',p.unlocked?'CENTRE':`${p.pieces} OF 4`)});
-  const green=ENT.find(e=>e.role==='green'&&isCenter(e));if(green&&!green.solved){const n=Number(KEY_PROGRESS.white.green)+Number(KEY_PROGRESS.blue.green);setEntranceIcon(green,n===5?'OPEN':'LOCK','#d9f6e5','#1b6b3a',n===5?'CENTRE':`${n} OF 5`)}
+  KEY_COLORS.forEach(color=>{const center=ENT.find(e=>colorRole(e)===color&&isCenter(e));if(!center||center.solved)return;const p=KEY_PROGRESS[color];setEntranceIcon(center,p.unlocked?'OPEN':'LOCK',KEY_ICON[color][0],KEY_ICON[color][1],p.unlocked?'CENTRE':`${p.pieces} OF 4`)});
+  const green=ENT.find(e=>e.role==='green'&&isCenter(e));if(green&&!green.solved){const n=greenN();setEntranceIcon(green,n===5?'OPEN':'LOCK','#d9f6e5','#1b6b3a',n===5?'CENTRE':`${n} OF 5`)}
 }
 function addedNumberLine(values=[]){const nums=[...values];return nums.length?`\n${nums.length===1?`NUMBER ${nums[0]} WAS`:`NUMBERS ${nums.join(' AND ')} WERE`} ADDED TO YOUR INVENTORY`:''}
 function awardKeyPiece(color,addedValues=[]){const p=KEY_PROGRESS[color];if(!p||p.pieces>=4)return;p.pieces++;p.unlocked=p.pieces>=4;refreshProgressIcons();toast(`YOU GOT A ${color.toUpperCase()} KEY FRAGMENT${addedNumberLine(addedValues)}${p.unlocked?`\n${color.toUpperCase()} KEY COMPLETE`:`\n${p.pieces} / 4 FRAGMENTS`}`,3200)}
 function greenKeyFireworks(anchor){if(!anchor||!roomG)return;const burst=new THREE.Group(),origin=anchor.position.clone().add(V(0,1.05,.48));burst.position.copy(origin);burst.renderOrder=20;roomG.add(burst);const colors=[0x35ef83,0xa8ffd0,0xffe06b,0xffffff],sparks=[];for(let i=0;i<52;i++){const mat=new THREE.MeshBasicMaterial({color:colors[i%colors.length],transparent:true,opacity:1,depthWrite:false,depthTest:false,toneMapped:false}),m=new THREE.Mesh(new THREE.SphereGeometry(.035+(i%4)*.009,10,8),mat),a=i*Math.PI*2/52+(i%5)*.09,s=.82+(i%9)*.09;m.userData.dir=V(Math.cos(a)*s,.5+((i*7)%11)*.11,Math.sin(a)*s*.55);m.renderOrder=20;burst.add(m);sparks.push(m)}const rings=[0,1].map((_,i)=>{const m=new THREE.Mesh(new THREE.RingGeometry(.11,.16,40),new THREE.MeshBasicMaterial({color:i?0xffe06b:0x65ff9f,transparent:true,opacity:1,side:2,depthWrite:false,depthTest:false,toneMapped:false}));m.rotation.x=-Math.PI/2;m.position.y=i*.16;m.renderOrder=19;burst.add(m);return m}),flash=new THREE.PointLight(0x65ff9f,7,6);flash.position.set(0,.25,.25);burst.add(flash);tween(2.15,k=>{const travel=Math.sin(Math.min(1,k*1.18)*Math.PI*.72);sparks.forEach((m,i)=>{m.position.copy(m.userData.dir).multiplyScalar(travel);m.position.y-=k*k*.78;m.scale.setScalar(Math.max(.08,1-k*.62));m.material.opacity=Math.max(0,1-k*.82)});rings.forEach((m,i)=>{m.scale.setScalar(1+k*(8+i*2));m.material.opacity=Math.max(0,(1-k)*.95)});flash.intensity=(1-k)*7}).then(()=>roomG.remove(burst))}
-function awardGreenFragment(color,addedValues=[]){const p=KEY_PROGRESS[color];if(!p||p.green)return;p.green=true;refreshProgressIcons();greenKeyFireworks(room&&room.door);const n=Number(KEY_PROGRESS.white.green)+Number(KEY_PROGRESS.blue.green);toast(`YOU GOT A GREEN KEY FRAGMENT${addedNumberLine(addedValues)}\n${n} / 5 FRAGMENTS`,3200);hud()}
+function awardGreenFragment(color,addedValues=[]){const p=KEY_PROGRESS[color];if(!p||p.green)return;p.green=true;refreshProgressIcons();greenKeyFireworks(room&&room.door);const n=greenN();toast(`YOU GOT A GREEN KEY FRAGMENT${addedNumberLine(addedValues)}\n${n} / 5 FRAGMENTS`,3200);hud()}
 const entAt=st=>ENT.find(e=>e.st===st&&!e.solved&&!e.cooldown);
 const hasItem=id=>inv.some(x=>x.id===id);
 function nextGoal(){
@@ -1276,7 +1279,7 @@ function nextGoal(){
 }
 function refreshGoal(){if(where==='surface')setGoal(nextGoal())}
 function markSolved(e){e.solved=true;e.dot.clear();e.dot.userData={};const kind=stickerFor(e);e.sticker=kind;const plate=new THREE.Mesh(new THREE.PlaneGeometry(.5,.5),new THREE.MeshBasicMaterial({map:stickerTex(e.st.face,kind,ENT.indexOf(e)),transparent:true,depthWrite:false}));plate.position.z=.13;plate.renderOrder=3;e.dot.add(plate);
-  e.state='complete';leaveGlow=true;
+  e.state='complete';leaveGlow=true;{const kc=colorRole(e);if(['orange','yellow','pink'].includes(kc)&&!e.keyAwarded){e.keyAwarded=true;setTimeout(()=>{isCenter(e)?awardGreenFragment(kc):awardKeyPiece(kc);hud()},1400)}}
   if(e.role==='white'&&e.level)releaseMazeLevel(e.level+1);
   if(e===activeWhite){activeWhite=null;tutDone=true;ENT.filter(x=>x.cooldown).forEach(x=>{x.cooldown=false;x.state='unvisited'})}
   refreshProgressIcons();
@@ -1657,7 +1660,7 @@ function buildPedestal(r,c,e){const sh=shell(1,r,c,'#d6cfe6','#e9e4f3');
 // SolarEngine.levels.length authored levels (five, one per orange entrance).
 let orangeVisits=0;
 const solarAt=(r,c,y=.6)=>new THREE.Vector3((Math.max(-.42,Math.min(2.42,c))-1)*S,RY+y,(Math.max(-.42,Math.min(2.42,r))-1)*S);
-function buildSolar(r,c,e){if(e.solarLevel==null)e.solarLevel=Math.min(orangeVisits++,SolarEngine.levels.length-1);
+function buildSolar(r,c,e){if(e.solarLevel==null)e.solarLevel=isCenter(e)?SolarEngine.levels.length-1:Math.min(orangeVisits++,SolarEngine.levels.length-2);
   const R=SolarRooms.build(r,c,e);R.spawn=R.land;R.L=R.solar.level;R.e=e;sign(`Solar ${e.solarLevel+1} · ${R.L.name}`);return R}
 function solarUpdate(){}
 function solarTip(){return room&&room.kind==='solar'?SolarRooms.tip():''}
@@ -1684,7 +1687,7 @@ function boardGrid(x,ox,oy,s,cols){cols.forEach((row,i)=>row.forEach((v,j)=>{x.f
 function ypPiece(geo,col,r,c,y){const m=new THREE.Mesh(geo,std(col));m.position.copy(roomPos(r,c)).setY(RY+y);roomG.add(m);return m}
 function tileCol(r,c,col){room.sh.floor[r*3+c].material.color.set(col)}
 function buildYP(rP,cP,e){
-  if(e.ypLevel==null)e.ypLevel=Math.min(ypVisits[e.type]++,4);
+  if(e.ypLevel==null)e.ypLevel=isCenter(e)?4:Math.min(ypVisits[e.type]++,3);
   const lv=YP_LEVELS[e.type][e.ypLevel],sh=shell(1,rP,cP,'#e9e6df',e.type==='yellow'?'#f6e7b0':'#f4d3dc');
   sign(`${e.type==='yellow'?'Yellow':'Pink'} ${e.ypLevel+1} · ${lv.name}`).position.y=RY+2.3;
   const R={kind:'yp',g:lv.g,name:lv.name,e,sh,rc:[rP,cP],objs:[],spawn:[2,1],step:false,blocked:[],done:!!e.solved,B:ypBoard()};room=R;
@@ -1800,7 +1803,7 @@ function takePuzzleIntro(e){
 }
 async function enterRoom(){const e=entAt(on);if(!e||busy)return;
   if(e.type==='todo'){toast(`This ${e.role} room is still being designed\nCome back later`);return}
-  const color=colorRole(e);if(!devBypass&&isCenter(e)&&(color==='white'||color==='blue')&&!KEY_PROGRESS[color].unlocked){toast(`THE CENTRE ${color.toUpperCase()} ENTRANCE IS SEALED\nFind all 4 ${color} key pieces first`);return}
+  const color=colorRole(e);if(!devBypass&&isCenter(e)&&KEY_COLORS.includes(color)&&!KEY_PROGRESS[color].unlocked){toast(`THE CENTRE ${color.toUpperCase()} ENTRANCE IS SEALED\nFind all 4 ${color} key pieces first`);return}
   const showIntro=takePuzzleIntro(e);busy=true;act();setGoal(null);e.visited=true;if(e.dot&&e.dot.userData.icon)e.dot.userData.icon.visible=true;
   const f=frame(on);const p0=player.getWorldPosition(V(0,0,0));scene.attach(player);
   await tween(.9,k=>{player.position.copy(p0).add(f.N.clone().multiplyScalar(-k*k*1.4));if(k>.5)$('fade').style.opacity=(k-.5)/.5});
@@ -1951,8 +1954,8 @@ function hud(){document.body.classList.toggle('inside-game',where!=='surface');l
   // bag
   const iv=$('inv');iv.innerHTML='<div class="ttl">INVENTORY</div>';
   const keySvg=p=>`<svg viewBox="0 0 110 60" aria-hidden="true"><path class="keypiece ${p>0?'on':''}" d="M8 30a20 20 0 0 1 20-20v14a6 6 0 0 0-6 6z"/><path class="keypiece ${p>1?'on':''}" d="M22 30a6 6 0 0 0 6 6v14A20 20 0 0 1 8 30z"/><path class="keypiece ${p>2?'on':''}" d="M28 24h48v12H28z"/><path class="keypiece ${p>3?'on':''}" d="M76 24h25v12H90v12H78V36h-2z"/></svg>`;
-  ['white','blue'].forEach(color=>{const p=KEY_PROGRESS[color],d=document.createElement('div');d.className=`keycard ${color}`;d.innerHTML=`${keySvg(p.pieces)}<div class="keyname">${color.toUpperCase()} KEY<span class="keycount">${p.pieces} / 4 pieces</span></div>`;iv.appendChild(d)});
-  const greenParts=[KEY_PROGRESS.white.green,KEY_PROGRESS.blue.green,false,false,false],greenCount=greenParts.filter(Boolean).length,green=document.createElement('div');green.className='keycard green';green.innerHTML=`<svg viewBox="0 0 110 60" aria-hidden="true"><path class="keypiece ${greenParts[0]?'on':''}" d="M8 30a20 20 0 0 1 20-20v14a6 6 0 0 0-6 6z"/><path class="keypiece ${greenParts[1]?'on':''}" d="M22 30a6 6 0 0 0 6 6v14A20 20 0 0 1 8 30z"/><path class="keypiece ${greenParts[2]?'on':''}" d="M28 24h24v12H28z"/><path class="keypiece ${greenParts[3]?'on':''}" d="M52 24h24v12H52z"/><path class="keypiece ${greenParts[4]?'on':''}" d="M76 24h25v12H90v12H78V36h-2z"/></svg><div class="keyname">GREEN KEY<span class="keycount">${greenCount} / 5 pieces</span></div>`;iv.appendChild(green);
+  KEY_COLORS.forEach(color=>{const p=KEY_PROGRESS[color],d=document.createElement('div');d.className=`keycard ${color}`;d.innerHTML=`${keySvg(p.pieces)}<div class="keyname">${color.toUpperCase()} KEY<span class="keycount">${p.pieces} / 4 pieces</span></div>`;iv.appendChild(d)});
+  const greenParts=KEY_COLORS.map(c=>KEY_PROGRESS[c].green),greenCount=greenParts.filter(Boolean).length,green=document.createElement('div');green.className='keycard green';green.innerHTML=`<svg viewBox="0 0 110 60" aria-hidden="true"><path class="keypiece ${greenParts[0]?'on':''}" d="M8 30a20 20 0 0 1 20-20v14a6 6 0 0 0-6 6z"/><path class="keypiece ${greenParts[1]?'on':''}" d="M22 30a6 6 0 0 0 6 6v14A20 20 0 0 1 8 30z"/><path class="keypiece ${greenParts[2]?'on':''}" d="M28 24h24v12H28z"/><path class="keypiece ${greenParts[3]?'on':''}" d="M52 24h24v12H52z"/><path class="keypiece ${greenParts[4]?'on':''}" d="M76 24h25v12H90v12H78V36h-2z"/></svg><div class="keyname">GREEN KEY<span class="keycount">${greenCount} / 5 pieces</span></div>`;iv.appendChild(green);
   if(inv.length){const t=document.createElement('div');t.className='invsection';t.textContent='COLLECTED ITEMS';iv.appendChild(t)}else{const t=document.createElement('div');t.className='invsection';t.textContent='NO COLLECTED ITEMS';iv.appendChild(t)}
   const shelf=document.createElement('div');shelf.className='itemshelf';iv.appendChild(shelf);inv.forEach(it=>{const d=document.createElement('button');d.className='chip'+(it.kind==='num'?' numchip':'');d.dataset.id=it.id;d.title=it.name;d.innerHTML=`<span style="color:${it.kind==='num'?'#111':it.color}">${it.glyph}</span>`;d.onclick=()=>useItem(it);shelf.appendChild(d)})}
 function toast(s,duration=2000){const el=$('toast');el.innerHTML=s.replace(/\n/g,'<br><span style="font-size:16px;font-weight:600">');el.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.opacity=0,duration)}
