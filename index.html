@@ -1240,6 +1240,7 @@ function makeEntrances(){
   });
   const whites=ENT.filter(e=>e.role==='white'),whiteOuter=whites.filter(e=>!isCenter(e)),whiteCenter=whites.find(isCenter);whiteOuter.forEach((e,i)=>e.devIndex=i+1);if(whiteCenter)whiteCenter.devIndex=5;
   const blues=ENT.filter(e=>colorRole(e)==='blue'),blueOuter=blues.filter(e=>!isCenter(e)),blueCenter=blues.find(isCenter),rewards=[2,5,6,3];blueOuter.forEach((e,i)=>{e.devIndex=i+1;e.reward={kind:'num',value:rewards[i]}});if(blueCenter){blueCenter.devIndex=5;blueCenter.reward={kind:'multi-num',value:4,values:[4,6]}}
+  ['orange','yellow','pink','green'].forEach(col=>{const all=ENT.filter(e=>colorRole(e)===col);all.filter(e=>!isCenter(e)).forEach((e,i)=>e.devIndex=i+1);const c=all.find(isCenter);if(c)c.devIndex=5});
   ENT.forEach(e=>{e.dot=makePit(e);const[ax,ay]=anchorSpin(e.st);e.dot.position.set(ax,ay,0);e.st.spin.add(e.dot)});whiteOuter.forEach(e=>setEntranceIcon(e,'W','#fff6e6','#13235f'));blueOuter.forEach(e=>setEntranceIcon(e,e.reward.kind==='num'?String(e.reward.value):'U','#d7f5ff','#164d77'));refreshProgressIcons();makeNumberOrbs()}
 // an entrance looks like a pit sunk into the path: dark rim, shaft going down, black bottom
 const pitTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,4,64,64,64);
@@ -1910,11 +1911,11 @@ function scramble(n=20){let last=-1;for(let i=0;i<n;i++){let a;do a=Math.floor(M
 function autoSolve(){if(turning||busy||!log.length)return;solving=true;act();const h=log.splice(0);h.reverse().forEach(m=>turn(m.axis,m.idx,-m.dir,.07))}
 function devSolveBlue(){if(!room||room.done)return;if(room.phase==='traversal'){room.current={...room.endCell};rr=room.endCell.r;rc=room.endCell.c;player.position.copy(waterCellPos(rr,rc)).setY(RY+.3);completeBlueDoor();return}if(room.kind==='waterReveal'){room.shells.forEach(s=>{s.active=s.target;s.mesh.visible=s.shadow.visible=s.target;s.mesh.scale.setScalar(.72)});room.added=3;room.removed=4;checkWaterReveal();return}if(room.kind==='blueAlign'){if(room.targets?.length>1){room.targets.slice(0,-1).forEach(t=>{t.found=true;if(!room.foundValues.includes(t.value))room.foundValues.push(t.value)});room.currentTarget=room.targets.length-1;room.solution=room.targets[room.currentTarget].solution}rr=room.solution.r;rc=room.solution.c;player.position.copy(room.entryPad.position).setY(RY+.16);room.firstPerson=true;az=room.solution.az;el=room.solution.el;camSnap();room.alignedSince=performance.now()-room.holdMs-50;checkBlueAlignment()}}
 async function devOpenEntry(spec){
-  if(!['127.0.0.1','localhost'].includes(location.hostname)||busy)return;
+  if(!['127.0.0.1','localhost'].includes(location.hostname)&&!new URLSearchParams(location.search).get('room')||busy)return;
   if(where==='room')await leaveRooms();
   if(where!=='surface'||busy)return;
   const[color,n0]=spec.split('-'),n=Number(n0),e=ENT.find(x=>colorRole(x)===color&&x.devIndex===n);if(!e)return;
-  if(color==='white'){e.devLevel=n;initWhiteEntry(e,n)}e.solved=false;e.cooldown=false;standOn(e.st);faceCamTo(frame(e.st).N);camSnap();arrived=true;mode='explore';devBypass=true;await enterRoom();devBypass=false
+  if(color==='white'){e.devLevel=n;initWhiteEntry(e,n)}if(color==='orange')e.solarLevel=n-1;if(color==='yellow'||color==='pink')e.ypLevel=n-1;e.solved=false;e.cooldown=false;standOn(e.st);faceCamTo(frame(e.st).N);camSnap();arrived=true;mode='explore';devBypass=true;await enterRoom();devBypass=false
 }
 async function devSolveCurrent(){if(!room||room.done)return;if(room.kind==='sudoku6'){if(room.phase==='puzzle'){room.ent.discoveries.forEach(x=>room.ent.unlockedValues.add(x.value));room.values=room.def.solution.map(row=>row.slice());room.ent.values=room.values;refreshSudokuMeshes();showSudokuUI();checkSudoku6()}else if(room.phase==='floor')await qaWalkRoute();return}if(['blueAlign','waterReveal'].includes(room.kind))return devSolveBlue();if(room.kind==='solar')return solarDevSolve();if(room.kind==='yp')return ypDevSolve();toast('No instant solve is registered for this room yet')}
 if(['127.0.0.1','localhost','croth03.github.io'].includes(location.hostname)){const q=$('demoQuick');q.style.display='flex';q.querySelectorAll('[data-entry]').forEach(b=>b.onclick=()=>devOpenEntry(b.dataset.entry));q.querySelector('[data-action="solve"]').onclick=devSolveCurrent}
@@ -2068,7 +2069,10 @@ function csRender(){csButtons('cs-cols',CS_COLS,'col');csButtons('cs-eyes',CS_EY
 function csShow(){csOpen=true;document.getElementById('charsel').style.display='flex';csRender();requestAnimationFrame(csLoop)}
 document.getElementById('cs-go').onclick=()=>{try{localStorage.setItem('mc-explorer',JSON.stringify(csPick))}catch(e){}applyExplorer();csOpen=false;document.getElementById('charsel').style.display='none';csResolve()};
 document.getElementById('cs-open').onclick=()=>{if(where==='surface'&&!busy)csShow()};
-applyExplorer();document.getElementById('t-start').onclick=()=>{document.getElementById('title').classList.add('hide');setTimeout(()=>document.getElementById('title').style.display='none',460);csShow()};
+applyExplorer();
+(function(){const spec=new URLSearchParams(location.search).get('room');if(!spec)return;const t=document.getElementById('title');if(t)t.style.display='none';csResolve();
+  const go=()=>{if(!(ENT.length&&started&&where==='surface'&&!busy))return setTimeout(go,200);devOpenEntry(spec)};setTimeout(go,400)})();
+document.getElementById('t-start').onclick=()=>{document.getElementById('title').classList.add('hide');setTimeout(()=>document.getElementById('title').style.display='none',460);csShow()};
 </script>
 </body>
 </html>
