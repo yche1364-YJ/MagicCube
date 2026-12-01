@@ -1871,7 +1871,7 @@ async function useItem(item){act();if(busy)return;if(item.power)return usePower(
 let az=35,el=32,viewZoom=1;const camLook=V(0,0,0);
 function faceCamTo(n){if(Math.abs(n.y)>.5){el=n.y>0?55:-55}else{el=25;az=Math.atan2(n.x,n.z)*180/Math.PI+20}}
 function camGoal(){let tgt,d,e=el;
-  if(where==='house'){const dd=HOUSE_DIST*viewZoom*Math.max(1,.75/cam.aspect*.75+.25),a=az*Math.PI/180,er=el*Math.PI/180,tg=V(0,0,0);return{tgt:tg,pos:tg.clone().add(V(Math.sin(a)*Math.cos(er)*dd,Math.sin(er)*dd,Math.cos(a)*Math.cos(er)*dd))}}
+  if(where==='house'){const dd=HOUSE_DIST*viewZoom*Math.max(1,1.15/cam.aspect),a=az*Math.PI/180,er=el*Math.PI/180,tg=house&&house.layout==='rows'?V(-3.4,1.4,0):V(0,0,0);return{tgt:tg,pos:tg.clone().add(V(Math.sin(a)*Math.cos(er)*dd,Math.sin(er)*dd,Math.cos(a)*Math.cos(er)*dd))}}
   if(where==='surface'){if(mode==='puzzle'){tgt=V(0,0,0);d=8.6}else{tgt=player.getWorldPosition(V(0,0,0));d=5.2}}
   else if(where==='room'){
     if(room&&room.kind==='blueAlign'&&room.phase==='puzzle'&&room.firstPerson){const eye=player.position.clone().add(V(0,.51,0)),a=az*Math.PI/180,er=el*Math.PI/180,forward=V(-Math.sin(a)*Math.cos(er),-Math.sin(er),-Math.cos(a)*Math.cos(er));return{tgt:eye.clone().add(forward.multiplyScalar(8)),pos:eye}}
@@ -2082,7 +2082,7 @@ applyExplorer();
 // ================= HOUSE VIEW (?house=1) =================
 // Every room is built with the game's own builders, then stacked at its piece's home position,
 // so the whole cube can be seen like an apartment block. Click a room to play it.
-const HOUSE_GAP=6.4,HOUSE_VGAP=4.6,HOUSE_DIST=40;let house=null;
+const HOUSE_GAP=6.4,HOUSE_VGAP=4.6,HOUSE_ROWS=['white','blue','orange','yellow','pink','green'];let HOUSE_DIST=40,house=null;
 function homePos(st){const f=FACES.find(x=>x.k===st.face);return f.n.clone().add(f.u.clone().multiplyScalar(st.cu)).add(f.v.clone().multiplyScalar(st.cv))}
 const HOUSE_NAME={white:'White',blue:'Blue',orange:'Orange',yellow:'Yellow',pink:'Pink',green:'Green'},HOUSE_COL={white:'#e2dbc9',blue:'#63b3c2',orange:'#e99d56',yellow:'#e9c46e',pink:'#e48c77',green:'#8bb86c'};
 function houseLevelName(e,col,n){try{if(col==='white')return`Sudoku ${n}`;if(col==='blue')return e.type==='blueHard'?'Deep Blue':e.type==='water'?'Water numbers':'Sky numbers';
@@ -2099,21 +2099,27 @@ function buildHouse(){
     try{build()}catch(err){console.warn('house: could not build',info.id,err)}
     roomG.children.slice().forEach(o=>g.add(o));room=null;
     g.traverse(o=>{if(o.isLight)o.visible=false});// one shared light rig instead of ~40 room lights
-    g.position.set(hp.x*HOUSE_GAP,hp.y*HOUSE_VGAP-RY,hp.z*HOUSE_GAP);scene.add(g);
+    const row=HOUSE_ROWS.indexOf(info.row);
+    const cubeP=V(hp.x*HOUSE_GAP,hp.y*HOUSE_VGAP-RY,hp.z*HOUSE_GAP),rowP=V((info.slot-3)*HOUSE_GAP*1.02,(2.5-row)*HOUSE_VGAP*1.08-RY,0);
+    g.position.copy(rowP);scene.add(g);
     const walls=[];g.children.forEach(o=>{if(o.userData&&o.userData.n)walls.push(o)});
     const lab=houseLabel(info.top,info.main,info.col);lab.position.set(0,RY+3.2,0);g.add(lab);house.labels=(house.labels||[]).concat(lab);
-    house.rooms.push({g,walls,spec:info.spec,id:info.id})};
+    house.rooms.push({g,walls,spec:info.spec,id:info.id,cubeP,rowP})};
   ENT.forEach(e=>{const col=colorRole(e),n=e.devIndex||5,hp=homePos(e.st),r=hp.z+1,c=hp.x+1;
     if(col==='white')initWhiteEntry(e,n);if(col==='orange')e.solarLevel=n-1;if(col==='yellow'||col==='pink')e.ypLevel=n-1;
     const kind=e.st.center?'CENTRE':Math.abs(hp.x)+Math.abs(hp.y)+Math.abs(hp.z)===3?'CORNER':'EDGE';
     place(hp,()=>{if(e.type==='todo'){shell(1,r,c,'#e9e6df','#cfe3c4');sign('Gate to the core · to design')}
       else{room=B[e.type](r,c,e);room.ent=e;if(room.kind==='yp')ypDraw()}},
-      {id:e.id,spec:e.type==='todo'?null:`${col}-${n}`,col:HOUSE_COL[col],top:`${kind} · ${col==='green'?'GATE':n===5&&e.st.center?'L5 CENTRE':'L'+n}`,main:`${HOUSE_NAME[col]} · ${houseLevelName(e,col,n)}`})});
-  place(V(0,0,0),()=>{shell(1,1,1,'#3b3456','#2a2350');sign('The core')},{id:'core',spec:null,col:'#6b5a45',top:'CORE · 27th PIECE',main:'The core'});
+      {id:e.id,row:col,slot:col==='green'?2:n,spec:e.type==='todo'?null:`${col}-${n}`,col:HOUSE_COL[col],top:`${kind} · ${col==='green'?'GATE':n===5&&e.st.center?'L5 CENTRE':'L'+n}`,main:`${HOUSE_NAME[col]} · ${houseLevelName(e,col,n)}`})});
+  place(V(0,0,0),()=>{shell(1,1,1,'#3b3456','#2a2350');sign('The core')},{id:'core',row:'green',slot:4,spec:null,col:'#6b5a45',top:'CORE · 27th PIECE',main:'The core'});
   const hemi=new THREE.HemisphereLight(0xfff6e6,0x8a7a62,.85),sun=new THREE.DirectionalLight(0xffffff,.75);sun.position.set(30,60,40);scene.add(hemi,sun);house.lights=[hemi,sun];
-  az=38;el=26;viewZoom=1;camSnap();
-  const ui=document.createElement('div');ui.id='houseUI';ui.innerHTML='<b>27 ROOMS</b> <span>· drag to look · scroll to zoom · click a room to play</span> <button id="houseLabels">Labels: on</button>';document.body.appendChild(ui);
-  document.getElementById('houseLabels').onclick=ev=>{const on=!house.labels[0].visible;house.labels.forEach(l=>l.visible=on);ev.target.textContent='Labels: '+(on?'on':'off')}}
+  house.rowLabels=[];HOUSE_ROWS.forEach((c,i)=>{const l=houseLabel(c==='green'?'GATE + CORE':'L1 → L4 · L5 CENTRE',HOUSE_NAME[c],HOUSE_COL[c]);l.position.set(-3*HOUSE_GAP*1.02-1.2,(2.5-i)*HOUSE_VGAP*1.08+1.2,0);l.scale.set(4.2,1.23,1);scene.add(l);house.rowLabels.push(l)});
+  house.layout='rows';HOUSE_DIST=47;az=0;el=12;viewZoom=1;camSnap();
+  const ui=document.createElement('div');ui.id='houseUI';ui.innerHTML='<b>27 ROOMS</b> <span>· drag to look · scroll to zoom · click a room to play</span> <button id="houseLayout">Cube shape</button> <button id="houseLabels">Labels: on</button>';document.body.appendChild(ui);
+  document.getElementById('houseLayout').onclick=ev=>{const toCube=house.layout==='rows';house.layout=toCube?'cube':'rows';ev.target.textContent=toCube?'One colour per floor':'Cube shape';
+    house.rooms.forEach(h=>{const a=h.g.position.clone(),b=toCube?h.cubeP:h.rowP;tween(.7,k=>h.g.position.lerpVectors(a,b,k*k*(3-2*k)))});house.rowLabels.forEach(l=>l.visible=!toCube);
+    HOUSE_DIST=toCube?40:47;if(toCube){az=38;el=26}else{az=0;el=12}};
+  document.getElementById('houseLabels').onclick=ev=>{const on=!house.labels[0].visible;house.labels.forEach(l=>l.visible=on);house.rowLabels.forEach(l=>l.visible=on&&house.layout==='rows');ev.target.textContent='Labels: '+(on?'on':'off')}}
 function houseFrame(){const cp=cam.position;house.rooms.forEach(h=>{const dx=cp.x-h.g.position.x,dz=cp.z-h.g.position.z,l=Math.hypot(dx,dz)||1;
   h.walls.forEach(w=>{const vis=w.userData.n.x*dx/l+w.userData.n.z*dz/l<.35;w.visible=vis;if(w.userData.win){w.userData.win.visible=vis;if(w.userData.fr)w.userData.fr.visible=vis}})})}
 function houseClick(ev){const r=ren.domElement.getBoundingClientRect();ndc.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
