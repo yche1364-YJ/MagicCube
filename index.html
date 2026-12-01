@@ -121,8 +121,6 @@
   @media (max-width:640px){#houseUI span{display:none}}
   #houseBack{position:fixed;left:12px;top:12px;z-index:70;border:1.5px solid #e2d6bd;border-radius:999px;background:#e8743a;color:#fff;font:800 13px -apple-system,'Segoe UI',sans-serif;padding:9px 14px;box-shadow:0 4px 0 #b9561f;cursor:pointer}
   body:has(#houseBack) #side{top:60px}
-  body.robot-view::after{content:'';position:fixed;inset:0;background:rgb(255,30,22);mix-blend-mode:multiply;pointer-events:none;z-index:1}
-  body.robot-view #help,body.robot-view #side,body.robot-view #inv,body.robot-view #bar,body.robot-view #gest,body.robot-view #demoQuick,body.robot-view #toast,body.robot-view #devlink,body.robot-view #cs-open,body.robot-view #houseBack{z-index:6}
   /* ===== UI pass: one light style for every panel and button ===== */
   #help,#stat,#map,#inv,#sudokuUI,#panel,#side>div{background:rgba(251,246,234,.94);border:1.5px solid var(--line);box-shadow:0 6px 18px rgba(107,90,69,.14);color:var(--ink)}
   .seg{background:var(--paper2)}.segb{color:var(--ink2)}.segb.on{background:var(--acc);color:#fff}
@@ -1083,7 +1081,7 @@ const roomG=new THREE.Group();scene.add(roomG);
 function cubeType(L,r,c){const sides=(r!==1)+(c!==1);const faces=sides+(L!==1?1:0);
   if(L===1&&r===1&&c===1)return{name:'Core',faces:0};return{name:faces===3?'Corner':faces===2?'Edge':'Center',faces}}
 function roomPos(r,c){return new THREE.Vector3((c-1)*S,RY+.12,(r-1)*S)}
-function clearRoom(){document.body.classList.remove('robot-view');[...player.children].forEach(o=>{if(o.userData&&o.userData.carry)player.remove(o)});if(room&&room.kind==='solar'&&typeof SolarRooms!=='undefined')SolarRooms.dispose();roomG.children.slice().forEach(o=>roomG.remove(o));room=null}
+function clearRoom(){if(document.body.classList.contains('robot-view')){robotTint(false);document.body.classList.remove('robot-view')}[...player.children].forEach(o=>{if(o.userData&&o.userData.carry)player.remove(o)});if(room&&room.kind==='solar'&&typeof SolarRooms!=='undefined')SolarRooms.dispose();roomG.children.slice().forEach(o=>roomG.remove(o));room=null}
 // ================= ROOM STYLE: rooms share the outside cube's look =================
 // Only looks change here. Floor colours that a puzzle sets at runtime, darkness, stars and water keep working.
 const ROOM_THEME={white:{wall:'#efe7d6',accent:'#d9cfb8',ink:'#b2a78b'},blue:{wall:'#dcecee',accent:'#63b3c2',ink:'#448f9f'},
@@ -1846,7 +1844,11 @@ function puppetCheck(){const R=room;if(R.done||!R.stool)return;
   toast(R.stool===R.goal.obj?`Almost! Tap the ${PUPPET_NAMES[R.stool]} to turn it`:`That shadow looks like ${PUPPET_SAYS[R.stool]||'something else'}\nTry another thing`)}
 function puppetTurn(){const R=room;if(!R||R.g!=='puppet'||R.done||!R.stool||busy)return;act();const O=['up','lamp','side'];R.orient=O[(O.indexOf(R.orient)+1)%3];puppetSetStool();ypDraw();puppetCheck();hud()}
 function ypPlaceBear(){const R=room,m=R.bearM;if(R.carry){player.add(m);m.position.set(0,1.02,0);m.rotation.set(0,0,0);m.scale.setScalar(.8)}else{roomG.add(m);m.scale.setScalar(1);m.position.copy(roomPos(R.bear[0],R.bear[1])).setY(RY+.12);m.rotation.set(0,0,0)}}
-function hideToggleView(on){document.body.classList.toggle('robot-view',on===undefined?!document.body.classList.contains('robot-view'):on);hud()}
+const ROBOT_SAVED=new Map();
+function robotTint(on){if(on){const seen=new Set();[roomG,player].forEach(g=>g.traverse(o=>{if(!o.material)return;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(seen.has(m)||!m.color)return;seen.add(m);
+      ROBOT_SAVED.set(m,{c:m.color.clone(),e:m.emissive?m.emissive.clone():null});const v=m.map?1:m.color.r;m.color.setRGB(v,v*.12,v*.09);if(m.emissive){const ev=m.emissive.r;m.emissive.setRGB(ev,ev*.12,ev*.09)}})}))}
+  else{ROBOT_SAVED.forEach((v,m)=>{m.color.copy(v.c);if(v.e&&m.emissive)m.emissive.copy(v.e)});ROBOT_SAVED.clear()}}
+function hideToggleView(on){const want=on===undefined?!document.body.classList.contains('robot-view'):on;if(want===document.body.classList.contains('robot-view'))return hud();document.body.classList.toggle('robot-view',want);robotTint(want);hud()}
 function hideDrop(){const R=room;if(!R||R.g!=='hide'||!R.carry)return;R.carry=false;R.bear=[rr,rc];ypPlaceBear();hud()}
 async function hideSeek(){const R=room;if(!R||R.g!=='hide'||R.done||busy)return;if(R.carry){toast('Put Teddy down first');return}act();busy=true;
   toast('Ready or not, here I come!');await tween(.7,k=>R.bot.rotation.y=Math.PI*(1-k));hideToggleView(true);await new Promise(r=>setTimeout(r,1500));
