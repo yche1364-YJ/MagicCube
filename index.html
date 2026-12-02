@@ -131,6 +131,7 @@
   #p3hint{position:fixed;left:14px;bottom:58px;z-index:32;border:1.5px solid #e2d6bd;border-radius:999px;background:rgba(251,246,234,.95);color:#4a3d2f;font:700 13px -apple-system,Segoe UI,sans-serif;padding:8px 14px;cursor:pointer}@media (orientation:portrait){#p3hint{bottom:16px;left:auto;right:10px}}
   #p3reset.nudge{animation:invp .5s ease 3;border-color:#e8743a}#p3roam{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:32;border:0;border-radius:999px;background:#e8743a;color:#fff;font:700 14px -apple-system,Segoe UI,sans-serif;padding:10px 20px;cursor:pointer;box-shadow:0 5px 0 #c85d2a}
   #p3reset{position:fixed;left:14px;bottom:16px;z-index:32;border:1.5px solid #e2d6bd;border-radius:999px;background:rgba(251,246,234,.95);color:#4a3d2f;font:700 13px -apple-system,Segoe UI,sans-serif;padding:8px 14px;cursor:pointer}@media (orientation:portrait){#p3reset{bottom:16px;left:10px}}
+  body.bg3d #playroomBg{display:none}body.bg3d{background:#f3d2c0}
   body.pr3 #playroomBg{display:none}body.pr3{background:radial-gradient(circle at 50% 35%,#fbf6ea,#e9dcc4)}
   #prGame{position:fixed;inset:0;z-index:30}#prSvg{width:100%;height:100%;display:block}
   #prSvg .prh{cursor:pointer}#prSvg .prl rect{fill:rgba(251,246,234,.92);stroke:#e2d6bd;stroke-width:2}#prSvg .prl text{font:700 20px -apple-system,Segoe UI,sans-serif;fill:#4a3d2f}
@@ -2619,7 +2620,7 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.
   if(room&&room.kind==='blueAlign'&&!busy){if(room.phase==='puzzle')room.stars.forEach((s,i)=>s.scale.setScalar(.78+.22*Math.sin(t*(3.1+i%3*.35)+s.userData.twinkle)));room.ambientStars.forEach((s,i)=>s.scale.setScalar(.55+.45*Math.sin(t*(2.2+i%4*.27)+s.userData.twinkle)));if(room.starVoid)room.starVoid.underStars.forEach((s,i)=>s.scale.setScalar(.65+.35*Math.sin(t*(1.8+i%5*.21)+s.userData.twinkle)))}
   if(room&&room.kind==='blueAlign'&&!room.done&&room.phase==='puzzle')checkBlueAlignment();
   if(room&&room.kind==='core')room.holo.rotation.y=t*.4;if(room&&room.ring)room.ring.material.opacity=.55+.45*Math.sin(t*4);
-  if(where==='house')houseFrame();if(where==='playroom'&&P3.g)p3Frame();if(where==='room'||where==='house')softenRoom();if(where==='room'||where==='surface'){const dk=where==='room'&&room&&room.dark&&!room.done,hi=dk?.13:.78,si=dk?.04:.55;hemi0.intensity+=(hi-hemi0.intensity)*.12;sun.intensity+=(si-sun.intensity)*.12}{const want=where==='surface'?1.9:where==='playroom'?1.5:1;if(Math.abs(player.scale.x-want)>.005)player.scale.setScalar(player.scale.x+(want-player.scale.x)*.2)}camUpdate(dt);ren.render(scene,cam)}
+  if(where==='house')houseFrame();if(where==='playroom'&&P3.g)p3Frame();if(where==='room'||where==='house')softenRoom();if(where==='room'||where==='surface'){const dk=where==='room'&&room&&room.dark&&!room.done,hi=dk?.13:.78,si=dk?.04:.55;hemi0.intensity+=(hi-hemi0.intensity)*.12;sun.intensity+=(si-sun.intensity)*.12}{const want=where==='surface'?1.9:where==='playroom'?1.5:1;if(Math.abs(player.scale.x-want)>.005)player.scale.setScalar(player.scale.x+(want-player.scale.x)*.2)}camUpdate(dt);if(typeof BG!=='undefined'&&BG.on&&started&&where!=='playroom'&&where!=='house'){bgBuild();bgFrame(dt);ren.autoClear=false;ren.clear();ren.render(BG.scene,BG.cam);ren.clearDepth();ren.render(scene,cam);ren.autoClear=true}else ren.render(scene,cam)}
 stickers.forEach(s=>s.homeW=worldExits(s));// remember how every tile is drawn on the finished cube
 var csResolve;var charReady=new Promise(r=>csResolve=r);
 scramble(20);queue.push({axis:AX[0],idx:9,dir:0,dur:0,res:()=>{log.length=log.length;standOn(startSticker());setTimeout(()=>started=true,50);faceCamTo(V(0,1,0));camSnap();jumbleTiles();makeEntrances();tuneStart();refreshGoal();hud();charReady.then(()=>setTimeout(()=>toast('Find a way to the glowing tile'),400))}});
@@ -2689,7 +2690,7 @@ function buildExplorer(p){const g=new THREE.Group(),col=CS_COLS[p.col]||CS_COLS.
 
 // put the chosen explorer into the game's player (body: +Z is up, -Y is forward)
 var CHAR=null;
-function applyExplorer(){body.children.slice().forEach(c=>body.remove(c));const e=buildExplorer(csPick);const holder=new THREE.Group();holder.rotation.x=Math.PI/2;holder.scale.setScalar(.94);holder.add(e.g);body.add(holder);CHAR=e;updateHeldExplorer()}
+function applyExplorer(){setTimeout(()=>{if(typeof bgToy==='function')bgToy()},0);body.children.slice().forEach(c=>body.remove(c));const e=buildExplorer(csPick);const holder=new THREE.Group();holder.rotation.x=Math.PI/2;holder.scale.setScalar(.94);holder.add(e.g);body.add(holder);CHAR=e;updateHeldExplorer()}
 
 // A second live rendering of the chosen explorer sits between the girl's hands.
 // The transparent hand artwork is layered above this canvas so her fingers always wrap around it.
@@ -2770,6 +2771,63 @@ function houseClick(ev){const r=ren.domElement.getBoundingClientRect();ndc.set((
   const go=()=>{if(!(ENT.length&&started&&where==='surface'&&!busy))return setTimeout(go,200);buildHouse()};setTimeout(go,400)})();
 (function(){const spec=new URLSearchParams(location.search).get('room');if(!spec)return;const t=document.getElementById('title');if(t)t.style.display='none';csResolve();
   const go=()=>{if(!(ENT.length&&started&&where==='surface'&&!busy))return setTimeout(go,200);spec==='playroom'?startPlayroom():spec==='playroom2d'?startPlayroom2D():devOpenEntry(spec)};setTimeout(go,400)})();
+// ================= 3D BACKGROUND (prototype, ?bg3d=1) · the playroom behind the cube is a real room, and the girl plays in it =================
+const BG={on:/[?&]bg3d=1/.test(location.search),scene:null,cam:null,g:null,girl:null,mode:'table',t:0};
+function bgCap(r,h,col,seg=18){const g=new THREE.Group(),m=std(col,{roughness:.7,emissive:new THREE.Color(col).multiplyScalar(.06)}),c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,seg),m);g.add(c);[-1,1].forEach(s=>{const e=new THREE.Mesh(new THREE.SphereGeometry(r,seg,12),m);e.position.y=s*h/2;g.add(e)});return g}
+function bgGirl(){const G=new THREE.Group(),M=(c,o)=>std(c,Object.assign({roughness:.7,emissive:new THREE.Color(c).multiplyScalar(.07)},o||{})),ball=(r,c,x,y,z,par,sx=1,sy=1,sz=1)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,24,18),M(c));m.position.set(x,y,z);m.scale.set(sx,sy,sz);(par||G).add(m);return m};
+  const skin='#f7cba9',hair='#8b5230',hairD='#74421f',yel='#f4c24a',wht='#fff6ea',red='#e5644f';
+  // legs
+  const legs=[-1,1].map(s=>{const hip=new THREE.Group();hip.position.set(s*.2,1.02,0);G.add(hip);const l=bgCap(.15,.62,'#7d6fc4');l.position.y=-.42;hip.add(l);const shoe=ball(.2,red,0,-.92,.07,hip,1,.62,1.35);return hip});
+  // torso: yellow hoodie
+  const torso=new THREE.Group();torso.position.y=1.02;G.add(torso);const body=bgCap(.4,.5,yel,24);body.position.y=.5;torso.add(body);
+  ball(.3,wht,0,1.0,.06,torso,1.15,.42,1);const star=new THREE.Mesh(new THREE.ExtrudeGeometry(p3StarGeo(.13).parameters.shapes,{depth:.03,bevelEnabled:false}),M('#fff0a8'));star.position.set(.2,.62,.39);torso.add(star);
+  const pack=new THREE.Mesh(p3RBox(.56,.62,.26,.1),M('#f0923f'));pack.position.set(0,.5,-.44);torso.add(pack);
+  // arms (shoulder pivots)
+  const arms=[-1,1].map(s=>{const sh=new THREE.Group();sh.position.set(s*.46,.82,0);torso.add(sh);const up=bgCap(.13,.5,wht);up.position.y=-.34;sh.add(up);const cuff=new THREE.Mesh(new THREE.CylinderGeometry(.145,.145,.12,18),M(red));cuff.position.y=-.66;sh.add(cuff);const hand=ball(.15,skin,0,-.8,0,sh);const grip=new THREE.Group();grip.position.set(0,-.86,.08);sh.add(grip);sh.userData.grip=grip;return sh});
+  // head
+  const head=new THREE.Group();head.position.y=2.42;G.add(head);ball(.62,skin,0,0,0,head,1,.95,.95);
+  [[0,.3,-.12,.66],[-.42,.22,-.08,.36],[.42,.22,-.08,.36],[0,.02,-.34,.6],[-.5,-.1,-.1,.26],[.5,-.1,-.1,.26],[-.3,.52,.16,.26],[.05,.58,.2,.26],[.34,.5,.16,.24],[-.56,.08,.2,.17],[.56,.08,.2,.17]].forEach(([x,y,z,r],i)=>ball(r,i%3?hair:hairD,x,y,z,head));
+  ball(.3,hair,.4,.78,-.14,head);ball(.2,hairD,.56,.98,-.18,head);const tie=new THREE.Mesh(new THREE.TorusGeometry(.14,.05,8,18),M(red));tie.position.set(.44,.7,-.14);tie.rotation.set(1.2,0,.5);head.add(tie);
+  [-1,1].forEach(s=>{const w=ball(.17,'#ffffff',s*.24,-.04,.5,head,1,1.12,.5);const e=ball(.135,'#5a3520',s*.24,-.05,.54,head,1,1.12,.5);const p=ball(.07,'#1f120a',s*.24,-.05,.585,head,1,1.1,.4);const hl=ball(.035,'#ffffff',s*.24-.04,.02,.61,head);
+    const ck=ball(.12,'#f2a08e',s*.4,-.26,.42,head,1,.7,.35);const br=new THREE.Mesh(new THREE.TorusGeometry(.13,.028,6,14,Math.PI*.7),M(hairD));br.position.set(s*.24,.2,.54);br.rotation.z=Math.PI*.15;head.add(br)});
+  ball(.045,'#eeb295',0,-.2,.6,head);const smile=new THREE.Mesh(new THREE.TorusGeometry(.14,.03,8,18,Math.PI),M('#b4533f'));smile.position.set(0,-.32,.53);smile.rotation.z=Math.PI;smile.rotation.x=-.2;head.add(smile);
+  // goggles pushed up on the hair
+  const gog=new THREE.Group();gog.position.set(0,.46,.4);gog.rotation.x=-.5;head.add(gog);[-1,1].forEach(s=>{const r=new THREE.Mesh(new THREE.TorusGeometry(.19,.06,10,24),M('#f2b233'));r.position.x=s*.24;gog.add(r);const l=new THREE.Mesh(new THREE.CircleGeometry(.17,24),new THREE.MeshStandardMaterial({color:0x6fb7e8,roughness:.15,metalness:.3,emissive:0x1d4a6a}));l.position.set(s*.24,0,.02);gog.add(l)});
+  const strap=new THREE.Mesh(new THREE.TorusGeometry(.62,.045,8,36),M(red));strap.rotation.x=Math.PI/2-.5;strap.position.set(0,.36,0);head.add(strap);
+  // what she holds: the explorer in her left hand, a prop in her right
+  const toy=new THREE.Group();arms[0].userData.grip.add(toy);const prop=new THREE.Group();arms[1].userData.grip.add(prop);
+  // a hand mirror
+  const mir=new THREE.Group();const hd=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.4,10),M('#e99d56'));hd.position.y=-.1;mir.add(hd);const fr=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.06,28),M('#e99d56'));fr.rotation.x=Math.PI/2;fr.position.y=.42;mir.add(fr);
+  const gl=new THREE.Mesh(new THREE.CircleGeometry(.28,28),new THREE.MeshStandardMaterial({color:0xe6f6fa,roughness:.05,metalness:.6,emissive:0x8fb9c2}));gl.position.set(0,.42,.035);mir.add(gl);
+  const flare=new THREE.Sprite(new THREE.SpriteMaterial({map:bgFlareTex(),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));flare.scale.setScalar(1.3);flare.position.set(0,.42,.1);mir.add(flare);mir.visible=false;prop.add(mir);
+  G.userData={legs,torso,arms,head,toy,mir,flare};G.scale.setScalar(1.02);return G}
+function bgFlareTex(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,2,64,64,62);g.addColorStop(0,'rgba(255,255,240,1)');g.addColorStop(.25,'rgba(255,244,190,.7)');g.addColorStop(1,'rgba(255,230,150,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)}
+function bgBuild(){if(!BG.on||BG.scene)return;document.body.classList.add('bg3d');BG.scene=new THREE.Scene();BG.cam=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.1,80);
+  const keep={g:P3.g,hits:P3.hits,walls:P3.walls,occ:P3.occ,fade:P3.fade,cube:P3.cube.slice(),at:P3.at.slice()};P3.g=null;pr3Build();const g=P3.g;scene.remove(g);BG.scene.add(g);BG.g=g;BG.walls=P3.walls;
+  P3.beacons.forEach(b=>b.visible=false);P3.cubeM.visible=false;P3.marks.forEach(m=>{m.visible=false;m.userData.rim.visible=false});P3.fx.visible=false;BG.sun=P3.sunL;BG.mirrorPv=P3.mirrorPv;
+  Object.assign(P3,{g:keep.g,hits:keep.hits,walls:keep.walls,occ:keep.occ,fade:keep.fade,cube:keep.cube,at:keep.at});P3.beacons=null;
+  BG.scene.add(new THREE.HemisphereLight(0xfff6ea,0xe9b592,.86));const d=new THREE.DirectionalLight(0xfff1dc,.5);d.position.set(-4,P3.Y+9,6);BG.scene.add(d);
+  BG.walls.forEach(w=>{w.visible=!(w.userData.n.z>0||w.userData.n.x>0)});
+  const girl=bgGirl();BG.scene.add(girl);BG.girl=girl;BG.pos=V(4.35,0,3.3);BG.face=-.55;girl.position.set(BG.pos.x,P3.Y,BG.pos.z);girl.rotation.y=BG.face;
+  // the beam her mirror throws
+  BG.beam=new THREE.Mesh(new THREE.CylinderGeometry(.05,.16,1,12,1,true),new THREE.MeshBasicMaterial({color:0xfff3c4,transparent:true,opacity:.5,depthWrite:false,side:2,blending:THREE.AdditiveBlending}));BG.beam.visible=false;BG.scene.add(BG.beam);
+  bgToy()}
+function bgToy(){if(typeof BG==='undefined'||!BG.girl)return;const t=BG.girl.userData.toy;[...t.children].forEach(c=>t.remove(c));const e=buildExplorer(csPick).g;e.scale.setScalar(1.25);e.position.set(0,-.1,0);t.add(e)}
+const BG_SPOT={table:{p:[4.35,3.3],f:-.55},mirror:{p:[-3.35,3.7],f:.8}};
+function bgFrame(dt){if(!BG.scene)return;BG.t+=dt;const t=BG.t,G=BG.girl,U=G.userData,Y=P3.Y,asp=innerWidth/innerHeight;BG.cam.aspect=asp;BG.cam.fov=asp<1?52:34;BG.cam.updateProjectionMatrix();BG.cam.position.set(.9,Y+3.5,asp<1?13.5:11.8);BG.cam.lookAt(-.4,Y+2.15,-1.5);
+  const want=where==='room'&&room&&room.ent&&colorRole(room.ent)==='orange'?'mirror':'table';if(BG.force)BG.mode=BG.force;else BG.mode=want;
+  const S=BG_SPOT[BG.mode],tp=V(S.p[0],0,S.p[1]),dv=tp.clone().sub(BG.pos),dist=dv.length(),walking=dist>.05;
+  if(walking){const step=Math.min(dist,dt*1.9);BG.pos.add(dv.normalize().multiplyScalar(step));BG.face+=(((Math.atan2(dv.x,dv.z)-BG.face+Math.PI*3)%(Math.PI*2))-Math.PI)*Math.min(1,dt*7)}
+  else BG.face+=(((S.f-BG.face+Math.PI*3)%(Math.PI*2))-Math.PI)*Math.min(1,dt*5);
+  G.position.set(BG.pos.x,Y+(walking?Math.abs(Math.sin(t*9))*.07:Math.sin(t*2)*.015),BG.pos.z);G.rotation.y=BG.face;
+  const sw=walking?Math.sin(t*9)*.7:0,L=(o,k,v)=>{o.rotation[k]+=(v-o.rotation[k])*Math.min(1,dt*8)};U.legs.forEach((l,i)=>L(l,'x',i?sw:-sw));
+  const play=BG.mode==='mirror'&&!walking;U.mir.visible=BG.mode==='mirror';
+  // left arm holds the explorer out in front; right arm swings, or lifts the mirror
+  L(U.arms[0],'x',walking?-.9+sw*.2:play?-1.25+Math.sin(t*1.6)*.08:-1.05+Math.sin(t*1.3)*.06);L(U.arms[0],'z',play?.5:.28);
+  L(U.arms[1],'x',walking?(U.mir.visible?-1.1:-sw*.8):play?-2.05+Math.sin(t*2.2)*.12:-.15+Math.sin(t*1.3+1)*.05);L(U.arms[1],'z',play?-.55+Math.sin(t*1.1)*.1:-.18);
+  L(U.head,'z',play?.16+Math.sin(t*1.4)*.05:Math.sin(t*.8)*.05);L(U.head,'y',play?-.35:Math.sin(t*.5)*.12);L(U.head,'x',play?-.12:.06);L(U.torso,'z',walking?Math.sin(t*9)*.05:Math.sin(t*1.1)*.02);
+  U.flare.material.opacity=play?.55+Math.sin(t*5)*.25:0;BG.beam.visible=play;
+  if(play){const a=U.mir.getWorldPosition(V(0,0,0)).add(V(0,.42,0)),b=U.toy.getWorldPosition(V(0,0,0)).add(V(0,.25,0)),d=b.clone().sub(a);BG.beam.scale.set(1,d.length(),1);BG.beam.position.copy(a).add(b).multiplyScalar(.5);BG.beam.quaternion.setFromUnitVectors(V(0,1,0),d.normalize())}}
 // ================= SOUND · small synth sounds, no audio files =================
 const SFX={ctx:null,on:(()=>{try{return localStorage.getItem('mc-sound')!=='off'}catch(e){return true}})(),
   init(){if(this.ctx)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;this.ctx=new A();this.out=this.ctx.createGain();this.out.gain.value=.5;this.out.connect(this.ctx.destination)}catch(e){}},
