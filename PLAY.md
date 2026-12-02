@@ -167,6 +167,3 @@ or device, and it does not record how the cube was turned.
   numbers the white rooms depend on.
 - White and star rooms have no "start again" button.
 - "YOU GOT A GREEN KEY FRAGMENT" is still croth03's original text.
-- Room shortcuts are open to every player in this build.
-- The phone layout has not been reworked yet. Several of the features above
-  fall back to simpler versions on a narrow screen.
