@@ -239,6 +239,7 @@
   #tutCard .tt{flex:1}#tutCard .tt b{color:#b9561f;font-size:15px}#tutCard .tt p{margin:2px 0 0}#tutCard .tt p b{color:#4a3d2f;font-size:14px}#tutCard button{flex:none;border:0;background:transparent;color:#8a7a62;font:600 12.5px -apple-system,sans-serif;cursor:pointer;padding:6px}
   #t-continue{border:none;border-radius:999px;cursor:pointer;font:800 18px -apple-system,'Segoe UI',sans-serif;background:var(--acc);color:#fff;padding:13px 46px;box-shadow:0 6px 0 var(--accd),0 10px 30px rgba(232,116,58,.3);display:flex;flex-direction:column;align-items:center;line-height:1.15;margin-bottom:14px}#t-continue small{font:600 12px -apple-system,sans-serif;opacity:.9}
   #gest{display:none!important}
+  #tutDim{position:fixed;inset:0;z-index:32;pointer-events:none;background:rgba(46,36,26,.5);opacity:0;transition:opacity .5s;-webkit-mask-composite:source-in;mask-composite:intersect}#tutDim.on{opacity:1}
   #tutCard .tutgo{background:#e8743a!important;color:#fff!important;border-radius:999px!important;padding:6px 14px!important;font-weight:700!important}#tutCard.talk{flex-wrap:wrap}#tutCard.talk .tt{flex:1 1 60%}
   #refPanel{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:26;display:flex;gap:10px;align-items:center;padding:8px;border-radius:18px;border:4px solid var(--rc);background:rgba(251,246,234,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-shadow:0 8px 22px rgba(107,90,69,.16);pointer-events:none;opacity:.92}
   #refPanel canvas{display:block;border-radius:11px;opacity:.9}#refPanel canvas.ref-wide{width:min(360px,46vw);height:auto}#refPanel canvas.ref-wide.small{width:min(190px,30vw)}#refPanel canvas.ref-sq{width:min(118px,20vw);height:auto}
@@ -1562,7 +1563,8 @@ function nextGoal(){
   if(activeWhite&&!activeWhite.solved)return activeWhite.st;
   return ENT.find(e=>e.role==='white'&&!e.solved)?.st||null
 }
-function refreshGoal(){if(where==='surface')setGoal(nextGoal())}
+function nearGoal(){try{if(activeWhite&&!activeWhite.solved)return nextGoal();const c=ENT.filter(e=>e.role==='white'&&!e.solved&&!isCenter(e));if(!c.length)return nextGoal();const pp=new THREE.Vector3();player.getWorldPosition(pp);let best=null,bd=1e9;c.forEach(e=>{const v=new THREE.Vector3();e.dot.getWorldPosition(v);let d=v.distanceTo(pp);if(e.st===on||bfs(s=>s===e.st))d-=10;if(d<bd){bd=d;best=e}});if(goal&&c.some(e=>e.st===goal)&&best&&best.st!==goal&&!(best.st===on||bfs(s=>s===best.st)))return goal;return best.st}catch(e){return nextGoal()}}
+function refreshGoal(){if(where==='surface')setGoal(nearGoal())}
 function markSolved(e){e.solved=true;e.dot.clear();e.dot.userData={};const kind=stickerFor(e);e.sticker=kind;const plate=new THREE.Mesh(new THREE.PlaneGeometry(.5,.5),new THREE.MeshBasicMaterial({map:stickerTex(e.st.face,kind,ENT.indexOf(e)),transparent:true,depthWrite:false}));plate.position.z=.13;plate.renderOrder=3;e.dot.add(plate);
   e.state='complete';leaveGlow=true;{const kc=colorRole(e);if(['orange','yellow','pink'].includes(kc)&&!e.keyAwarded){e.keyAwarded=true;setTimeout(()=>{isCenter(e)?awardGreenFragment(kc):awardKeyPiece(kc);hud()},1400)}}
   if(e.role==='white'&&e.level)releaseMazeLevel(e.level+1);
@@ -3316,6 +3318,7 @@ const PLAY={ms:0,last:0};
     if(here!==at){at=here;since=performance.now()}const show=!!here&&performance.now()-since>2600;
     if(show){const e=entAt(here),c=colorRole(e),p=KEY_PROGRESS[c],lock=isCenter(e)&&p&&!p.unlocked&&!e.solved,left=p?4-p.pieces:0,tap=matchMedia('(pointer:coarse)').matches?'Tap':'Click';
       const gl=c==='green'&&greenN()<5;const A=e.solved?'Solved!':(lock||gl)?'Locked!':'A door!',B=e.solved?'We finished this room.':gl?'Collect the whole key to open it.':lock?`Solve ${left} more ${c} room${left>1?'s':''} first.`:`${tap} it again to go in.`;
+      if(typeof TUT!=='undefined'&&TUT.on){b.classList.remove('on');return}
       if(heldRect()){if(said!==here){said=here;heldSay(A,B,5200)}b.classList.remove('on');return}
       b.textContent=e.solved?'Solved':lock?'Locked':tap+' to go in';const v=new THREE.Vector3();player.getWorldPosition(v);const up=new THREE.Vector3(0,0,1).applyQuaternion(player.getWorldQuaternion(new THREE.Quaternion()));v.add(up.multiplyScalar(.62));v.project(cam);b.style.left=((v.x+1)/2*innerWidth)+'px';b.style.top=((1-v.y)/2*innerHeight)+'px'}else if(!here)said=null;
     b.classList.toggle('on',show)},120)})();document.getElementById('sndX').onclick=()=>document.getElementById('sndPop').classList.remove('on');
@@ -3352,17 +3355,21 @@ function newGame(){saveClear();try{localStorage.removeItem('mc-tut')}catch(e){}S
 const TUT={on:false,step:0,spin:0,base:null};
 function tutStart(){try{if(localStorage.getItem('mc-tut'))return}catch(e){}if(!SAVE.on)return;TUT.on=true;TUT.step=0;TUT.spin=0;TUT.base={turns:myTurns.length,on,az,el};let c=document.getElementById('tutCard');if(!c){c=document.createElement('div');c.id='tutCard';document.body.appendChild(c)}tutDraw();
   TUT.iv=setInterval(()=>{if(!TUT.on)return;const s=TUT.step,B=TUT.base;if(where==='room'){tutEnd();return}
-    if(s===1&&myTurns.length>B.turns)tutNext();else if(s===2&&TUT.spin>(B.spin||0))tutNext();else if(s===3&&Math.abs(az-B.az)+Math.abs(el-B.el)>25&&!drag)tutNext();
+    if(s===1&&myTurns.length>B.turns)tutNext();else if(s===2&&TUT.spin>(B.spin||0))tutNext();else if(s===3&&Math.abs(az-B.az)+Math.abs(el-B.el)>25&&!drag){tutNext();try{refreshGoal();if(goal)faceCamTo(frame(goal).N)}catch(e){}}else if(s===4&&goal&&on===goal&&!busy)tutNext();else if(s===5&&goal&&on!==goal&&!busy){TUT.step=4;tutDraw()}
     const tc=document.getElementById('tutCard');if(tc)tc.style.display=where==='surface'?'flex':'none'},250)}
 function tutNext(){TUT.step++;TUT.base={turns:myTurns.length,on,az,el,spin:TUT.spin};tutDraw();if(TUT.step>0)SFX.play&&SFX.play('level')}
+function tutDim(){let d=document.getElementById('tutDim');const on=TUT.on&&where==='surface'&&(TUT.step===0||TUT.step>=4);if(!on){if(d)d.classList.remove('on');return}if(!d){d=document.createElement('div');d.id='tutDim';document.body.appendChild(d)}let x=0,y=0,r=70;if(TUT.step===0){const k=document.querySelector('#inv .keyring'),b=k&&k.getBoundingClientRect();if(!b)return;x=b.left+b.width/2;y=b.top+b.height/2;r=Math.max(b.width,b.height)*.75}else{if(!goal){d.classList.remove('on');return}const v=new THREE.Vector3();beacon.getWorldPosition(v);v.project(cam);x=(v.x+1)/2*innerWidth;y=(1-v.y)/2*innerHeight;r=Math.min(innerWidth,innerHeight)*.13}
+  const h=heldRect(),hx=h?h.left+h.width/2:-999,hy=h?h.top+h.height*.35:-999,hr=h?Math.max(h.width,h.height)*.95:1,m=`radial-gradient(circle at ${x}px ${y}px,transparent ${r}px,#000 ${r+70}px),radial-gradient(circle at ${hx}px ${hy}px,transparent ${hr}px,#000 ${hr+60}px)`;d.style.webkitMaskImage=m;d.style.maskImage=m;d.classList.add('on')}
+setInterval(()=>{try{tutDim()}catch(e){}},60);
 function tutEnd(){TUT.on=false;clearInterval(TUT.iv);try{localStorage.setItem('mc-tut','1')}catch(e){}const c=document.getElementById('tutCard');if(c)c.remove()}
 function tutDraw(){const c=document.getElementById('tutCard');if(!c)return;const T=[
-    ['This is the Magic Cube','Every room you solve adds a piece to the <b>key</b> up there. Finish the key to open the last door.'],
+    ["Hi! Let's open the Magic Cube",'Every room we solve gives us a piece of the <b>key</b> up there. Let\'s collect them all together!'],
     coarse?['Turn the cube','<b>Swipe</b> across the cube. A whole row turns together.']:['Turn the cube','<b>Drag</b> across the cube. A whole row turns together.'],
-    coarse?['Turn one tile','<b>Hold</b> your finger on a tile. Its path turns.']:['Turn one tile','<b>Hold the mouse</b> on a tile, or right-click it. Its path turns.'],
+    coarse?['Turn one tile','<b>Hold</b> your finger on a tile. Its path turns.']:['Turn one tile','<b>Hold the mouse</b> on a tile, or <b>right-click</b> it. Its path turns.'],
     coarse?['Look around','<b>Drag the empty space</b> beside the cube. Pinch to zoom.']:['Look around','<b>Drag the empty space</b> beside the cube. Scroll to zoom.'],
-    ['Follow the light','A door is glowing. Join the paths, walk to it, then '+(coarse?'tap':'click')+' it again to go in.']][TUT.step];
-  c.innerHTML=`<div class="tn">${TUT.step+1}<span>/5</span></div><div class="tt"><b>${T[0]}</b><p>${T[1]}</p></div>`+(TUT.step===0?'<button id="tutGo" class="tutgo">Next</button>':'')+`<button id="tutSkip">Skip</button>`;c.querySelector('#tutSkip').onclick=tutEnd;const g=c.querySelector('#tutGo');if(g)g.onclick=tutNext;
+    ['Follow the light','See the glowing door? Join the paths and walk to it.'],
+    ['We made it!',(coarse?'<b>Tap</b>':'<b>Click</b>')+' the door again to go in.']][TUT.step];
+  c.innerHTML=`<div class="tn">${TUT.step+1}<span>/6</span></div><div class="tt"><b>${T[0]}</b><p>${T[1]}</p></div>`+(TUT.step===0?'<button id="tutGo" class="tutgo">Next</button>':'')+`<button id="tutSkip">Skip</button>`;c.querySelector('#tutSkip').onclick=tutEnd;const g=c.querySelector('#tutGo');if(g)g.onclick=tutNext;
   if(TUT.step===0){const k=document.querySelector('#inv .keyring');if(k){k.classList.remove('kflash');void k.offsetWidth;k.classList.add('kflash');clearInterval(TUT.kf);TUT.kf=setInterval(()=>{if(!TUT.on||TUT.step!==0){clearInterval(TUT.kf);return}const q=document.querySelector('#inv .keyring');if(q){q.classList.remove('kflash');void q.offsetWidth;q.classList.add('kflash')}},1600)}}
   c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}
 (function(){const d=savePeek(),t=document.getElementById('title'),sb=document.getElementById('t-start');
