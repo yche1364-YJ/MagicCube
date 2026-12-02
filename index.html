@@ -250,7 +250,9 @@
   #doorTip{position:fixed;z-index:30;transform:translate(-50%,-100%) scale(.9);background:#fffaf0;border:1.5px solid #e2d6bd;border-radius:999px;padding:6px 14px;font:700 13px -apple-system,Segoe UI,sans-serif;color:#6b5a45;box-shadow:0 6px 16px rgba(107,90,69,.2);pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap}
   #doorTip.on{opacity:1;transform:translate(-50%,-100%) scale(1);animation:doorTipBob 1.6s ease-in-out infinite}@keyframes doorTipBob{50%{margin-top:-5px}}
   #doorTip:after{content:'';position:absolute;left:50%;bottom:-6px;width:9px;height:9px;background:#fffaf0;border-right:1.5px solid #e2d6bd;border-bottom:1.5px solid #e2d6bd;transform:translateX(-50%) rotate(45deg)}
-  #inv .keyring{padding:3px 12px!important}#inv .keyring svg.bigkey{height:40px;width:auto;display:block}
+  #inv .keyring{padding:2px 4px!important}#inv .keyring svg.bigkey{height:28px;width:auto;display:block;filter:drop-shadow(0 0 2px #fffaf0) drop-shadow(0 0 5px rgba(255,250,240,.95)) drop-shadow(0 2px 3px rgba(107,90,69,.25))}
+  #inv:not(.open){background:none!important;box-shadow:none!important;border:0!important;padding:4px!important}#inv:not(.open) .keyring:hover svg.bigkey{transform:scale(1.06)}#inv .keyring svg.bigkey{transition:transform .15s}
+  #inv.open .keyring svg.bigkey{filter:none}
   #inv .keypane .kp-row{display:none}.kp-list{display:flex;flex-direction:column;gap:5px;margin:8px 4px 2px}.kp-list div{display:flex;align-items:center;gap:8px;font:500 13px -apple-system,Segoe UI,sans-serif;color:#8a7558}.kp-list i{width:14px;height:14px;border-radius:50%;border:2px solid;flex:none;box-sizing:border-box}.kp-list b{width:54px;color:#4a3d2f;font-weight:700}.kp-list .ok span{color:#5c9a4e;font-weight:700}
   #expBtn{position:fixed;right:112px;top:12px;z-index:96;width:42px;height:42px;border-radius:50%;border:1.5px solid #e2d6bd;background:rgba(251,246,234,.95);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(107,90,69,.14);padding:0}
   body:not(.started) #expBtn,body.playroom-end #expBtn,body.house-view #expBtn{display:none}
