@@ -1,11 +1,13 @@
 # Magic Cube
 
-> A puzzle game by **Team 23D**: Christopher Roth, Koki Kamijima, Ying-Ju Chen.
+> **Game:** Magic Cube · **Studio:** Team 23D · **Members:** Christopher Roth, Koki Kamijima, Ying-Ju Chen
 
 | | Link |
 |---|---|
 | 🎮 **Play** | https://yche1364-yj.github.io/MagicCube/ |
 | 📄 How to play | [PLAY.md](PLAY.md) |
+| 🎬 Trailer | [trailer/](trailer/) |
+| 🗺 Plan and what we cut | [PLAN.md](PLAN.md) |
 | 🛠 Dev tool (team only, password) | https://yche1364-yj.github.io/MagicCube/dev/ |
 
 <img src="docs/images/shot-title.jpg" width="49%" alt="Title screen"> <img src="docs/images/shot-cube.jpg" width="49%" alt="The cube in the playroom">
@@ -89,6 +91,8 @@ scripts/          Checks for the white, blue and orange levels
 docs/images/      Screenshots used in this README
 prototypes/       Earlier experiments
 PLAY.md           How the game plays
+PLAN.md           The plan, what we cut and why, how we worked with AI
+trailer/          The trailer
 CREDITS-music.md  Music credits
 ```
 
