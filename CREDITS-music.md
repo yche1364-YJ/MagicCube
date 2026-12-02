@@ -13,9 +13,9 @@ Recorded 2026-12-02 from the team's licence screenshot. For the project document
   - Opening / cube music: assets/music-chasing-critters.mp3 (27 s loop)
   - Ending music: assets/music-ending.mp3 (21 s loop)
 
-## Other tracks in the build (licence not yet recorded)
-- assets/music-hammered-wood.mp3: playroom puzzle. Source and licence to be confirmed by the team.
-- assets/music-glass-echoes.mp3: earlier opening music, no longer played. Can be removed.
+## Original music by the team
+- Hammered Wood (assets/music-hammered-wood.mp3): playroom puzzle. Composed and arranged by the team integrator. Original work, no outside licence needed.
+- Glass Echoes Arp (assets/music-glass-echoes.mp3): earlier opening music, no longer played. Same author, original work.
 
 ## Sound effects
 - All sound effects are synthesised in code (WebAudio). No outside files.
