@@ -1971,7 +1971,7 @@ function solarDevSolve(){const R=room;if(!R||R.kind!=='solar'||R.done)return;con
 // Level is chosen by trigger, not position: the Nth time you enter a colour you get its level N.
 const ypVisits={yellow:0,pink:0};
 const YP_LEVELS={
-  pink:[{g:'hide',name:'Hide the teddy',cfg:{tiles:[['#5a84da','#74c07a','#55525f'],['#ee8450',null,'#5cc4bd'],['#74c07a','#5a84da','#5cc4bd']],robots:[{at:[1,1],lenses:['red']}],toys:[{kind:'teddy',col:'#e8706e',at:[0,1]}],tip:'Through RED glasses every colour is either LIGHT or DARK. Teddy is red, so he looks light. Put him on a tile that also looks light.'}},{g:'hide',name:'Blue teddy',cfg:{tiles:[['#f3d06a','#e884b8','#ee8450'],['#f7f2e9',null,'#e8706e'],['#55525f','#f3d06a','#74c07a']],robots:[{at:[1,1],lenses:['red']}],toys:[{kind:'teddy',col:'#5a84da',at:[0,0]}],tip:'This teddy is BLUE. Through red glasses blue looks dark. Find a tile that looks dark too.'}},{g:'hide',name:'Two robots',cfg:{tiles:[['#e884b8',null,'#5a84da'],['#f7f2e9',null,'#5cc4bd'],['#ee8450','#e884b8','#74c07a']],robots:[{at:[1,1],lenses:['red']},{at:[0,1],lenses:['blue']}],toys:[{kind:'teddy',col:'#e8706e',at:[1,0]}],tip:'RED glasses and BLUE glasses. Check both charts: Teddy needs a tile that matches him in each.'}},{g:'hide',name:'New glasses',cfg:{tiles:[['#ee8450','#5a84da','#74c07a'],['#55525f',null,'#e8706e'],['#e884b8','#5a84da','#5cc4bd']],robots:[{at:[1,1],lenses:['red','green']}],need:2,toys:[{kind:'teddy',col:'#f3d06a',at:[1,0]}],tip:'The robot changes glasses after each look: RED, then GREEN. Read the new chart and move Teddy in between.'}},{g:'hide',name:'Hide everything',cfg:{tiles:[['#ee8450',null,'#5cc4bd'],['#f7f2e9',null,'#e884b8'],['#55525f','#f3d06a','#74c07a']],robots:[{at:[1,1],lenses:['red']},{at:[0,1],lenses:['green']}],toys:[{kind:'teddy',col:'#e8706e',at:[1,0]},{kind:'ball',col:'#5a84da',at:[2,2]}],tip:'Two robots, RED and GREEN glasses, two toys. Each toy needs a tile that matches it in both charts.'}}],
+  pink:[{g:'hide',name:'Hide and seek',cfg:{tiles:[['#5a84da','#74c07a','#55525f'],['#ee8450',null,'#5cc4bd'],['#74c07a','#5a84da','#5cc4bd']],robots:[{at:[1,1],lenses:['red']}],toys:[{kind:'the toy',col:'#e8706e',at:[0,1]}],tip:'Through RED glasses every colour is either LIGHT or DARK. The toy is red, so it looks light. Take it to a tile that also looks light.'}},{g:'hide',name:'The blue toy',cfg:{tiles:[['#f3d06a','#e884b8','#ee8450'],['#f7f2e9',null,'#e8706e'],['#55525f','#f3d06a','#74c07a']],robots:[{at:[1,1],lenses:['red']}],toys:[{kind:'the toy',col:'#5a84da',at:[0,0]}],tip:'This toy is BLUE. Through red glasses blue looks dark. Find a tile that looks dark too.'}},{g:'hide',name:'Two robots',cfg:{tiles:[['#e884b8',null,'#5a84da'],['#f7f2e9',null,'#5cc4bd'],['#ee8450','#e884b8','#74c07a']],robots:[{at:[1,1],lenses:['red']},{at:[0,1],lenses:['blue']}],toys:[{kind:'the toy',col:'#e8706e',at:[1,0]}],tip:'RED glasses and BLUE glasses. Check both charts: the toy needs a tile that matches it in each.'}},{g:'hide',name:'New glasses',cfg:{tiles:[['#ee8450','#5a84da','#74c07a'],['#55525f',null,'#e8706e'],['#e884b8','#5a84da','#5cc4bd']],robots:[{at:[1,1],lenses:['red','green']}],need:2,toys:[{kind:'the toy',col:'#f3d06a',at:[1,0]}],tip:'The robot changes glasses after each look: RED, then GREEN. Read the new chart and move the toy in between.'}},{g:'hide',name:'Hide everything',cfg:{tiles:[['#ee8450',null,'#5cc4bd'],['#f7f2e9',null,'#e884b8'],['#55525f','#f3d06a','#74c07a']],robots:[{at:[1,1],lenses:['red']},{at:[0,1],lenses:['green']}],toys:[{kind:'the toy',col:'#e8706e',at:[1,0]},{kind:'ball',col:'#5a84da',at:[2,2]}],tip:'Two robots, RED and GREEN glasses, two toys. Each toy needs a tile that matches it in both charts.'}}],
   yellow:[{g:'puppet',name:'Shadow lamp',cfg:{items:{'0,0':'ball','0,2':'cup','2,0':'book','2,2':'hat'},stools:[{at:[1,1]}],lamp:2,goal:{stack:['hat'],h:2,name:'A TENT'},title:'Fill the dotted line',tip:'Click a thing to put it on the stand in front of the lamp. Which one fits the dotted line?'}},
    {g:'puppet',name:'Moonrise',cfg:{items:{'0,0':'cup','0,2':'ball','2,0':'pencil','2,2':'book'},stools:[{at:[1,1]}],lamp:0,goal:{stack:['ball'],h:3,name:'THE MOON'},title:'Bring the moon down to the line',tip:'The shape is right but it is in the wrong place. Click the lamp to slide it and watch the shadow move.'}},
    {g:'puppet',name:'Look-alikes',cfg:{items:{'0,0':'book','0,2':'can','2,0':'block','2,2':'ball','1,0':'hat'},stools:[{at:[1,1]}],lamp:4,goal:{stack:['block'],h:1,name:'A BOX'},title:'Three of these look alike',tip:'A book, a tin can and a block all make four-sided shadows. Compare each one with the dotted line, then move the lamp.'}},
@@ -1997,7 +1997,7 @@ const YP_INIT={
   R.blocked=C.robots.map(rb=>rb.at.join(','));
   R.sh.floor.forEach((t,i)=>{const c=C.tiles[Math.floor(i/3)][i%3];t.material.color.set(c||'#ece4d2');t.material.map=null;t.material.needsUpdate=true});
   R.robots=C.robots.map(rc0=>{const rb=makeRobot(rc0.lenses[0]);rb.lenses=rc0.lenses;rb.lens=rc0.lenses[0];rb.bot.position.copy(roomPos(rc0.at[0],rc0.at[1])).setY(RY+.12);if(rc0.face)rb.bot.rotation.y=rc0.face;roomG.add(rb.bot);return rb});
-  R.toys=C.toys.map(t=>({name:t.name||(t.kind==='ball'?'ball':'teddy'),col:t.col,home:t.at.slice(),at:t.at.slice(),m:makeToy(t.kind||'teddy',t.col)}));
+  R.toys=C.toys.map(t=>({name:t.name||(t.kind==='ball'?'ball':'toy'),col:t.col,home:t.at.slice(),at:t.at.slice(),m:makeToy(t.kind||'teddy',t.col)}));
   R.toys.forEach((t,i)=>{R.objs.push(...t.m.children);t.m.children.forEach(c=>c.userData.toy=i);toyPlace(R,i)});
   R.tip=C.tip;R.B.m.scale.set(1.27,1.27,1);R.B.m.position.y=RY+1.2;setTimeout(()=>hideLoop(R),600)},
  // ---- PINK L1 · Shadow puppets: put the right everyday thing on the stool so the lamp makes the target shadow.
@@ -2059,7 +2059,7 @@ function ypProj(v){const p=v.map(([x,y])=>[x,y]),mx=Math.min(...p.map(q=>q[0])),
 function ypShadowMesh(){const R=room;R.obj.children.slice().forEach(o=>R.obj.remove(o));const cx=R.vox.reduce((a,v)=>a+v[0],0)/4,cy=R.vox.reduce((a,v)=>a+v[1],0)/4,cz=R.vox.reduce((a,v)=>a+v[2],0)/4;
   R.vox.forEach(([x,y,z])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.36,.36,.36),std('#ff6b81',{emissive:0x3a0a14}));m.position.set((x-cx)*.38,(y-cy)*.38,(z-cz)*.38);m.userData.yp='shape';R.obj.add(m)});R.objs=R.obj.children.slice()}
 function ypDraw(){const R=room;if(!R||R.kind!=='yp')return;const B=R.B;let x;
-  if(R.g==='hide'){x=boardClear(B,'');
+  if(R.g==='hide'){B.m.visible=true;B.m.material.transparent=true;B.m.material.depthWrite=false;x=B.x;x.clearRect(0,0,512,256);x.textAlign='center';
     const big=R.phase==='calm'?String(R.left):R.phase==='duck'?'!':'👀';x.fillStyle=R.phase==='calm'?'#e9c46e':(R.active?LENS[R.active.lens].hex:'#e5484d');x.beginPath();x.arc(82,128,44,0,7);x.fill();
     x.fillStyle='#3b3b46';x.font='800 42px -apple-system,Segoe UI,Arial,sans-serif';x.fillText(big,82,143);x.font='600 14px -apple-system,Segoe UI,Arial,sans-serif';x.fillStyle='#7a6a55';x.fillText(R.phase==='calm'?'seconds':R.phase==='duck'?'Here it comes…':'Looking!',82,196);
     if(R.need>1){x.fillText(`hidden ${R.survived} / ${R.need}`,82,216)}
@@ -2180,21 +2180,29 @@ function robotLens(rb,lens){rb.lens=lens;rb.eye.material.color.set(LENS[lens].he
 function makeToy(kind,col){const g=new THREE.Group(),mt=std(col,{roughness:.9,emissive:new THREE.Color(col).multiplyScalar(.45)});
   if(kind==='ball'){const b=new THREE.Mesh(new THREE.SphereGeometry(.17,22,16),mt);b.position.y=.17;g.add(b);
     const band=new THREE.Mesh(new THREE.TorusGeometry(.17,.018,8,30),mt);band.position.y=.17;band.rotation.x=Math.PI/2;g.add(band)}
+  else if(kind!=='oldteddy'){const dk=std(new THREE.Color(col).multiplyScalar(.7).getStyle(),{roughness:.8}),wh=new THREE.MeshBasicMaterial({color:0xfffaf0});
+    const bb=new THREE.Mesh(new THREE.BoxGeometry(.26,.22,.2),mt);bb.position.y=.17;g.add(bb);const bh=new THREE.Mesh(new THREE.BoxGeometry(.22,.17,.18),mt);bh.position.y=.385;g.add(bh);
+    [-.055,.055].forEach(x=>{const e=new THREE.Mesh(new THREE.CircleGeometry(.03,14),wh);e.position.set(x,.395,.092);g.add(e)});
+    const an=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.1,8),dk);an.position.y=.52;g.add(an);const tip=new THREE.Mesh(new THREE.SphereGeometry(.03,10,8),dk);tip.position.y=.58;g.add(tip);
+    [-.16,.16].forEach(x=>{const a=new THREE.Mesh(new THREE.BoxGeometry(.05,.16,.07),dk);a.position.set(x,.17,0);g.add(a)});[-.07,.07].forEach(x=>{const f=new THREE.Mesh(new THREE.BoxGeometry(.09,.06,.12),dk);f.position.set(x,.03,.01);g.add(f)});
+    const pn=new THREE.Mesh(new THREE.PlaneGeometry(.13,.08),wh);pn.position.set(0,.18,.101);g.add(pn);g.traverse(o=>{o.userData.keepShape=1})}
   else{const bb=new THREE.Mesh(new THREE.SphereGeometry(.16,18,14),mt);bb.scale.set(1,1.15,.9);bb.position.y=.17;g.add(bb);
     const bh=new THREE.Mesh(new THREE.SphereGeometry(.12,18,14),mt);bh.position.y=.42;g.add(bh);
     [-.09,.09].forEach(x=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.05,12,10),mt);e.position.set(x,.52,0);g.add(e)});
     const sn=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),std(new THREE.Color(col).multiplyScalar(.75).getStyle()));sn.position.set(0,.4,.11);g.add(sn)}
   g.userData.carry=true;g.traverse(o=>{if(o.isMesh){o.userData.yp='teddy';o.castShadow=true}});return g}
-function toyPlace(R,i){const t=R.toys[i],m=t.m;if(R.carry===i){player.add(m);m.position.set(0,1.02,0);m.rotation.set(0,0,0);m.scale.setScalar(.8)}
+function toyPlace(R,i){const t=R.toys[i],m=t.m;if(R.carry===i){player.add(m);m.position.set(0,0,-.4);m.rotation.set(0,0,0);m.scale.setScalar(.72)}
   else{roomG.add(m);m.scale.setScalar(1);m.position.copy(roomPos(t.at[0],t.at[1])).setY(RY+.12);m.rotation.set(0,0,0)}}
 function hideDrop(){const R=room;if(!R||R.g!=='hide'||R.carry<0)return;if(R.toys.some((t,j)=>j!==R.carry&&t.at[0]===rr&&t.at[1]===rc)){toast('Something is already here');return}
   const i=R.carry;R.carry=-1;R.toys[i].at=[rr,rc];toyPlace(R,i);hud()}
-function hidePick(R){if(R.carry>=0)return false;const i=R.toys.findIndex(t=>t.at[0]===rr&&t.at[1]===rc);if(i<0)return false;R.carry=i;toyPlace(R,i);toast(`You picked up the ${R.toys[i].name}`);hud();return true}
+function hidePick(R){const prev=R.lastAt||[rr,rc],i=R.toys.findIndex((t,j)=>j!==R.carry&&t.at[0]===rr&&t.at[1]===rc);
+  if(i>=0){if(R.carry>=0){const o=R.carry;R.carry=-1;R.toys[o].at=prev.slice();toyPlace(R,o)}R.carry=i;toyPlace(R,i);SFX.play&&SFX.play('tick')}
+  if(R.carry>=0)R.toys[R.carry].at=[rr,rc];R.lastAt=[rr,rc];return i>=0}
 const hideWait=ms=>new Promise(r=>setTimeout(r,ms));
 const chan=(h,i)=>parseInt(h.slice(1+i*2,3+i*2),16);const HIDE_PAL={red:'#e8706e',orange:'#ee8450',yellow:'#f3d06a',green:'#74c07a',teal:'#5cc4bd',blue:'#5a84da',pink:'#e884b8',white:'#f7f2e9',black:'#55525f'},lensLight=(h,lens)=>chan(h,LENS[lens].i)>135;
-function hideTags(R,rb){const L=LENS[rb.lens];return R.toys.map((t,i)=>{const hid=R.carry!==i&&lensLight(R.tiles[t.at[0]][t.at[1]],rb.lens)===lensLight(t.col,rb.lens),c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');x.fillStyle=hid?'#3fa66b':'#e5484d';x.beginPath();x.arc(48,48,42,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=6;x.stroke();x.fillStyle='#fff';x.font='800 58px -apple-system,Segoe UI,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(hid?'✓':'!',48,52);
+function hideTags(R,rb){const L=LENS[rb.lens];return R.toys.map((t,i)=>{const hid=lensLight(R.tiles[t.at[0]][t.at[1]],rb.lens)===lensLight(t.col,rb.lens),c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');x.fillStyle=hid?'#3fa66b':'#e5484d';x.beginPath();x.arc(48,48,42,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=6;x.stroke();x.fillStyle='#fff';x.font='800 58px -apple-system,Segoe UI,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(hid?'✓':'!',48,52);
     const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));sp.scale.setScalar(.34);const w=t.m.getWorldPosition(new THREE.Vector3());sp.position.set(w.x,w.y+.75,w.z);sp.userData.y=w.y+.75;sp.visible=false;sp.userData.hid=hid;sp.renderOrder=20;roomG.add(sp);return sp})}
-function hideSeen(R,rb){const L=LENS[rb.lens];if(R.carry>=0)return R.toys[R.carry].name;
+function hideSeen(R,rb){const L=LENS[rb.lens];if(R.carry>=0)R.toys[R.carry].at=[rr,rc];
   for(const t of R.toys){const tile=R.tiles[t.at[0]][t.at[1]];if(lensLight(tile,rb.lens)!==lensLight(t.col,rb.lens))return t.name}return null}
 async function hideLoop(R){const alive=()=>room===R&&!R.done;
   while(alive()&&(busy||where!=='room'))await hideWait(150);
@@ -2204,13 +2212,13 @@ async function hideLoop(R){const alive=()=>room===R&&!R.done;
     let found=null,finder=null;
     for(const rb of R.robots){
       R.phase='duck';R.active=rb;ypDraw();await tween(.7,k=>{rb.head.position.y=rb.headY-.09*k;rb.bulb.material.emissive.setRGB(.9*k,.2*k,.15*k)});if(!alive())return;
-      R.phase='scan';ypDraw();hideToggleView(true,rb.lens);const h0=rb.head.rotation.y;const tags=hideTags(R,rb);await tween(2.6,k=>{rb.head.rotation.y=h0+k*Math.PI*2;tags.forEach((t,i)=>{const ty=R.toys[i],hid=R.carry!==i&&lensLight(R.tiles[ty.at[0]][ty.at[1]],rb.lens)===lensLight(ty.col,rb.lens),w=ty.m.getWorldPosition(new THREE.Vector3());t.visible=!hid&&k>.25+i*.12;t.position.set(w.x,w.y+.75+Math.sin(k*9)*.03,w.z)})});tags.forEach(t=>t.parent&&t.parent.remove(t));if(!alive())return;
+      R.phase='scan';ypDraw();hideToggleView(true,rb.lens);const h0=rb.head.rotation.y;const tags=hideTags(R,rb);await tween(2.6,k=>{rb.head.rotation.y=h0+k*Math.PI*2;tags.forEach((t,i)=>{const ty=R.toys[i],hid=lensLight(R.tiles[ty.at[0]][ty.at[1]],rb.lens)===lensLight(ty.col,rb.lens),w=ty.m.getWorldPosition(new THREE.Vector3());t.visible=!hid&&k>.25+i*.12;t.position.set(w.x,w.y+.75+Math.sin(k*9)*.03,w.z)})});tags.forEach(t=>t.parent&&t.parent.remove(t));if(!alive())return;
       found=hideSeen(R,rb);hideToggleView(false);await tween(.35,k=>rb.head.position.y=rb.headY-.09*(1-k));rb.bulb.material.emissive.setRGB(.36,.31,.17);
       if(found){finder=rb;break}}
     if(!found){R.survived++;if(R.survived>=R.need){toast(R.toys.length>1?'Hmm… where are my toys?':'Hmm… where is my '+R.toys[0].name+'?');await hideWait(1300);ypWin(R.toys.length>1?'EVERYTHING STAYED HIDDEN!':'STAYED HIDDEN!');return}
       R.round++;R.robots.forEach(rb=>robotLens(rb,rb.lenses[R.round%rb.lenses.length]));
       toast(`Phew! ${R.survived} / ${R.need}\nNow it wears ${R.robots.map(rb=>rb.lens.toUpperCase()).join(' + ')} glasses`,2600);R.left=7;hud();continue}
-    toast(R.carry>=0?`Found you — and the ${found}!`:`Found the ${found}!`);await tween(.5,k=>finder.bot.position.y=RY+.12+Math.sin(k*Math.PI)*.25);await hideWait(600);
+    toast(`Found the ${found}!`);await tween(.5,k=>finder.bot.position.y=RY+.12+Math.sin(k*Math.PI)*.25);await hideWait(600);
     if(R.carry>=0){const m=R.toys[R.carry].m;if(m.parent===player)player.remove(m)}R.carry=-1;R.toys.forEach((t,i)=>{t.at=t.home.slice();toyPlace(R,i)});
     R.survived=0;R.round=0;R.robots.forEach(rb=>robotLens(rb,rb.lenses[0]));R.left=R.base;toast('Everything went back to the start\nTry again',2200);hud()}}
 
@@ -3197,7 +3205,7 @@ function rhIcon(k,c){const i='#6b5a45',f='#fffaf0',S=(b)=>`<svg viewBox="0 0 64 
   num:`<rect x="12" y="10" width="40" height="44" rx="8" fill="${f}"/><text x="32" y="43" font-size="30" font-weight="800" font-family="-apple-system,Segoe UI,sans-serif" fill="${c}" stroke="none" text-anchor="middle">5</text>`,
   shells:`<path d="M8 44q12-10 24 0t24 0" stroke="${c}"/><path d="M12 30a10 10 0 0 1 20 0z" fill="${f}"/><path d="M34 30a10 10 0 0 1 20 0z" fill="${f}"/><text x="22" y="20" font-size="11" font-weight="800" font-family="-apple-system,Segoe UI,sans-serif" fill="${i}" stroke="none" text-anchor="middle">+3</text><text x="44" y="20" font-size="11" font-weight="800" font-family="-apple-system,Segoe UI,sans-serif" fill="${i}" stroke="none" text-anchor="middle">−4</text>`,
   glasses:`<circle cx="20" cy="34" r="11" fill="#e8706e"/><circle cx="44" cy="34" r="11" fill="#e8706e"/><path d="M31 34h2M9 32 5 24M55 32l4-8"/>`,
-  toy:`<rect x="10" y="38" width="44" height="16" rx="5" fill="${c}"/><circle cx="32" cy="27" r="11" fill="#d9a066"/><circle cx="23" cy="18" r="4.5" fill="#d9a066"/><circle cx="41" cy="18" r="4.5" fill="#d9a066"/><circle cx="28" cy="26" r="1.3" fill="${i}"/><circle cx="36" cy="26" r="1.3" fill="${i}"/>`,
+  toy:`<rect x="10" y="46" width="44" height="10" rx="4" fill="${c}"/><rect x="21" y="27" width="22" height="18" rx="4" fill="#e8706e"/><rect x="23" y="12" width="18" height="14" rx="4" fill="#e8706e"/><circle cx="28.5" cy="19" r="2" fill="${f}"/><circle cx="35.5" cy="19" r="2" fill="${f}"/><path d="M32 12V6"/><circle cx="32" cy="5" r="1.8" fill="${i}"/><path d="M21 31h-4v9M43 31h4v9"/>`,
   hidden:`<path d="M8 32q24-22 48 0-24 22-48 0z" fill="${f}"/><circle cx="32" cy="32" r="7" fill="${c}"/><path d="M12 52 52 12" stroke-width="3.4"/>`,
   lamp:`<path d="M30 56V26"/><path d="M20 56h20"/><path d="M18 26 26 10h10l8 16z" fill="#ffd98a"/><path d="M48 30l8 4M48 40l7 8" stroke="#e8a23a"/>`,
   thing:`<path d="M32 12 48 44H16z" fill="${c}"/><rect x="24" y="44" width="16" height="10" rx="3" fill="#c98f5b"/>`,
@@ -3209,7 +3217,7 @@ function rhInfo(){const R=room,c=R.g==='drawing'?'green':colorRole(R.ent);
   if(R.kind==='sudoku6')return{c,ic:['ball','grid','path','door'],t:'Fill the wall with numbers 1 to 6. Then cross the floor to the door.'};
   if(R.kind==='blueAlign')return{c,ic:['stars','num','door'],t:R.ent.type==='blueHard'?'Two numbers hide in the stars. Look around to find both, then cross to the door.':'A number hides in the stars. Look around to find it, then cross to the door.'};
   if(R.kind==='waterReveal')return{c,ic:['shells','num','door'],t:'Open and close shells to make the number. Then cross to the door.'};
-  if(R.kind==='yp'&&R.g==='hide')return{c,ic:['glasses','toy','hidden'],t:'Hide the toy from the robot. Put it on a tile that looks the same through the glasses.'};
+  if(R.kind==='yp'&&R.g==='hide')return{c,ic:['glasses','toy','hidden'],t:"Don't let the robot see its toy! Take the toy to the right tile to help it hide."};
   if(R.kind==='yp'&&R.g==='puppet')return{c,ic:['thing','lamp','shadow'],t:'Click a thing to put it in front of the lamp. Click the lamp to slide it. Fill the dotted line with the shadow.'};
   if(c==='green')return{c,ic:['key','door'],t:'Put the pieces of the big key together to open the core.'};
   return{c,ic:['door'],t:(R.tip||'Find the way to open the door.')}}
@@ -3233,7 +3241,7 @@ function barTidy(){if(where!=='room')return;const row=document.querySelector('#b
   const rs=document.getElementById('waterreset')||[...row.querySelectorAll('button')].find(b=>/^\s*⟲\s*Reset\s*$/.test(b.textContent)),up=document.getElementById('leaveb');
   if(rs){rs.classList.add('sysb');rs.title='Start this room again';rs.setAttribute('aria-label','Start this room again');rs.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M18.5 9.5A7.2 7.2 0 1 0 19 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14.5 9.6h4.6V5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';row.appendChild(rs)}
   if(up){up.classList.add('sysb');up.title='Back to the cube';up.setAttribute('aria-label','Back to the cube');up.innerHTML='<svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 20 7.5v9L12 21 4 16.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/><path d="M6.7 9v9M9.3 10.5v9M14.7 10.5v9M17.3 9v9M4 10.5l8 4.5 8-4.5M4 13.5l8 4.5 8-4.5" stroke-width="1" opacity=".75"/></svg>';row.appendChild(up)}
-  ['lampup','lampdown'].forEach(id=>{const x=document.getElementById(id);if(x)x.remove()});
+  ['lampup','lampdown','hidedrop'].forEach(id=>{const x=document.getElementById(id);if(x)x.remove()});if(room.kind==='yp'&&room.g==='hide')[...row.querySelectorAll('button')].forEach(b=>{if(/glasses|Normal eyes|^Put the/.test(b.textContent))b.remove()});
   if(up){const L=document.createElement('span'),R=document.createElement('span');L.className='barL';R.className='barR';[...row.children].forEach(b=>{if(b!==up&&b!==rs)L.appendChild(b)});row.append(L,up,R);if(rs)R.appendChild(rs);row.classList.add('row3')}}
 (function(){const base=hud;hud=function(){const r=base.apply(this,arguments);try{barTidy()}catch(e){}try{bagTidy()}catch(e){}return r}})();
 document.getElementById('helpBtn').onclick=helpOpen;
@@ -3320,7 +3328,7 @@ const REFS=[];
   const er=enterRoom;enterRoom=function(){if(!busy){REFS.length=0;window.MUTE_INTRO=performance.now()}return er.apply(this,arguments)};
   // the old entry banners are replaced by the room card, so they stay quiet while a room opens
   const t0=toast;toast=function(){if(window.MUTE_INTRO)return;return t0.apply(this,arguments)};setInterval(()=>{if(!window.MUTE_INTRO)return;const settled=!busy&&(where==='room'||where==='surface');if(settled){if(!window.MUTE_T)window.MUTE_T=performance.now();if(performance.now()-window.MUTE_T>1300){window.MUTE_INTRO=0;window.MUTE_T=0}}else window.MUTE_T=0;if(performance.now()-window.MUTE_INTRO>15000){window.MUTE_INTRO=0;window.MUTE_T=0}},150)})();
-function refPanel(){let p=document.getElementById('refPanel');const R=where==='room'?room:null,want=R&&!R.done&&((R.kind==='yp'&&R.g==='hide')||((R.kind==='blueAlign'||R.kind==='waterReveal')&&REFS.length));
+function refPanel(){let p=document.getElementById('refPanel');const R=where==='room'?room:null,want=R&&!R.done&&((R.kind==='blueAlign'||R.kind==='waterReveal')&&REFS.length);
   if(!want){if(p)p.remove();return}if(p&&p._room===R)return;if(p)p.remove();p=document.createElement('div');p.id='refPanel';p._room=R;const c=R.g==='drawing'?'green':colorRole(R.ent),col=RH_COL[c]||RH_COL.orange;p.style.setProperty('--rc',col[0]);
   if(R.kind==='yp'){R.B.m.visible=false;R.B.c.className='ref-wide';p.appendChild(R.B.c)}else REFS.forEach(cv=>{cv.className=cv.width>cv.height*1.3?'ref-wide small':'ref-sq';p.appendChild(cv)});document.body.appendChild(p)}
 setInterval(()=>{try{refPanel()}catch(e){}try{document.body.classList.toggle('starry',where==='room'&&!!room&&room.kind==='blueAlign')}catch(e){}},250);
