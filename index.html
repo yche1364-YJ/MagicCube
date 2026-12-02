@@ -2596,7 +2596,7 @@ function ypTap(obj){const R=room;if(R.g==='drawing'&&!busy){act();if(obj.userDat
   ypMove(r,c)}
 function ypTurn(a){const R=room;if(!R||R.g!=='shadow'||R.done||busy)return;act();R.vox=ypRot(R.vox,a);ypShadowMesh();tween(.25,k=>R.obj.scale.setScalar(1+Math.sin(k*Math.PI)*.12));ypDraw();ypCheck()}
 function ypReset(){const R=room;if(!R||R.kind!=='yp'||R.done||busy)return;act();if(R.timer)clearInterval(R.timer);const e=R.e,[a,b]=R.rc;clearRoom();room=R.g==='drawing'?buildGreenDoor(a,b,e):buildYP(a,b,e);room.ent=e;[rr,rc]=room.spawn;player.position.copy(roomPos(rr,rc));if(room.g==='puppet'){player.position.set(-.5,RY+.12,1.5*S-.22);player.rotation.set(0,Math.PI,0)}ypDraw();hud()}
-function ypDevSolve(){const R=room;if(!R||R.kind!=='yp'||R.done)return;ypWin('SOLVED (dev)')}
+function ypDevSolve(){const R=room;if(!R||R.kind!=='yp'||R.done)return;ypWin(R.g==='hide'?'STAYED HIDDEN!':R.g==='puppet'&&R.goal?R.goal.name+'!':'SOLVED!')}
 
 // ---------- entering / leaving ----------
 const FAMILY_INTROS={sudoku:false,water:false,sky:false,b5:false};
