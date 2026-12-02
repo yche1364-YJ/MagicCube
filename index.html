@@ -238,6 +238,15 @@
   #tutCard .tn{flex:none;width:42px;height:42px;border-radius:50%;background:#e8743a;color:#fff;font:800 18px -apple-system,sans-serif;display:flex;align-items:center;justify-content:center}#tutCard .tn span{font-size:11px;opacity:.8;margin-left:1px}
   #tutCard .tt{flex:1}#tutCard .tt b{color:#b9561f;font-size:15px}#tutCard .tt p{margin:2px 0 0}#tutCard .tt p b{color:#4a3d2f;font-size:14px}#tutCard button{flex:none;border:0;background:transparent;color:#8a7a62;font:600 12.5px -apple-system,sans-serif;cursor:pointer;padding:6px}
   #t-continue{border:none;border-radius:999px;cursor:pointer;font:800 18px -apple-system,'Segoe UI',sans-serif;background:var(--acc);color:#fff;padding:13px 46px;box-shadow:0 6px 0 var(--accd),0 10px 30px rgba(232,116,58,.3);display:flex;flex-direction:column;align-items:center;line-height:1.15;margin-bottom:14px}#t-continue small{font:600 12px -apple-system,sans-serif;opacity:.9}
+  #gest{display:none!important}
+  #howtoCard .hc{width:min(620px,94vw)!important;max-height:90vh;overflow:auto;padding:20px 24px!important}
+  .hcols{display:grid;grid-template-columns:1.25fr 1fr;gap:6px 26px;margin-top:8px}.hcols h4{margin:4px 0 6px;font:800 11.5px -apple-system,Segoe UI,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a08a6c}
+  .hrow{display:flex;align-items:center;gap:12px;padding:5px 0}.hic{width:74px;flex:none;display:flex;justify-content:center}.htx{display:flex;flex-direction:column;line-height:1.3}.htx b{font-size:14px;color:#4a3d2f}.htx span{font-size:13px;color:#8a7558}
+  .hkeys{display:inline-block;text-align:center;line-height:1;white-space:nowrap}.hkeys kbd{display:inline-block;min-width:22px;height:22px;line-height:20px;margin:1.5px;padding:0 5px;box-sizing:border-box;border:1.5px solid #6b5a45;border-bottom-width:3px;border-radius:6px;background:#fffaf0;font:700 11px -apple-system,Segoe UI,sans-serif;color:#4a3d2f}
+  .hleg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px;padding-top:12px;border-top:1.5px dashed #e2d6bd}.hleg div{display:flex;gap:9px;align-items:flex-start}.hleg svg{flex:none}.hleg span{font-size:12.5px;line-height:1.35;color:#8a7558}.hleg b{display:block;font-size:13.5px;color:#4a3d2f}
+  .htip{background:#fff;border:1.5px solid #e2d6bd;border-radius:12px;padding:10px 14px;margin-top:8px;font-size:14px}.htip b{display:block;font:800 11.5px -apple-system,Segoe UI,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b9561f;margin-bottom:3px}
+  .hgoal{font-size:13px;color:#8a7558;margin:12px 0 2px!important}
+  @media (max-width:560px){.hcols,.hleg{grid-template-columns:1fr}}
   #title .t-row #t-continue{margin-bottom:0}
   #title .t-row{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
   #title .t-row button{min-width:168px;padding:14px 30px!important;font-size:17px!important;animation:none}
@@ -2702,7 +2711,7 @@ function toast(s,duration=2000){if(!s)return;const el=$('toast');el.innerHTML=s.
     if(m==='howto')howto();if(m==='sound'){e.target.textContent='Sound: '+(SFX.toggle()?'on':'off');mp.classList.add('open');return}if(m==='music'){e.target.textContent='Music: '+(MUSIC.toggle()?'on':'off');mp.classList.add('open');return}if(m==='newgame'){const b=e.target;if(b.dataset.arm){newGame()}else{b.dataset.arm='1';b.textContent='Tap again to erase progress';mp.classList.add('open');setTimeout(()=>{delete b.dataset.arm;b.textContent='Start over'},3500)}return}if(m==='explorer'){const b=document.getElementById('cs-open');if(b)b.click()}
     if(m==='dev'){const a=document.getElementById('devlink');if(a)location.href=a.getAttribute('href')}
     if(m==='quick'){document.body.classList.toggle('devquick');hud()}});
-  if(new URLSearchParams(location.search).get('dev')==='1')document.body.classList.add('devquick');window.showHowTo=howto})();
+  if(new URLSearchParams(location.search).get('dev')==='1')document.body.classList.add('devquick');window.showHowTo=()=>helpOpen()})();
 
 // ================= loop =================
 const clock=new THREE.Clock();
@@ -2991,9 +3000,35 @@ function homeOpen(){const w=homeWhere(),b=document.getElementById('hpBack'),l=do
 function homeClose(){document.getElementById('homePop').classList.remove('on')}
 document.getElementById('homeBtn').onclick=homeOpen;document.getElementById('hpOver').onclick=e=>{const b=e.currentTarget;if(b.dataset.arm)newGame();else{b.dataset.arm='1';b.textContent='Tap again to erase all progress';setTimeout(()=>{delete b.dataset.arm;b.textContent='Start over'},3500)}};
 // bottom corners: Dev tool on the left, "?" help on the right
+// ---- picture help: mouse and keyboard drawings ----
+function hMouse(m){const on='#e8743a',ink='#6b5a45',bg='#fffaf0';const L=m==='L'||m==='hold'||m==='drag'||m==='dragE',R=m==='R';
+  let x=`<svg viewBox="0 0 64 56" width="64" height="56" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">`+
+    `<path d="M32 6c-9 0-15 6-15 15v2h15z" fill="${L?on:bg}"/><path d="M32 6c9 0 15 6 15 15v2H32z" fill="${R?on:bg}"/><path d="M17 23v10c0 10 6 17 15 17s15-7 15-17V23z" fill="${bg}"/>`+
+    `<rect x="29.5" y="11" width="5" height="9" rx="2.5" fill="${m==='wheel'?on:bg}"/>`;
+  if(m==='hold')x+=`<circle cx="10" cy="12" r="6" stroke="${on}"/><path d="M10 9v3l2 1.5" stroke="${on}"/>`;
+  if(m==='drag'||m==='dragE')x+=`<path d="M52 36h9m-3-3 3 3-3 3M12 36H3m3-3-3 3 3 3" stroke="${on}"/>`;
+  if(m==='wheel')x+=`<path d="M55 10v12m-3-9 3-3 3 3m-6 6 3 3 3-3" stroke="${on}"/>`;
+  return x+'</svg>'}
+function hKeys(...k){return '<span class="hkeys">'+k.map(x=>x==='/'?'<i>or</i>':x==='|'?'<br>':`<kbd>${x}</kbd>`).join('')+'</span>'}
+function hRow(ic,a,b){return `<div class="hrow"><div class="hic">${ic}</div><div class="htx"><b>${a}</b><span>${b}</span></div></div>`}
+function hLegend(){const ink='#6b5a45';return '<div class="hleg">'+
+  `<div><svg viewBox="0 0 34 34" width="34" height="34"><rect x="3" y="3" width="28" height="28" rx="7" fill="#f3d06a" stroke="${ink}" stroke-width="2"/><circle cx="17" cy="17" r="7" fill="none" stroke="#fffaf0" stroke-width="4"/><circle cx="17" cy="17" r="7" fill="none" stroke="${ink}" stroke-width="1.2"/></svg><span><b>Door</b>Join your path to it, then click it to go in.</span></div>`+
+  `<div><svg viewBox="0 0 34 34" width="34" height="34"><circle cx="17" cy="17" r="12" fill="#fff" stroke="${ink}" stroke-width="2"/><text x="17" y="22.5" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-weight="800" font-size="15" fill="${ink}" stroke="none">2</text></svg><span><b>Number ball</b>Walk onto it. You need it in the white rooms.</span></div>`+
+  `<div><svg viewBox="0 0 34 34" width="34" height="34" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"><rect x="8" y="15" width="18" height="14" rx="4" fill="#fffaf0"/><path d="M12 15v-4a5 5 0 0 1 10 0v4"/><circle cx="17" cy="22" r="1.6" fill="${ink}"/></svg><span><b>Locked room</b>Opens after the other four rooms of that colour.</span></div>`+
+  '</div>'}
+function helpHTML(){const inRoom=where==='room'&&room;let h='';
+  if(inRoom){const tip=room.kind==='solar'?solarTip():(room.tip||'');if(tip)h+=`<div class="htip"><b>This room</b>${tip}</div>`}
+  h+='<div class="hcols"><div><h4>Mouse</h4>';
+  if(inRoom)h+=hRow(hMouse('L'),'Click a tile','Walk there')+hRow(hMouse('L'),'Click a thing','Use it or pick it up')+hRow(hMouse('drag'),'Drag','Look around the room')+hRow(hMouse('wheel'),'Scroll','Zoom in and out');
+  else h+=hRow(hMouse('L'),'Click a tile','Walk there')+hRow(hMouse('hold'),'Hold a tile','Turn its path')+hRow(hMouse('R'),'Right-click a tile','Also turns its path')+hRow(hMouse('drag'),'Drag the cube','Turn a whole row')+hRow(hMouse('dragE'),'Drag empty space','Look around the cube')+hRow(hMouse('wheel'),'Scroll','Zoom in and out');
+  h+='</div><div><h4>Keyboard</h4>'+hRow(hKeys('W','|','A','S','D'),'W A S D','Walk one tile')+hRow(hKeys('↑','|','←','↓','→'),'Arrow keys','Walk one tile too');
+  if(inRoom){if(room.kind==='solar')h+=hRow(hKeys('R'),'R','Turn the mirror');if(room.kind==='waterReveal')h+=hRow(hKeys('Space'),'Space','Open or close the shell');h+=hRow(hKeys('Esc'),'Esc','Back up to the cube')}
+  else h+=hRow(hKeys('Enter'),'Enter','Go into the door you stand on');
+  h+='</div></div>';if(!inRoom)h+=hLegend()+'<p class="hgoal">Solve the rooms to fill the big key. Fill all five colours, then find the green door.</p>';
+  else h+='<p class="hgoal"><b>↑ Up</b> goes back to the cube. <b>Reset</b> starts the room again.</p>';
+  return h}
 function helpOpen(){if(where==='playroom'&&P3.g){p3Hint();return}
-  if(where==='room'&&room){const tip=room.kind==='solar'?solarTip():(room.tip||''),g=document.getElementById('gest').textContent;document.getElementById('howtoBody').innerHTML=(tip?`<p>${tip}</p>`:'')+`<p>${g||'Walk with WASD or tap a tile. Tap things in the room.'}</p><p><b>↑ Up</b> takes you back to the cube. <b>Reset</b> starts the room again.</p>`;document.getElementById('howtoCard').classList.add('open');return}
-  showHowTo()}
+  document.getElementById('howtoBody').innerHTML=helpHTML();document.getElementById('howtoCard').classList.add('open')}
 document.getElementById('helpBtn').onclick=helpOpen;
 document.getElementById('devBtn').onclick=()=>{const p=document.getElementById('devPop');p.classList.toggle('on');p.querySelector('[data-d=quick]').textContent='Dev shortcuts: '+(document.body.classList.contains('devquick')?'on':'off')};
 document.getElementById('devPop').addEventListener('click',e=>{const d=e.target.dataset.d;if(!d)return;if(d==='tool'){const a=document.getElementById('devlink');if(a)location.href=a.getAttribute('href')}else{document.body.classList.toggle('devquick');hud();e.target.textContent='Dev shortcuts: '+(document.body.classList.contains('devquick')?'on':'off')}});
