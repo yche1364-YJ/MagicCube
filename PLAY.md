@@ -36,8 +36,8 @@ finish the playroom.
 | White | Number wall (6×6 Sudoku) and a floor to cross | croth03 |
 | Blue | A number hidden in the stars, or a number made with shells in a pool | croth03 |
 | Orange | Mirrors that send sunlight to crystals | Koki |
-| Yellow | Hide a toy from a robot wearing coloured glasses | integrator |
-| Pink | Make a shadow fill a dotted outline | integrator |
+| Yellow | Use a lamp to make a shadow fill a dotted outline | integrator |
+| Pink | Hide a toy from a robot wearing coloured glasses | integrator |
 
 ## Order and difficulty
 
@@ -111,7 +111,7 @@ Inside a white room the game says what is missing and where it is, for example
   and one sentence. The player closes it with the X.
 - The **?** button (bottom right) shows the same card again, plus mouse and
   keyboard controls. In a white room it also has "Show me a hint".
-- Reference information the player needs while solving (the yellow colour
+- Reference information the player needs while solving (the pink colour
   chart and countdown, the blue number pictures) sits in a see-through panel
   at the top of the screen, framed in the room's colour.
 - The bottom bar has the room's own buttons on the left, a large cube button
@@ -127,7 +127,7 @@ Inside a white room the game says what is missing and where it is, for example
 - **Number.** The same effect, flying to the bag.
 - **Solved room.** The door becomes a pair of footprints, and a round sticker
   in that colour is stuck beside the path. Each colour has its own picture:
-  grid, star, sun, glasses, triangle.
+  grid, star, sun, triangle, glasses.
 
 ## The ending
 
