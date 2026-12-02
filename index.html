@@ -179,14 +179,14 @@
   body.pr3.pr3-eve{background:radial-gradient(circle at 50% 35%,#a394bf,#5d4f80)}body.pr3.pr-won{background:radial-gradient(circle at 50% 40%,#fffdf4,#f6e3c8)}body.pr3{transition:background 1s}
   #p3hint{position:fixed;left:14px;bottom:58px;z-index:32;border:1.5px solid #e2d6bd;border-radius:999px;background:rgba(251,246,234,.95);color:#4a3d2f;font:700 13px -apple-system,Segoe UI,sans-serif;padding:8px 14px;cursor:pointer}@media (orientation:portrait){#p3hint{bottom:16px;left:auto;right:10px}}
   #p3reset.nudge{animation:invp .5s ease 3;border-color:#e8743a}#p3roam{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:32;border:0;border-radius:999px;background:#e8743a;color:#fff;font:700 14px -apple-system,Segoe UI,sans-serif;padding:10px 20px;cursor:pointer;box-shadow:0 5px 0 #c85d2a}
-  #p3reset{position:fixed;left:14px;bottom:16px;z-index:32;border:1.5px solid #e2d6bd;border-radius:999px;background:rgba(251,246,234,.95);color:#4a3d2f;font:700 13px -apple-system,Segoe UI,sans-serif;padding:8px 14px;cursor:pointer}@media (orientation:portrait){#p3reset{bottom:16px;left:10px}}
+  #p3reset{position:fixed;left:12px;bottom:60px;z-index:32;border:1.5px solid #e2d6bd;border-radius:999px;background:rgba(251,246,234,.95);color:#4a3d2f;font:700 13px -apple-system,Segoe UI,sans-serif;padding:8px 14px;cursor:pointer}
   body.bg3d #playroomBg{display:none}body.bg3d{background:#f3d2c0}
   body.pr3 #playroomBg{display:none}body.pr3{background:radial-gradient(circle at 50% 35%,#fbf6ea,#e9dcc4)}
   #prGame{position:fixed;inset:0;z-index:30}#prSvg{width:100%;height:100%;display:block}
   #prSvg .prh{cursor:pointer}#prSvg .prl rect{fill:rgba(251,246,234,.92);stroke:#e2d6bd;stroke-width:2}#prSvg .prl text{font:700 20px -apple-system,Segoe UI,sans-serif;fill:#4a3d2f}
   #prSvg .prh:hover .prl rect{fill:#fff}
   #prSvg .prglass image{opacity:.82}
-  #prHint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:31;max-width:min(560px,calc(100vw - 130px));background:rgba(251,246,234,.95);border:1.5px solid #e2d6bd;border-radius:16px;padding:9px 16px;font:600 14px/1.4 -apple-system,Segoe UI,sans-serif;color:#4a3d2f;text-align:center;box-shadow:0 6px 18px rgba(107,90,69,.14)}
+  #prHint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:31;max-width:min(560px,calc(100vw - 250px));background:rgba(251,246,234,.95);border:1.5px solid #e2d6bd;border-radius:16px;padding:9px 16px;font:600 14px/1.4 -apple-system,Segoe UI,sans-serif;color:#4a3d2f;text-align:center;box-shadow:0 6px 18px rgba(107,90,69,.14)}
   #prHint:empty{display:none}
   body.pr-won #prSvg .prl{display:none}
   @media (orientation:portrait){#prHint{bottom:auto;top:70px}body.playroom-end #playroomImage{background-size:contain;background-color:#e6c4b4}body.playroom-end #heldExplorer,body.playroom-end #playroomBackpack,body.playroom-end #playroomHands{display:none}}
@@ -213,10 +213,8 @@
   .kp-row i{display:inline-block;width:10px;height:10px;border-radius:3px;border:1.2px solid;margin-right:4px;vertical-align:-1px}
   .kp-note{font:500 11.5px -apple-system,Segoe UI,sans-serif;color:#8a7a62}
   #inv .legacy{display:flex;flex-direction:column;gap:4px;border-top:1px dashed #d9ccb2;padding-top:6px}
-  #homeBtn{position:fixed;right:62px;top:12px;z-index:96;width:42px;height:42px;border-radius:50%;border:1.5px solid #e2d6bd;background:rgba(251,246,234,.95);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(107,90,69,.14)}
-  body:not(.started) #homeBtn{right:12px}
-  #sndBtn{position:fixed;right:112px;top:12px;z-index:96;width:42px;height:42px;border-radius:50%;border:1.5px solid #e2d6bd;background:rgba(251,246,234,.95);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(107,90,69,.14);color:#6b5a45}
-  body:not(.started) #sndBtn{right:62px}
+  #homeBtn{position:fixed;right:12px;top:12px;z-index:96;width:42px;height:42px;border-radius:50%;border:1.5px solid #e2d6bd;background:rgba(251,246,234,.95);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(107,90,69,.14)}
+  #sndBtn{position:fixed;right:62px;top:12px;z-index:96;width:42px;height:42px;border-radius:50%;border:1.5px solid #e2d6bd;background:rgba(251,246,234,.95);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(107,90,69,.14);color:#6b5a45}
   #sndPop{position:fixed;right:12px;top:62px;z-index:96;display:none;flex-direction:column;gap:12px;width:min(270px,calc(100vw - 24px));background:#fbf6ea;border:1.5px solid #e2d6bd;border-radius:16px;padding:14px;box-shadow:0 14px 34px rgba(58,47,36,.24);font:400 13.5px -apple-system,Segoe UI,sans-serif;color:#4a3d2f}#sndPop.on{display:flex}
   #sndPop .row{display:grid;grid-template-columns:38px 1fr;grid-template-areas:"t t" "m s";gap:6px 8px;align-items:center}#sndPop b{grid-area:t;color:#b9561f;font-size:13.5px}
   #sndPop .mute{grid-area:m;width:38px;height:34px;border-radius:10px;border:1.5px solid #e2d6bd;background:#fff;color:#6b5a45;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}#sndPop .mute.off{background:#f1e7d6;color:#b8a78c}
@@ -225,6 +223,13 @@
   #homePop .hp{width:min(300px,calc(100vw - 40px));background:#fbf6ea;border:1.5px solid #e2d6bd;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:9px;box-shadow:0 16px 40px rgba(58,47,36,.28);text-align:center;font:400 14px -apple-system,Segoe UI,sans-serif;color:#4a3d2f}
   #homePop b{font-size:16px;color:#b9561f;margin-bottom:2px}#homePop button{border:0;border-radius:12px;padding:11px;font:700 14.5px -apple-system,Segoe UI,sans-serif;cursor:pointer;background:#e8743a;color:#fff;box-shadow:0 3px 0 #c85d2a}
   #homePop button.ghost{background:#fff;color:#6b5a45;box-shadow:none;border:1.5px solid #e2d6bd}#homePop button:disabled{opacity:.45;cursor:default}
+  #menuBtn,#menuPanel{display:none!important}
+  #devBtn,#helpBtn{position:fixed;bottom:14px;z-index:40;height:38px;border-radius:999px;border:1.5px solid #e2d6bd;background:rgba(251,246,234,.95);color:#6b5a45;font:700 13px -apple-system,Segoe UI,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(107,90,69,.14)}
+  #devBtn{left:12px;padding:0 14px}#helpBtn{right:12px;width:38px;font-size:18px;font-weight:800;padding:0}
+  #devPop{position:fixed;left:12px;bottom:60px;z-index:41;display:none;flex-direction:column;gap:6px;background:#fbf6ea;border:1.5px solid #e2d6bd;border-radius:14px;padding:8px;box-shadow:0 12px 30px rgba(58,47,36,.22)}#devPop.on{display:flex}
+  #devPop button{border:0;background:#fff;border:1.5px solid #e2d6bd;border-radius:10px;padding:9px 14px;font:600 13.5px -apple-system,Segoe UI,sans-serif;color:#4a3d2f;cursor:pointer;text-align:left}
+  body:not(.started) #devBtn,body:not(.started) #helpBtn,body:not(.started) #devPop{display:none}
+  #homePop button.danger{background:#fff;color:#c2452f;box-shadow:none;border:1.5px solid #efc3b8}
   #menuBtn{position:fixed;right:12px;top:12px;z-index:40;width:42px;height:42px;border-radius:50%;border:1.5px solid #e2d6bd;background:rgba(251,246,234,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;box-shadow:0 4px 14px rgba(107,90,69,.14)}
   #menuBtn span{display:block;width:16px;height:2.4px;border-radius:2px;background:#6b5a45}
   #keyTip{position:fixed;z-index:36;max-width:230px;background:#3a2f24;color:#fbf5e6;font:400 13px/1.4 -apple-system,Segoe UI,sans-serif;padding:9px 12px;border-radius:12px;box-shadow:0 8px 22px rgba(58,47,36,.3);animation:tutpop .35s ease}#keyTip b{display:block;color:#f2c14e;font-size:13.5px}#keyTip:before{content:'';position:absolute;left:22px;top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:#3a2f24}#inv.pulse{animation:invp 1s ease 6}@keyframes invp{50%{transform:scale(1.08)}}
@@ -297,7 +302,9 @@
 <button id="homeBtn" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#6b5a45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M6 9.8V19.5h4.3v-5.2h3.4v5.2H18V9.8"/></svg></button>
 <button id="sndBtn" aria-label="Sound" title="Sound"></button>
 <div id="sndPop"><div class="row"><b>Sound effects</b><button class="mute" data-k="sfx" aria-label="Mute sound effects"></button><input type="range" min="0" max="100" data-k="sfx" aria-label="Sound effects volume"></div><div class="row"><b>Background music</b><button class="mute" data-k="music" aria-label="Mute music"></button><input type="range" min="0" max="100" data-k="music" aria-label="Music volume"></div></div>
-<div id="homePop"><div class="hp"><b>Where to?</b><button id="hpBack"></button><button id="hpLeave">Leave the game</button><button id="hpStay" class="ghost">Keep playing</button></div></div>
+<button id="devBtn">Dev tool</button><div id="devPop"><button data-d="tool">Open the Dev tool</button><button data-d="quick">Dev shortcuts: off</button></div>
+<button id="helpBtn" aria-label="How to play" title="How to play">?</button>
+<div id="homePop"><div class="hp"><b>Where to?</b><button id="hpBack"></button><button id="hpLeave">Leave the game</button><button id="hpOver" class="danger">Start over</button><button id="hpStay" class="ghost">Keep playing</button></div></div>
 <button id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
 <div id="menuPanel"><button data-m="howto">How to play</button><button data-m="explorer">Change explorer</button><button data-m="newgame">Start over</button><button data-m="dev">Dev tool</button><button data-m="quick">Dev shortcuts</button></div>
 <div id="howtoCard"><div class="hc"><b>How to play</b><div id="howtoBody"></div><button id="howtoClose">Got it</button></div></div>
@@ -2416,7 +2423,7 @@ function pr3Start(){if(room)clearRoom();const old=document.getElementById('prGam
   where='playroom';cube.visible=false;document.body.classList.add('playroom-end','pr3');document.getElementById('endCard').classList.remove('on');pr3Build();
   scene.attach(player);player.quaternion.identity();player.rotation.set(0,0,0);body.rotation.set(-Math.PI/2,0,0);player.position.copy(p3Pos(7,3)).setY(P3.Y+.12);
   let hn=document.getElementById('prHint');if(!hn){hn=document.createElement('div');hn.id='prHint';document.body.appendChild(hn)}
-  az=18;el=25;viewZoom=1;camSnap();let rb=document.getElementById('p3reset');if(!rb){rb=document.createElement('button');rb.id='p3reset';rb.textContent='↺ Cube back';rb.onclick=p3ResetCube;document.body.appendChild(rb)}let hb=document.getElementById('p3hint');if(!hb){hb=document.createElement('button');hb.id='p3hint';hb.textContent='💡 Hint';hb.onclick=p3Hint;document.body.appendChild(hb)}
+  az=18;el=25;viewZoom=1;camSnap();let rb=document.getElementById('p3reset');if(!rb){rb=document.createElement('button');rb.id='p3reset';rb.textContent='↺ Cube back';rb.onclick=p3ResetCube;document.body.appendChild(rb)}
   prSay('The imagination is over, but the cube is still here. Find where it belongs. Tap things in the room, and push the cube.');hud()}
 
 function ypWin(msg){const R=room;if(R.done)return;R.done=true;hud();setTimeout(()=>{if(room!==R)return;toast(msg||'SOLVED!');markSolved(R.e)},500)}
@@ -2967,11 +2974,19 @@ document.addEventListener('pointerdown',e=>{const p=document.getElementById('snd
 // ================= HOME button: back one level, or leave to the title =================
 function homeWhere(){const vis=id=>{const e=document.getElementById(id);return e&&getComputedStyle(e).display!=='none'};if(vis('title'))return'title';if(vis('charsel'))return'explorer';return where}
 function homeToTitle(){try{saveGame()}catch(e){}SAVE.on=false;location.href=location.pathname}
-function homeOpen(){const w=homeWhere(),b=document.getElementById('hpBack'),l=document.getElementById('hpLeave');b.disabled=false;l.style.display='';
+function homeOpen(){const w=homeWhere(),b=document.getElementById('hpBack'),l=document.getElementById('hpLeave'),o=document.getElementById('hpOver');b.disabled=false;l.style.display='';o.style.display=w==='title'?'none':'';o.textContent='Start over';delete o.dataset.arm;
   b.textContent=w==='room'?'← Back to the cube':w==='surface'?'← Back to choose your explorer':w==='title'?'You are at the start':'← Back to the title';if(w==='title'){b.disabled=true;l.style.display='none'}
   if(w==='explorer'||w==='playroom'||w==='house')l.style.display='none';document.getElementById('homePop').classList.add('on')}
 function homeClose(){document.getElementById('homePop').classList.remove('on')}
-document.getElementById('homeBtn').onclick=homeOpen;document.getElementById('hpStay').onclick=homeClose;document.getElementById('hpLeave').onclick=homeToTitle;document.getElementById('homePop').addEventListener('pointerdown',e=>{if(e.target.id==='homePop')homeClose()});
+document.getElementById('homeBtn').onclick=homeOpen;document.getElementById('hpOver').onclick=e=>{const b=e.currentTarget;if(b.dataset.arm)newGame();else{b.dataset.arm='1';b.textContent='Tap again to erase all progress';setTimeout(()=>{delete b.dataset.arm;b.textContent='Start over'},3500)}};
+// bottom corners: Dev tool on the left, "?" help on the right
+function helpOpen(){if(where==='playroom'&&P3.g){p3Hint();return}
+  if(where==='room'&&room){const tip=room.kind==='solar'?solarTip():(room.tip||''),g=document.getElementById('gest').textContent;document.getElementById('howtoBody').innerHTML=(tip?`<p>${tip}</p>`:'')+`<p>${g||'Walk with WASD or tap a tile. Tap things in the room.'}</p><p><b>↑ Up</b> takes you back to the cube. <b>Reset</b> starts the room again.</p>`;document.getElementById('howtoCard').classList.add('open');return}
+  showHowTo()}
+document.getElementById('helpBtn').onclick=helpOpen;
+document.getElementById('devBtn').onclick=()=>{const p=document.getElementById('devPop');p.classList.toggle('on');p.querySelector('[data-d=quick]').textContent='Dev shortcuts: '+(document.body.classList.contains('devquick')?'on':'off')};
+document.getElementById('devPop').addEventListener('click',e=>{const d=e.target.dataset.d;if(!d)return;if(d==='tool'){const a=document.getElementById('devlink');if(a)location.href=a.getAttribute('href')}else{document.body.classList.toggle('devquick');hud();e.target.textContent='Dev shortcuts: '+(document.body.classList.contains('devquick')?'on':'off')}});
+document.addEventListener('pointerdown',e=>{const p=document.getElementById('devPop');if(p.classList.contains('on')&&!e.target.closest('#devPop,#devBtn'))p.classList.remove('on')});document.getElementById('hpStay').onclick=homeClose;document.getElementById('hpLeave').onclick=homeToTitle;document.getElementById('homePop').addEventListener('pointerdown',e=>{if(e.target.id==='homePop')homeClose()});
 document.getElementById('hpBack').onclick=()=>{const w=homeWhere();homeClose();if(w==='room'){if(!busy)leaveRooms()}else if(w==='surface'){if(!busy)csShow()}else homeToTitle()};
 setInterval(()=>document.body.classList.toggle('started',!!started&&homeWhere()!=='title'&&homeWhere()!=='explorer'),400);
 // ================= SAVE · progress is kept between visits (solved rooms, keys, numbers) =================
