@@ -239,6 +239,9 @@
   #tutCard .tt{flex:1}#tutCard .tt b{color:#b9561f;font-size:15px}#tutCard .tt p{margin:2px 0 0}#tutCard .tt p b{color:#4a3d2f;font-size:14px}#tutCard button{flex:none;border:0;background:transparent;color:#8a7a62;font:600 12.5px -apple-system,sans-serif;cursor:pointer;padding:6px}
   #t-continue{border:none;border-radius:999px;cursor:pointer;font:800 18px -apple-system,'Segoe UI',sans-serif;background:var(--acc);color:#fff;padding:13px 46px;box-shadow:0 6px 0 var(--accd),0 10px 30px rgba(232,116,58,.3);display:flex;flex-direction:column;align-items:center;line-height:1.15;margin-bottom:14px}#t-continue small{font:600 12px -apple-system,sans-serif;opacity:.9}
   #gest{display:none!important}
+  #heldSay{position:fixed;z-index:34;transform:translate(-50%,-100%) scale(.85);transform-origin:50% 100%;background:#fffaf0;border:2px solid #6b5a45;border-radius:18px;padding:10px 15px;text-align:center;box-shadow:0 8px 20px rgba(74,61,47,.22);pointer-events:none;opacity:0;transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1)}
+  #heldSay.on{opacity:1;transform:translate(-50%,-100%) scale(1)}#heldSay b{display:block;font:800 15px -apple-system,Segoe UI,sans-serif;color:#4a3d2f}#heldSay span{display:block;font:500 13px/1.35 -apple-system,Segoe UI,sans-serif;color:#8a7558;margin-top:2px}
+  #heldSay:after{content:'';position:absolute;left:calc(50% + var(--tail,0px));bottom:-9px;width:14px;height:14px;background:#fffaf0;border-right:2px solid #6b5a45;border-bottom:2px solid #6b5a45;transform:translateX(-50%) rotate(45deg);border-bottom-right-radius:3px}
   #wallClock::before{animation:none!important;transform:rotate(var(--cm,0deg))!important}#wallClock::after{animation:none!important;transform:rotate(var(--ch,60deg))!important}
   #homePop .hp-time{font:600 12.5px -apple-system,Segoe UI,sans-serif;color:#8a7558;margin:-2px 0 4px}
   .rh-leg{display:flex;justify-content:center;gap:22px;margin-top:16px;padding-top:14px;border-top:1.5px dashed #e2d6bd;font:600 13px -apple-system,Segoe UI,sans-serif;color:#8a7558}.rh-leg span{display:flex;align-items:center;gap:8px}.rh-leg i{width:34px;height:34px;border-radius:50%;background:#fff;border:1.5px solid #e2d6bd;display:flex;align-items:center;justify-content:center}
@@ -1220,7 +1223,7 @@ async function walk(path){for(const st of path){const a=frame(on),b=frame(st);co
       else{player.position.lerpVectors(p0,p1,k);player.position.add(a.N.clone().multiplyScalar(Math.sin(k*Math.PI)*.1))}player.quaternion.slerpQuaternions(q0,q1,k)});
     standOn(st);const orb=NUMBER_ORBS.find(x=>x.st===st);if(orb)collectNumberOrb(orb);if(wrap)faceCamTo(b.N)}}
 async function goInside(st){if(busy||turning)return;if(st!==on){await walkTo(st);if(on!==st)return}if(entAt(on)&&!busy)enterRoom()}
-async function walkTo(st){if(st===on)return;arrived=false;const path=bfs(s=>s===st);act();SFX.play(path?'step':'wrong');if(!path){toast(coarse?'No path there yet\nHold a tile to turn it, or swipe the cube':'No path there yet\nHold the mouse on a tile to turn it, or drag the cube');return}
+async function walkTo(st){if(st===on)return;arrived=false;const path=bfs(s=>s===st);act();SFX.play(path?'step':'wrong');if(!path){heldSay('No path there yet!',coarse?'Turn a tile or swipe a row to make one.':'Turn a tile or a row to make one.');return}
   busy=true;await walk(path);if(on.black)await fallInto(on);else{busy=false;arrivedSurface()}hud()}
 function arrivedSurface(){arrived=true;const orb=NUMBER_ORBS.find(x=>x.st===on);if(orb){collectNumberOrb(orb)}else if(entAt(on)&&window.DOOR_TOAST){toast((on===goal?'You found it!\n':'A room entrance\n')+(coarse?'Tap it again to go inside':'Click it again or press Enter to go inside'))}hud()}
 // arrow keys: pick the tile direction that best matches the screen direction
@@ -3161,6 +3164,11 @@ function barTidy(){if(where!=='room')return;const row=document.querySelector('#b
   const first=row.querySelector('.sysb');row.querySelectorAll('.sysb').forEach(b=>b.classList.remove('sysfirst'));if(first&&first.previousElementSibling&&getComputedStyle(first.previousElementSibling).display!=='none')first.classList.add('sysfirst')}
 (function(){const base=hud;hud=function(){const r=base.apply(this,arguments);try{barTidy()}catch(e){}return r}})();
 document.getElementById('helpBtn').onclick=helpOpen;
+// ---- the explorer in the girl's hands talks: short lines come from him as a speech bubble ----
+function heldSay(a,b,ms=3200){const cv=document.getElementById('heldExplorer'),r=cv&&cv.getBoundingClientRect(),ok=r&&r.width>30&&getComputedStyle(cv).display!=='none'&&getComputedStyle(cv).visibility!=='hidden'&&r.left>0&&r.right<innerWidth+r.width*.4&&r.top>60;
+  if(!ok){toast(a+(b?'\n'+b:''));return}let el=document.getElementById('heldSay');if(!el){el=document.createElement('div');el.id='heldSay';document.body.appendChild(el)}
+  el.innerHTML=`<b>${a}</b>${b?`<span>${b}</span>`:''}`;const w=Math.min(250,innerWidth-24);el.style.width='max-content';el.style.maxWidth=w+'px';const cx=Math.min(innerWidth-w/2-12,Math.max(w/2+12,r.left+r.width*.5));el.style.left=cx+'px';el.style.top=(r.top+r.height*.06)+'px';el.style.setProperty('--tail',(r.left+r.width*.5-cx)+'px');
+  el.classList.remove('on');void el.offsetWidth;el.classList.add('on');SFX.play&&SFX.play('ui');clearTimeout(heldSay.t);heldSay.t=setTimeout(()=>el.classList.remove('on'),ms)}
 // ---- the wall clock is the play timer: it starts at 2:00 in the afternoon and moves in real time while you play ----
 const PLAY={ms:0,last:0};
 (function(){const sd=saveData;saveData=function(){const d=sd.apply(this,arguments);d.pt=Math.round(PLAY.ms);return d};const lg=loadGame;loadGame=function(d){PLAY.ms=(d&&d.pt)||0;return lg.apply(this,arguments)};
