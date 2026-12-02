@@ -238,6 +238,15 @@
   #tutCard .tn{flex:none;width:42px;height:42px;border-radius:50%;background:#e8743a;color:#fff;font:800 18px -apple-system,sans-serif;display:flex;align-items:center;justify-content:center}#tutCard .tn span{font-size:11px;opacity:.8;margin-left:1px}
   #tutCard .tt{flex:1}#tutCard .tt b{color:#b9561f;font-size:15px}#tutCard .tt p{margin:2px 0 0}#tutCard .tt p b{color:#4a3d2f;font-size:14px}#tutCard button{flex:none;border:0;background:transparent;color:#8a7a62;font:600 12.5px -apple-system,sans-serif;cursor:pointer;padding:6px}
   #t-continue{border:none;border-radius:999px;cursor:pointer;font:800 18px -apple-system,'Segoe UI',sans-serif;background:var(--acc);color:#fff;padding:13px 46px;box-shadow:0 6px 0 var(--accd),0 10px 30px rgba(232,116,58,.3);display:flex;flex-direction:column;align-items:center;line-height:1.15;margin-bottom:14px}#t-continue small{font:600 12px -apple-system,sans-serif;opacity:.9}
+  #title .t-row #t-continue{margin-bottom:0}
+  #title .t-row{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+  #title .t-row button{min-width:168px;padding:14px 30px!important;font-size:17px!important;animation:none}
+  #title .tag{font-size:16px;letter-spacing:.06em;margin-bottom:26px}
+  #t-exit{margin-top:16px;border:0;background:none;color:var(--ink2);font:600 13px -apple-system,'Segoe UI',sans-serif;letter-spacing:.06em;cursor:pointer;padding:6px 14px;opacity:.75;text-decoration:underline;text-underline-offset:3px}#t-exit:hover{opacity:1}
+  #title .foot{font:500 11.5px -apple-system,'Segoe UI',sans-serif!important;letter-spacing:.04em!important;opacity:.8}
+  #t-bye{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(240,233,218,.97);z-index:2}#t-bye.on{display:flex}
+  #t-bye b{font:800 26px -apple-system,'Segoe UI',sans-serif;color:#4a3d2f}#t-bye p{color:var(--ink2);font:500 14.5px -apple-system,'Segoe UI',sans-serif;margin:10px 0 20px}
+  #t-bye button{border:1.5px solid #e2d6bd;background:#fff;border-radius:999px;padding:9px 26px;font:700 14px -apple-system,'Segoe UI',sans-serif;color:#6b5a45;cursor:pointer}
   #t-start.second{background:#fbf6ea;color:#6b5a45;box-shadow:0 4px 0 #d9cbb0;font-size:15px;padding:10px 30px;animation:none}
   #menuPanel{position:fixed;right:12px;top:60px;z-index:40;display:none;flex-direction:column;min-width:190px;background:#fbf6ea;border:1.5px solid #e2d6bd;border-radius:14px;padding:6px;box-shadow:0 10px 30px rgba(107,90,69,.2)}
   #menuPanel.open{display:flex}#menuPanel button{border:0;background:transparent;text-align:left;font:600 14px -apple-system,Segoe UI,sans-serif;color:#4a3d2f;padding:10px 12px;border-radius:10px;cursor:pointer}#menuPanel button:hover{background:#f1e8d6}
@@ -2687,7 +2696,7 @@ function toast(s,duration=2000){if(!s)return;const el=$('toast');el.innerHTML=s.
   const howto=()=>{const touch=matchMedia('(pointer:coarse)').matches;document.getElementById('howtoBody').innerHTML=(touch?
     '<p><b>Tap</b> a tile to walk there.</p><p><b>Hold</b> a tile to turn its path.</p><p><b>Swipe</b> the cube to turn a row and join the paths.</p><p><b>Tap a door</b> (a tile with a ring) to walk there and go in.</p><p><b>Drag empty space</b> to look around the cube.</p><p><b>Drag</b> empty space to look around, <b>pinch</b> to zoom.</p>':
     '<p><b>Click</b> a tile to walk there. WASD also walks.</p><p><b>Hold the mouse</b> on a tile (or right-click) to turn its path.</p><p><b>Drag</b> the cube to turn a row and join the paths.</p><p><b>Click a door</b> (a tile with a ring) to walk there and go in.</p><p><b>Drag empty space</b> to look around the cube.</p><p><b>Drag</b> empty space to look around, <b>scroll</b> to zoom.</p>')+
-    '<p>Every room you solve fills a tile of the big key. Fill all five colours, then find the green door.</p>';hc.classList.add('open')};
+    '<p>Every room you solve fills a tile of the big key. Fill all five colours, then find the green door.</p><p><b>Number balls</b> on the cube are for the white rooms. Walk onto one to pick it up, then use it on a number wall.</p><p>A tile with a <b>lock</b> is the last room of that colour. It opens after you solve the other four rooms of the same colour.</p>';hc.classList.add('open')};
   document.getElementById('howtoClose').onclick=()=>hc.classList.remove('open');
   mp.addEventListener('click',e=>{const m=e.target.dataset.m;if(!m)return;if(m!=='newgame')mp.classList.remove('open');
     if(m==='howto')howto();if(m==='sound'){e.target.textContent='Sound: '+(SFX.toggle()?'on':'off');mp.classList.add('open');return}if(m==='music'){e.target.textContent='Music: '+(MUSIC.toggle()?'on':'off');mp.classList.add('open');return}if(m==='newgame'){const b=e.target;if(b.dataset.arm){newGame()}else{b.dataset.arm='1';b.textContent='Tap again to erase progress';mp.classList.add('open');setTimeout(()=>{delete b.dataset.arm;b.textContent='Start over'},3500)}return}if(m==='explorer'){const b=document.getElementById('cs-open');if(b)b.click()}
@@ -2716,9 +2725,11 @@ loop();addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.upda
 </script>
 <div id="title">
   <h1><span class="w"><span style="color:#e2dbc9;animation-delay:0.00s">M</span><span style="color:#e9c46e;animation-delay:0.12s">A</span><span style="color:#8bb86c;animation-delay:0.24s">G</span><span style="color:#63b3c2;animation-delay:0.36s">I</span><span style="color:#e48c77;animation-delay:0.48s">C</span></span><span class="w"><span style="color:#e99d56;animation-delay:0.60s">C</span><span style="color:#e2dbc9;animation-delay:0.72s">U</span><span style="color:#e9c46e;animation-delay:0.84s">B</span><span style="color:#8bb86c;animation-delay:0.96s">E</span></span></h1>
-  <div class="tag">26 rooms · 1 hidden core</div>
-  <button id="t-start">Start</button>
-  <div class="foot">AME294 · PROTOTYPE</div>
+  <div class="tag">An adventure imagined in a playroom</div>
+  <div class="t-row"><button id="t-start">Start</button></div>
+  <button id="t-exit">Exit</button>
+  <div class="foot">© 2026 Team 23D · All rights reserved</div>
+  <div id="t-bye"><div><b>See you next time</b><p>Your progress is saved. You can close this tab now.</p><button id="t-byeback">Back</button></div></div>
 </div>
 <div id="charsel">
   <div class="cs-card">
@@ -2773,7 +2784,7 @@ function buildExplorer(p){const g=new THREE.Group(),col=p.col==='custom'&&p.cust
   else if(p.eye==='happy'){[-1,1].forEach(k=>{const a=new THREE.Mesh(new THREE.TorusGeometry(.026,.008,6,14,Math.PI),csBasic(0x1a1530));a.position.set(k*.062,-.008,0);eye.add(a)})}
   else{[-1,1].forEach(k=>{const w=new THREE.Mesh(new THREE.CircleGeometry(.034,20),csBasic(0xffffff));w.scale.y=1.2;w.position.set(k*.062,0,.004);eye.add(w);
     const pu=new THREE.Mesh(new THREE.CircleGeometry(.018,16),csBasic(0x1a1530));pu.position.set(k*.062,-.004,.006);eye.add(pu)})}
-  if(p.hat==='keyboard'){const cap=new THREE.Group();cap.position.set(-.01,.58,-.02);cap.rotation.set(-.12,0,.16);g.add(cap);cap.add(new THREE.Mesh(csSquircle(.26,.04,.14,.4),csMat('#6b5a45')));
+  if(p.hat==='keyboard'){const cap=new THREE.Group();cap.position.set(-.01,.525,-.02);cap.rotation.set(-.12,0,.16);g.add(cap);cap.add(new THREE.Mesh(csSquircle(.26,.04,.14,.4),csMat('#6b5a45')));
     const kc=['#e48c77','#e9c46e','#8bb86c','#63b3c2','#e99d56','#fbf5e6','#e48c77','#63b3c2'];
     for(let r=0;r<2;r++)for(let c=0;c<4;c++){const k=new THREE.Mesh(csSquircle(.048,.034,.044,.5),csMat(kc[r*4+c]));k.position.set(-.078+c*.052,.03,-.028+r*.054);cap.add(k)}}
   if(p.hat==='courier'){const cap=new THREE.Group();cap.position.set(0,.455,0);cap.rotation.x=-.08;g.add(cap);
@@ -2781,7 +2792,7 @@ function buildExplorer(p){const g=new THREE.Group(),col=p.col==='custom'&&p.cust
     const visor=new THREE.Mesh(csSquircle(.2,.022,.13,.4),csMat('#e8743a'));visor.position.set(0,.004,.13);cap.add(visor);
     const btn=new THREE.Mesh(new THREE.SphereGeometry(.022,10,8),csMat('#fbf5e6'));btn.position.y=.15;cap.add(btn);
     const band=new THREE.Mesh(new THREE.CylinderGeometry(.151,.151,.03,24,1,true),csMat('#fbf5e6'));band.position.y=.015;cap.add(band)}
-  if(p.hat==='explorer'){const hat=new THREE.Group();hat.position.set(.01,.58,0);hat.rotation.z=-.14;g.add(hat);hat.add(new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.02,28),csMat('#ead9b0')));
+  if(p.hat==='explorer'){const hat=new THREE.Group();hat.position.set(.01,.525,0);hat.rotation.z=-.14;g.add(hat);hat.add(new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.02,28),csMat('#ead9b0')));
     const cr=new THREE.Mesh(new THREE.CylinderGeometry(.075,.09,.08,24),csMat('#ead9b0'));cr.position.y=.045;hat.add(cr);
     const bd=new THREE.Mesh(new THREE.CylinderGeometry(.092,.092,.02,24),csMat('#e8743a'));bd.position.y=.018;hat.add(bd)}
   const pack=new THREE.Group();pack.position.set(0,.25,-.185);g.add(pack);const w=.19;
@@ -3029,9 +3040,10 @@ function tutDraw(){const c=document.getElementById('tutCard');if(!c)return;const
 (function(){const d=savePeek(),t=document.getElementById('title'),sb=document.getElementById('t-start');
   const begin=()=>{t.classList.add('hide');setTimeout(()=>t.style.display='none',460);MUSIC.started=true;MUSIC.play('cube')};
   const whenReady=fn=>{const go=()=>{if(!(ENT.length&&started&&where==='surface'&&!busy))return setTimeout(go,200);fn()};setTimeout(go,300)};
-  if(d&&SAVE.on){const n=Object.values(d.ent||{}).filter(x=>x.s).length,cb=document.createElement('button');cb.id='t-continue';cb.innerHTML=`Continue<small>${d.stage==='playroom'?'the playroom':n+' / 26 rooms'}</small>`;sb.textContent='New game';sb.classList.add('second');sb.before(cb);
+  if(d&&SAVE.on){const n=Object.values(d.ent||{}).filter(x=>x.s).length,cb=document.createElement('button');cb.id='t-continue';cb.textContent='Continue';sb.textContent='New game';sb.classList.add('second');sb.before(cb);
     cb.onclick=()=>{begin();applyExplorer();csResolve();whenReady(()=>loadGame(d))};sb.onclick=()=>{saveClear();try{localStorage.removeItem('mc-tut')}catch(e){}begin();csShow();charReady.then(()=>whenReady(tutStart))}}
-  else sb.onclick=()=>{begin();csShow();charReady.then(()=>whenReady(tutStart))}})();
+  else sb.onclick=()=>{begin();csShow();charReady.then(()=>whenReady(tutStart))};
+  document.getElementById('t-exit').onclick=()=>{try{window.close()}catch(e){}document.getElementById('t-bye').classList.add('on')};document.getElementById('t-byeback').onclick=()=>document.getElementById('t-bye').classList.remove('on')})();
 
 </script>
 </body>
