@@ -239,10 +239,23 @@
   #tutCard .tt{flex:1}#tutCard .tt b{color:#b9561f;font-size:15px}#tutCard .tt p{margin:2px 0 0}#tutCard .tt p b{color:#4a3d2f;font-size:14px}#tutCard button{flex:none;border:0;background:transparent;color:#8a7a62;font:600 12.5px -apple-system,sans-serif;cursor:pointer;padding:6px}
   #t-continue{border:none;border-radius:999px;cursor:pointer;font:800 18px -apple-system,'Segoe UI',sans-serif;background:var(--acc);color:#fff;padding:13px 46px;box-shadow:0 6px 0 var(--accd),0 10px 30px rgba(232,116,58,.3);display:flex;flex-direction:column;align-items:center;line-height:1.15;margin-bottom:14px}#t-continue small{font:600 12px -apple-system,sans-serif;opacity:.9}
   #gest{display:none!important}
-  #howtoCard .hc{width:min(620px,94vw)!important;max-height:90vh;overflow:auto;padding:20px 24px!important}
-  .hcols{display:grid;grid-template-columns:1.25fr 1fr;gap:6px 26px;margin-top:8px}.hcols h4{margin:4px 0 6px;font:800 11.5px -apple-system,Segoe UI,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a08a6c}
-  .hrow{display:flex;align-items:center;gap:12px;padding:5px 0}.hic{width:74px;flex:none;display:flex;justify-content:center}.htx{display:flex;flex-direction:column;line-height:1.3}.htx b{font-size:14px;color:#4a3d2f}.htx span{font-size:13px;color:#8a7558}
-  .hkeys{display:inline-block;text-align:center;line-height:1;white-space:nowrap}.hkeys kbd{display:inline-block;min-width:22px;height:22px;line-height:20px;margin:1.5px;padding:0 5px;box-sizing:border-box;border:1.5px solid #6b5a45;border-bottom-width:3px;border-radius:6px;background:#fffaf0;font:700 11px -apple-system,Segoe UI,sans-serif;color:#4a3d2f}
+  #inv .keyring{padding:3px 12px!important}#inv .keyring svg.bigkey{height:40px;width:auto;display:block}
+  #inv .keypane .kp-row{display:none}.kp-list{display:flex;flex-direction:column;gap:5px;margin:8px 4px 2px}.kp-list div{display:flex;align-items:center;gap:8px;font:500 13px -apple-system,Segoe UI,sans-serif;color:#8a7558}.kp-list i{width:14px;height:14px;border-radius:50%;border:2px solid;flex:none;box-sizing:border-box}.kp-list b{width:54px;color:#4a3d2f;font-weight:700}.kp-list .ok span{color:#5c9a4e;font-weight:700}
+  #expBtn{position:fixed;right:112px;top:12px;z-index:96;width:42px;height:42px;border-radius:50%;border:1.5px solid #e2d6bd;background:rgba(251,246,234,.95);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(107,90,69,.14);padding:0}
+  body:not(.started) #expBtn,body.playroom-end #expBtn,body.house-view #expBtn{display:none}
+  #cs-x{display:none!important}#charsel.pop #cs-x{display:flex!important}#charsel .cs-card,#charsel>div{position:relative}
+  #howtoCard .hc,#homePop .hp,#devAsk>div{position:relative}
+  button.xbtn{position:absolute!important;top:10px;right:10px;width:30px!important;height:30px!important;min-width:0!important;margin:0!important;padding:0!important;border-radius:50%!important;border:1.5px solid #e2d6bd!important;background:#fff!important;color:#6b5a45!important;display:flex!important;align-items:center;justify-content:center;cursor:pointer;box-shadow:none!important}button.xbtn:hover{background:#f6ecd8!important}
+  #sndPop{padding-top:38px!important}#sndPop .xbtn{top:7px;right:8px;width:26px!important;height:26px!important}
+  #devAsk{position:fixed;inset:0;z-index:75;display:none;align-items:center;justify-content:center;background:rgba(74,61,47,.28)}#devAsk.on{display:flex}
+  #devAsk>div{background:#fbf6ea;border:1.5px solid #e2d6bd;border-radius:18px;padding:20px 22px;width:min(300px,86vw);font:400 14px/1.5 -apple-system,Segoe UI,sans-serif;color:#4a3d2f;box-shadow:0 18px 44px rgba(58,47,36,.25)}
+  #devAsk b{font-size:17px;color:#b9561f}#devAsk p{margin:6px 0 12px;color:#8a7558}#devAsk input{width:100%;box-sizing:border-box;border:1.5px solid #e2d6bd;border-radius:10px;padding:10px 12px;font:600 15px -apple-system,Segoe UI,sans-serif;background:#fff;color:#4a3d2f;outline:none}#devAsk input:focus{border-color:#e8743a}
+  #devMsg{display:block;min-height:18px;color:#c2452f;font-size:12.5px;margin-top:4px}#devAsk .dr{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}#devAsk .dr button{border:1.5px solid #e2d6bd;background:#fff;border-radius:999px;padding:8px 18px;font:700 13.5px -apple-system,Segoe UI,sans-serif;color:#6b5a45;cursor:pointer}#devAsk #devGo{background:#e8743a;border-color:#e8743a;color:#fff}
+  #demoQuick{top:62px!important;max-width:min(560px,80vw)!important}
+  #howtoCard .hc{width:min(700px,94vw)!important;max-height:90vh;overflow:auto;padding:20px 24px!important}
+  .hcols{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;margin-top:8px}.hcols h4{margin:4px 0 6px;font:800 11.5px -apple-system,Segoe UI,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a08a6c}
+  .hrow{display:flex;align-items:center;gap:12px;padding:5px 0}.hic{width:132px;flex:none;display:flex;justify-content:center;align-items:center;gap:2px}.hic svg{width:54px;height:48px}.hor{font:600 11px -apple-system,Segoe UI,sans-serif;font-style:normal;color:#a08a6c;margin:0 2px}.htx{display:flex;flex-direction:column;line-height:1.3}.htx b{font-size:15.5px;color:#4a3d2f}.htx span{font-size:12.5px;color:#8a7558}
+  .hkeys{display:inline-block;text-align:center;line-height:1;white-space:nowrap}.hkeys kbd{display:inline-block;min-width:18px;height:19px;line-height:16px;margin:1px;padding:0 3px;box-sizing:border-box;border:1.5px solid #6b5a45;border-bottom-width:3px;border-radius:6px;background:#fffaf0;font:700 11px -apple-system,Segoe UI,sans-serif;color:#4a3d2f}
   .hleg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px;padding-top:12px;border-top:1.5px dashed #e2d6bd}.hleg div{display:flex;gap:9px;align-items:flex-start}.hleg svg{flex:none}.hleg span{font-size:12.5px;line-height:1.35;color:#8a7558}.hleg b{display:block;font-size:13.5px;color:#4a3d2f}
   .htip{background:#fff;border:1.5px solid #e2d6bd;border-radius:12px;padding:10px 14px;margin-top:8px;font-size:14px}.htip b{display:block;font:800 11.5px -apple-system,Segoe UI,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b9561f;margin-bottom:3px}
   .hgoal{font-size:13px;color:#8a7558;margin:12px 0 2px!important}
@@ -312,20 +325,22 @@
 <a id="devlink" href="dev/">Dev</a>
 <div id="demoQuick" aria-label="Quick demo rooms">
   <button data-entry="white-1">W1</button><button data-entry="white-2">W2</button><button data-entry="white-3">W3</button><button data-entry="white-4">W4</button><button data-entry="white-5">W5</button>
-  <button data-entry="blue-1">B1</button><button data-entry="blue-2">B2</button><button data-entry="blue-3">B3</button><button data-entry="blue-4">B4</button><button data-entry="blue-5">B5</button><button data-action="solve">Solve room</button>
+  <button data-entry="blue-1">B1</button><button data-entry="blue-2">B2</button><button data-entry="blue-3">B3</button><button data-entry="blue-4">B4</button><button data-entry="blue-5">B5</button><button data-entry="orange-1">O1</button><button data-entry="orange-2">O2</button><button data-entry="orange-3">O3</button><button data-entry="orange-4">O4</button><button data-entry="orange-5">O5</button><button data-entry="yellow-1">Y1</button><button data-entry="yellow-2">Y2</button><button data-entry="yellow-3">Y3</button><button data-entry="yellow-4">Y4</button><button data-entry="yellow-5">Y5</button><button data-entry="pink-1">P1</button><button data-entry="pink-2">P2</button><button data-entry="pink-3">P3</button><button data-entry="pink-4">P4</button><button data-entry="pink-5">P5</button><button data-action="solve">Solve room</button>
 </div>
 <div id="inv"></div>
 <div id="bloom"></div><div id="bloomText"></div>
 <div id="endCard"><div class="ec"><div class="spark">✦</div><b>The imagination ends…</b><p>The explorer is back in her hands. Everything you met inside the cube was here in the playroom all along.</p><p class="soon">The playroom puzzle is coming next.</p><button onclick="location.reload()">Play again</button></div></div>
 <button id="homeBtn" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#6b5a45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M6 9.8V19.5h4.3v-5.2h3.4v5.2H18V9.8"/></svg></button>
+<button id="expBtn" aria-label="Explorer" title="Change explorer"></button>
 <button id="sndBtn" aria-label="Sound" title="Sound"></button>
-<div id="sndPop"><div class="row"><b>Sound effects</b><button class="mute" data-k="sfx" aria-label="Mute sound effects"></button><input type="range" min="0" max="100" data-k="sfx" aria-label="Sound effects volume"></div><div class="row"><b>Background music</b><button class="mute" data-k="music" aria-label="Mute music"></button><input type="range" min="0" max="100" data-k="music" aria-label="Music volume"></div></div>
-<button id="devBtn">Dev tool</button><div id="devPop"><button data-d="tool">Open the Dev tool</button><button data-d="quick">Dev shortcuts: off</button></div>
+<div id="sndPop"><button id="sndX" class="xbtn" aria-label="Close"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button><div class="row"><b>Sound effects</b><button class="mute" data-k="sfx" aria-label="Mute sound effects"></button><input type="range" min="0" max="100" data-k="sfx" aria-label="Sound effects volume"></div><div class="row"><b>Background music</b><button class="mute" data-k="music" aria-label="Mute music"></button><input type="range" min="0" max="100" data-k="music" aria-label="Music volume"></div></div>
+<button id="devBtn">Dev tool</button><div id="devPop"><button data-d="tool">Open the dev page</button><button data-d="quick">Room shortcuts: off</button></div>
+<div id="devAsk"><div><b>Team only</b><p>Enter the password to open the dev tools.</p><input id="devPass" type="password" autocomplete="off" placeholder="Password"><span id="devMsg"></span><div class="dr"><button id="devGo">Enter</button></div><button id="devCancel" class="xbtn" aria-label="Close"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div></div>
 <button id="helpBtn" aria-label="How to play" title="How to play">?</button>
-<div id="homePop"><div class="hp"><b>Where to?</b><button id="hpBack"></button><button id="hpLeave">Leave the game</button><button id="hpOver" class="danger">Start over</button><button id="hpStay" class="ghost">Keep playing</button></div></div>
+<div id="homePop"><div class="hp"><b>Paused</b><button id="hpKeep">Keep playing</button><button id="hpOver" class="danger">Start over</button><button id="hpLeave" class="ghost">Back to home page</button><button id="hpBack" style="display:none!important"></button><button id="hpStay" class="xbtn" aria-label="Close"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div></div>
 <button id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
 <div id="menuPanel"><button data-m="howto">How to play</button><button data-m="explorer">Change explorer</button><button data-m="newgame">Start over</button><button data-m="dev">Dev tool</button><button data-m="quick">Dev shortcuts</button></div>
-<div id="howtoCard"><div class="hc"><b>How to play</b><div id="howtoBody"></div><button id="howtoClose">Got it</button></div></div>
+<div id="howtoCard"><div class="hc"><b>How to play</b><div id="howtoBody"></div><button id="howtoClose" class="xbtn" aria-label="Close"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div></div>
 <div id="sudokuUI"><div id="sudokuNote"></div><div id="sudokuBankTitle">AVAILABLE NUMBER TILES</div><div id="sudokuNums"></div></div>
 <div id="bar"></div>
 <div id="gest"></div>
@@ -1148,6 +1163,20 @@ let on=null,goal=null,arrived=false;const myTurns=[];
 const beacon=new THREE.Group();
 {const fr=new THREE.Mesh(new THREE.RingGeometry(.46,.56,4,1),new THREE.MeshBasicMaterial({color:0xffd166,transparent:true,side:2,depthTest:false}));fr.rotation.z=Math.PI/4;fr.renderOrder=8;beacon.add(fr);
  const col=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,1.4,12,1,true),new THREE.MeshBasicMaterial({color:0xffd166,transparent:true,opacity:.35,side:2,depthWrite:false}));col.rotation.x=Math.PI/2;col.position.z=.7;beacon.add(col);beacon.userData={fr,col}}
+// ---- goal hint styles (pick with ?hint=a|b|c while we decide; default keeps the old frame) ----
+const HINT_STYLE=(new URLSearchParams(location.search).get('hint')||'old').toLowerCase();
+(function(){const u=beacon.userData,B=THREE.MeshBasicMaterial,mk=(c,o)=>new B({color:c,transparent:true,opacity:o,side:2,depthWrite:false});
+  const rr=(w,r)=>{const s=new THREE.Shape(),h=w/2;s.moveTo(-h+r,-h);s.lineTo(h-r,-h);s.quadraticCurveTo(h,-h,h,-h+r);s.lineTo(h,h-r);s.quadraticCurveTo(h,h,h-r,h);s.lineTo(-h+r,h);s.quadraticCurveTo(-h,h,-h,h-r);s.lineTo(-h,-h+r);s.quadraticCurveTo(-h,-h,-h+r,-h);return s};
+  const glowTex=()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,4,64,64,64);g.addColorStop(0,'rgba(255,246,214,.95)');g.addColorStop(.45,'rgba(255,226,150,.45)');g.addColorStop(1,'rgba(255,226,150,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)};
+  const glow=()=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(.95,.95),new B({map:glowTex(),transparent:true,depthWrite:false,opacity:.8}));m.position.z=.012;return m};
+  if(HINT_STYLE==='old')return;u.fr.visible=false;u.col.visible=false;const G=new THREE.Group();beacon.add(G);u.G=G;
+  if(HINT_STYLE==='a'){const o=rr(.86,.17),h=rr(.78,.14);o.holes.push(h);const line=new THREE.Mesh(new THREE.ShapeGeometry(o,10),mk(0xfffaf0,.9));line.position.z=.014;line.renderOrder=8;G.add(line);const g=glow();G.add(g);u.line=line;u.glow=g}
+  if(HINT_STYLE==='b'){const g=glow();G.add(g);u.glow=g;const pin=new THREE.Group();G.add(pin);u.pin=pin;const m=new THREE.MeshStandardMaterial({color:0xe8743a,roughness:.5}),cone=new THREE.Mesh(new THREE.ConeGeometry(.085,.2,20),m);cone.rotation.x=-Math.PI/2;cone.position.z=.1;pin.add(cone);const ball=new THREE.Mesh(new THREE.SphereGeometry(.105,20,14),m);ball.position.z=.25;pin.add(ball);const dot=new THREE.Mesh(new THREE.SphereGeometry(.045,14,10),new THREE.MeshStandardMaterial({color:0xfffaf0,roughness:.5}));dot.position.z=.25;dot.scale.set(1.05,1.05,2.2);pin.add(dot)}
+  if(HINT_STYLE==='c'){const g=glow();G.add(g);u.glow=g;const st=new THREE.Shape();for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?.022:.07;st[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}u.stars=[0,1,2,3,4].map(i=>{const s=new THREE.Mesh(new THREE.ShapeGeometry(st),mk(i%2?0xfffaf0:0xffd98a,1));s.renderOrder=8;s.userData={a:i*1.2566,r:.26+.06*(i%2),z:.1+.07*(i%3),p:i*1.7};G.add(s);return s})}})();
+function beaconTick(t){const u=beacon.userData;if(!u.G){u.fr.material.opacity=.6+.4*Math.sin(t*4);u.col.material.opacity=.2+.15*Math.sin(t*4);return}const k=.5+.5*Math.sin(t*2.6);
+  if(u.glow)u.glow.material.opacity=.45+.4*k;if(u.line){u.line.material.opacity=.55+.45*k;u.line.scale.setScalar(1+.025*k)}
+  if(u.pin){u.pin.position.z=.2+.07*Math.abs(Math.sin(t*2.6));u.pin.rotation.z=t*.9}
+  if(u.stars)u.stars.forEach(s=>{const d=s.userData,a=d.a+t*.5;s.position.set(Math.cos(a)*d.r,Math.sin(a)*d.r,d.z+.03*Math.sin(t*2+d.p));const q=new THREE.Quaternion();beacon.getWorldQuaternion(q);s.quaternion.copy(q.invert().multiply(cam.quaternion));s.scale.setScalar(.75+.45*Math.abs(Math.sin(t*2.2+d.p)))})}
 function setGoal(st){goal=st;if(st){st.g.add(beacon);beacon.position.set(0,0,.1);beacon.visible=true}else{beacon.visible=false;scene.add(beacon)}}// sticker under the traveller (player is parented to its group, so it rides every turn)
 function standOn(st){on=st;st.g.attach(player);player.position.copy(anchorG(st));player.quaternion.identity()}
 
@@ -2619,7 +2648,7 @@ function scramble(n=20){let last=-1;for(let i=0;i<n;i++){let a;do a=Math.floor(M
 function autoSolve(){if(turning||busy||!log.length)return;solving=true;act();const h=log.splice(0);h.reverse().forEach(m=>turn(m.axis,m.idx,-m.dir,.07))}
 function devSolveBlue(){if(!room||room.done)return;if(room.phase==='traversal'){room.current={...room.endCell};rr=room.endCell.r;rc=room.endCell.c;player.position.copy(waterCellPos(rr,rc)).setY(RY+.3);completeBlueDoor();return}if(room.kind==='waterReveal'){room.shells.forEach(s=>{s.active=s.target;s.mesh.visible=s.shadow.visible=s.target;s.mesh.scale.setScalar(.72)});room.added=3;room.removed=4;checkWaterReveal();return}if(room.kind==='blueAlign'){if(room.targets?.length>1){room.targets.slice(0,-1).forEach(t=>{t.found=true;if(!room.foundValues.includes(t.value))room.foundValues.push(t.value)});room.currentTarget=room.targets.length-1;room.solution=room.targets[room.currentTarget].solution}rr=room.solution.r;rc=room.solution.c;player.position.copy(room.entryPad.position).setY(RY+.16);room.firstPerson=true;az=room.solution.az;el=room.solution.el;camSnap();room.alignedSince=performance.now()-room.holdMs-50;checkBlueAlignment()}}
 async function devOpenEntry(spec){
-  if(!['127.0.0.1','localhost'].includes(location.hostname)&&!new URLSearchParams(location.search).get('room')||busy)return;
+  if(!DEV.ok&&!['127.0.0.1','localhost'].includes(location.hostname)&&!new URLSearchParams(location.search).get('room')||busy)return;
   if(where==='room')await leaveRooms();
   if(where!=='surface'||busy)return;
   const[color,n0]=spec.split('-'),n=Number(n0),e=ENT.find(x=>colorRole(x)===color&&x.devIndex===n);if(!e)return;
@@ -2688,12 +2717,11 @@ function hud(){document.body.classList.toggle('inside-game',where==='room'||wher
   // bag
   const iv=$('inv');iv.innerHTML='';iv.classList.toggle('open',keyOpen);
   const ring=document.createElement('button');ring.className='keyring';ring.setAttribute('aria-label','Big key');
-  ring.innerHTML=`<svg viewBox="0 0 34 20" class="ki" aria-hidden="true"><circle cx="8" cy="10" r="6.5" fill="none" stroke="#6b5a45" stroke-width="2.4"/><path d="M14 8.6h18v2.8h-3v4h-3v-4h-2v3h-3v-3h-7z" fill="#6b5a45"/></svg>`+
-    KEY_COLORS.map(c=>{const p=KEY_PROGRESS[c],f=p.green?1:p.pieces/4;return `<span class="kd${p.green?' full':''}" style="--c:${TERR[c].col};--k:${TERR[c].ink};--f:${Math.round(f*100)}%"></span>`}).join('');
+  ring.innerHTML=bigKeySVG();ring.title='Your big key';
   ring.onclick=()=>{keyOpen=!keyOpen;hud()};iv.appendChild(ring);
   if(keyOpen){const pane=document.createElement('div');pane.className='keypane';const n=KEY_COLORS.filter(c=>KEY_PROGRESS[c].green).length;
     pane.innerHTML=bigKeySVG()+`<div class="kp-row">${KEY_COLORS.map(c=>{const p=KEY_PROGRESS[c];return `<span><i style="background:${TERR[c].col};border-color:${TERR[c].ink}"></i>${c[0].toUpperCase()+c.slice(1)} ${p.pieces}/4${p.green?' ✓':''}</span>`}).join('')}</div>`+
-      `<div class="kp-note">${n===5?'The big key is ready. Take it to the green door.':'Each room fills a tile. Each centre room adds its emblem.'}</div>`;iv.appendChild(pane);
+      `<div class="kp-list">${KEY_COLORS.map(c=>{const p=KEY_PROGRESS[c],nm=c[0].toUpperCase()+c.slice(1),left=4-p.pieces;return `<div class="${p.green?'ok':''}"><i style="background:${TERR[c].col};border-color:${TERR[c].ink}"></i><b>${nm}</b><span>${p.green?'Done':left>0?left+' room'+(left>1?'s':'')+' left, then the locked room':'Only the locked room is left'}</span></div>`}).join('')}</div><div class="kp-note">${n===5?'The big key is ready. Take it to the green door.':'Dotted parts of the key are still missing.'}</div>`;iv.appendChild(pane);
     if(document.body.classList.contains('devquick')){const lg=document.createElement('div');lg.className='legacy';legacyKeyCards(lg);iv.appendChild(lg)}}
   if(inv.length){const t=document.createElement('div');t.className='invsection';t.textContent='COLLECTED ITEMS';iv.appendChild(t)}
   const shelf=document.createElement('div');shelf.className='itemshelf';iv.appendChild(shelf);inv.forEach(it=>{const d=document.createElement('button');d.className='chip'+(it.kind==='num'?' numchip':'');d.dataset.id=it.id;d.title=it.name;d.innerHTML=`<span style="color:${it.kind==='num'?'#111':it.color}">${it.glyph}</span>`;d.onclick=()=>useItem(it);shelf.appendChild(d)})}
@@ -2717,7 +2745,7 @@ function toast(s,duration=2000){if(!s)return;const el=$('toast');el.innerHTML=s.
 const clock=new THREE.Clock();
 function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime,now=performance.now();player.visible=where!=='house'&&(where!=='playroom'||!!P3.g)&&!(where==='room'&&room&&room.kind==='blueAlign'&&room.phase==='puzzle'&&room.firstPerson);if(window.CHAR){CHAR.item.visible=inv.length>0;CHAR.g.position.y=Math.abs(Math.sin(t*2.2))*.012}
   stickers.forEach(s=>{if(s.black)s.cover.material.emissive.setRGB(.22+.18*Math.sin(t*4),.06+.05*Math.sin(t*4),0)});
-  halo.position.z=.5+Math.sin(t*3)*.03;ENT.forEach((e,i)=>{if(!e.solved&&e.dot.userData.glow)e.dot.userData.glow.material.opacity=.18+.14*Math.sin(t*2+i);const icon=e.dot.userData.icon;if(icon&&icon.visible&&icon.parent){const q=new THREE.Quaternion();icon.parent.getWorldQuaternion(q);const normal=V(0,0,1).applyQuaternion(q),camUp=V(0,1,0).applyQuaternion(cam.quaternion),desired=camUp.clone().sub(normal.clone().multiplyScalar(camUp.dot(normal)));if(desired.lengthSq()>1e-5){desired.normalize().applyQuaternion(q.clone().invert());icon.rotation.set(0,0,Math.atan2(-desired.x,desired.y))}}});NUMBER_ORBS.forEach((o,i)=>{o.g.position.z=o.g.userData.baseZ+Math.sin(t*2.4+i)*.035;const p=o.g.getWorldPosition(V(0,0,0));o.sprite.visible=frame(o.st).N.dot(cam.position.clone().sub(p))>.02});if(beacon.visible){beacon.userData.fr.material.opacity=.6+.4*Math.sin(t*4);beacon.userData.col.material.opacity=.2+.15*Math.sin(t*4)}
+  halo.position.z=.5+Math.sin(t*3)*.03;ENT.forEach((e,i)=>{if(!e.solved&&e.dot.userData.glow)e.dot.userData.glow.material.opacity=.18+.14*Math.sin(t*2+i);const icon=e.dot.userData.icon;if(icon&&icon.visible&&icon.parent){const q=new THREE.Quaternion();icon.parent.getWorldQuaternion(q);const normal=V(0,0,1).applyQuaternion(q),camUp=V(0,1,0).applyQuaternion(cam.quaternion),desired=camUp.clone().sub(normal.clone().multiplyScalar(camUp.dot(normal)));if(desired.lengthSq()>1e-5){desired.normalize().applyQuaternion(q.clone().invert());icon.rotation.set(0,0,Math.atan2(-desired.x,desired.y))}}});NUMBER_ORBS.forEach((o,i)=>{o.g.position.z=o.g.userData.baseZ+Math.sin(t*2.4+i)*.035;const p=o.g.getWorldPosition(V(0,0,0));o.sprite.visible=frame(o.st).N.dot(cam.position.clone().sub(p))>.02});if(beacon.visible)beaconTick(t);
   
   hintM.material.opacity=hintUntil>now?.55+.35*Math.sin(t*6):Math.max(0,hintM.material.opacity-dt*2);
   if(room&&room.sh){const cd=V(cam.position.x,0,cam.position.z).normalize();room.sh.walls.forEach(w=>{const vis=w.userData.n.dot(cd)<.35;w.visible=vis;if(w.userData.win){w.userData.win.visible=vis;w.userData.fr.visible=vis}});(room.sh.corners||[]).forEach(c=>{c.visible=c.userData.walls.every(w=>w&&w.visible)})}
@@ -2725,7 +2753,7 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.
   if(room&&room.kind==='blueAlign'&&!busy){if(room.phase==='puzzle')room.stars.forEach((s,i)=>s.scale.setScalar(.78+.22*Math.sin(t*(3.1+i%3*.35)+s.userData.twinkle)));room.ambientStars.forEach((s,i)=>s.scale.setScalar(.55+.45*Math.sin(t*(2.2+i%4*.27)+s.userData.twinkle)));if(room.starVoid)room.starVoid.underStars.forEach((s,i)=>s.scale.setScalar(.65+.35*Math.sin(t*(1.8+i%5*.21)+s.userData.twinkle)))}
   if(room&&room.kind==='blueAlign'&&!room.done&&room.phase==='puzzle')checkBlueAlignment();
   if(room&&room.kind==='core')room.holo.rotation.y=t*.4;if(room&&room.ring)room.ring.material.opacity=.55+.45*Math.sin(t*4);
-  if(where==='house')houseFrame();if(where==='playroom'&&P3.g)p3Frame();if(where==='room'||where==='house')softenRoom();if(where==='room'||where==='surface'){const dk=where==='room'&&room&&room.dark&&!room.done,hi=dk?.13:.78,si=dk?.04:.55;hemi0.intensity+=(hi-hemi0.intensity)*.12;sun.intensity+=(si-sun.intensity)*.12}{const want=where==='surface'?1.9:where==='playroom'?1.5:1;if(Math.abs(player.scale.x-want)>.005)player.scale.setScalar(player.scale.x+(want-player.scale.x)*.2)}camUpdate(dt);if(typeof BG!=='undefined'&&BG.on&&started&&where!=='playroom'&&where!=='house'){bgBuild();bgFrame(dt);ren.autoClear=false;ren.clear();ren.render(BG.scene,BG.cam);ren.clearDepth();ren.render(scene,cam);ren.autoClear=true}else ren.render(scene,cam)}
+  if(where==='house')houseFrame();if(where==='playroom'&&P3.g)p3Frame();if(where==='room'||where==='house')softenRoom();if(where==='room'||where==='surface'){const dk=where==='room'&&room&&room.dark&&!room.done,hi=dk?.13:.78,si=dk?.04:.55;hemi0.intensity+=(hi-hemi0.intensity)*.12;sun.intensity+=(si-sun.intensity)*.12}{const want=where==='surface'?1.55:where==='playroom'?1.5:1;if(Math.abs(player.scale.x-want)>.005)player.scale.setScalar(player.scale.x+(want-player.scale.x)*.2)}camUpdate(dt);if(typeof BG!=='undefined'&&BG.on&&started&&where!=='playroom'&&where!=='house'){bgBuild();bgFrame(dt);ren.autoClear=false;ren.clear();ren.render(BG.scene,BG.cam);ren.clearDepth();ren.render(scene,cam);ren.autoClear=true}else ren.render(scene,cam)}
 stickers.forEach(s=>s.homeW=worldExits(s));// remember how every tile is drawn on the finished cube
 var csResolve;var charReady=new Promise(r=>csResolve=r);
 scramble(20);queue.push({axis:AX[0],idx:9,dir:0,dur:0,res:()=>{log.length=log.length;standOn(startSticker());setTimeout(()=>started=true,50);faceCamTo(V(0,1,0));camSnap();jumbleTiles();makeEntrances();tuneStart();refreshGoal();hud();charReady.then(()=>setTimeout(()=>toast('Find a way to the glowing tile'),400))}});
@@ -2747,7 +2775,7 @@ loop();addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.upda
     <div class="cs-label">Colour</div><div class="cs-row" id="cs-cols"></div>
     <div class="cs-label">Look</div><div class="cs-row" id="cs-eyes"></div>
     <div class="cs-label">Hat</div><div class="cs-row" id="cs-hats"></div>
-    <button id="cs-go">Start ▶</button>
+    <button id="cs-x" class="xbtn" aria-label="Close"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button><button id="cs-go">Start ▶</button>
   </div>
 </div>
 <button id="cs-open" title="Change explorer">Explorer</button>
@@ -2812,7 +2840,7 @@ function buildExplorer(p){const g=new THREE.Group(),col=p.col==='custom'&&p.cust
 
 // put the chosen explorer into the game's player (body: +Z is up, -Y is forward)
 var CHAR=null;
-function applyExplorer(){setTimeout(()=>{if(typeof bgToy==='function')bgToy()},0);body.children.slice().forEach(c=>body.remove(c));const e=buildExplorer(csPick);const holder=new THREE.Group();holder.rotation.x=Math.PI/2;holder.scale.setScalar(.94);holder.add(e.g);body.add(holder);CHAR=e;updateHeldExplorer()}
+function applyExplorer(){expIcon();setTimeout(()=>{if(typeof bgToy==='function')bgToy()},0);body.children.slice().forEach(c=>body.remove(c));const e=buildExplorer(csPick);const holder=new THREE.Group();holder.rotation.x=Math.PI/2;holder.scale.setScalar(.94);holder.add(e.g);body.add(holder);CHAR=e;updateHeldExplorer()}
 
 // A second live rendering of the chosen explorer sits between the girl's hands.
 // The transparent hand artwork is layered above this canvas so her fingers always wrap around it.
@@ -2837,9 +2865,19 @@ function csButtons(id,opts,key){const box=document.getElementById(id);box.innerH
     const inp=b.querySelector('input');inp.oninput=()=>{csPick.col='custom';csPick.custom=inp.value;b.classList.add('on');b.querySelector('.sw').style.background=inp.value;box.querySelectorAll('button').forEach(x=>x.classList.remove('on'));csPreview()};box.appendChild(b)}}
 function csRender(){csButtons('cs-cols',CS_COLS,'col');csButtons('cs-eyes',CS_EYES,'eye');csButtons('cs-hats',CS_HATS,'hat');csPreview()}
 
-function csShow(){csOpen=true;document.getElementById('charsel').style.display='flex';csRender();requestAnimationFrame(csLoop)}
+function expIcon(){const b=document.getElementById('expBtn');if(!b)return;const col=csPick.col==='custom'?csPick.custom:CS_COLS[csPick.col]||'#fbf5e6',ink='#4a3d2f',e=csPick.eye;let f='';
+  if(e==='one')f=`<circle cx="14" cy="12.5" r="4.2" fill="#fff" stroke="${ink}" stroke-width="1.3"/><circle cx="14.6" cy="12.8" r="1.7" fill="${ink}"/>`;
+  else if(e==='shades')f=`<rect x="7.2" y="10" width="6" height="4.2" rx="1.6" fill="${ink}"/><rect x="14.8" y="10" width="6" height="4.2" rx="1.6" fill="${ink}"/><path d="M13 11h2" stroke="${ink}" stroke-width="1.3"/>`;
+  else if(e==='happy')f=`<path d="M8.6 13.2q2-3 4 0M15.4 13.2q2-3 4 0" fill="none" stroke="${ink}" stroke-width="1.5" stroke-linecap="round"/>`;
+  else if(e==='panic')f=`<circle cx="10.6" cy="12" r="2.6" fill="#fff" stroke="${ink}" stroke-width="1.1"/><circle cx="17.4" cy="12" r="2.6" fill="#fff" stroke="${ink}" stroke-width="1.1"/><circle cx="10.6" cy="12" r=".8" fill="${ink}"/><circle cx="17.4" cy="12" r=".8" fill="${ink}"/><path d="M12 17.5q2-1.6 4 0" fill="none" stroke="${ink}" stroke-width="1.2" stroke-linecap="round"/>`;
+  else f=`<circle cx="10.8" cy="12.4" r="2.2" fill="#fff"/><circle cx="17.2" cy="12.4" r="2.2" fill="#fff"/><circle cx="10.8" cy="12.7" r="1.1" fill="${ink}"/><circle cx="17.2" cy="12.7" r="1.1" fill="${ink}"/>`;
+  b.innerHTML=`<svg viewBox="0 0 28 30" width="28" height="30"><rect x="5.5" y="3" width="17" height="24" rx="8.5" fill="${col}" stroke="${ink}" stroke-width="1.6"/>${f}</svg>`}
+let csBackup=null;
+function csShow(pop){document.getElementById('charsel').classList.toggle('pop',!!pop);csBackup=pop?JSON.stringify(csPick):null;document.getElementById('cs-go').textContent=pop?'Done':'Start ▶';csOpen=true;document.getElementById('charsel').style.display='flex';csRender();requestAnimationFrame(csLoop)}
 document.getElementById('cs-go').onclick=()=>{try{localStorage.setItem('mc-explorer',JSON.stringify(csPick))}catch(e){}applyExplorer();csOpen=false;document.getElementById('charsel').style.display='none';csResolve()};
 document.getElementById('cs-open').onclick=()=>{if(where==='surface'&&!busy)csShow()};
+document.getElementById('expBtn').onclick=()=>{if(busy||csOpen)return;if(where==='surface'||where==='room')csShow(true)};
+document.getElementById('cs-x').onclick=()=>{if(csBackup){csPick=JSON.parse(csBackup)}csOpen=false;document.getElementById('charsel').style.display='none';expIcon()};setTimeout(expIcon,0);
 applyExplorer();
 
 // ================= HOUSE VIEW (?house=1) =================
@@ -2970,7 +3008,7 @@ addEventListener('pointerdown',()=>SFX.init(),{once:true});
 // every button gives a small click; the specific actions (turning, walking, keys…) add their own sound on top
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('button,[role=button],.cs-opt,.cs-chip'))SFX.play('ui');if(SFX.ctx&&SFX.ctx.state==='suspended')SFX.ctx.resume()},true);
 // ================= MUSIC · two looping tracks: one for the cube, one for the playroom at the end =================
-const MUSIC={on:(()=>{try{return localStorage.getItem('mc-music')!=='off'}catch(e){return true}})(),tracks:{cube:'assets/music-glass-echoes.mp3',playroom:'assets/music-hammered-wood.mp3'},vol:{cube:.3,playroom:.5},level:(()=>{try{const v=parseFloat(localStorage.getItem('mc-music-vol'));return isFinite(v)?v:.6}catch(e){return .6}})(),buf:{},cur:null,want:null,src:null,g:null,
+const MUSIC={on:(()=>{try{return localStorage.getItem('mc-music')!=='off'}catch(e){return true}})(),tracks:{cube:'assets/music-chasing-critters.mp3',playroom:'assets/music-hammered-wood.mp3'},vol:{cube:.3,playroom:.5},level:(()=>{try{const v=parseFloat(localStorage.getItem('mc-music-vol'));return isFinite(v)?v:.6}catch(e){return .6}})(),buf:{},cur:null,want:null,src:null,g:null,
   async load(k){if(this.buf[k]!==undefined)return this.buf[k];this.buf[k]=null;try{const r=await fetch(this.tracks[k]),a=await r.arrayBuffer();this.buf[k]=await new Promise((res,rej)=>SFX.ctx.decodeAudioData(a,res,rej))}catch(e){this.buf[k]=false}return this.buf[k]},
   stop(fade=1){const c=SFX.ctx;if(this.src&&c){const s=this.src,g=this.g;try{g.gain.cancelScheduledValues(c.currentTime);g.gain.setValueAtTime(g.gain.value,c.currentTime);g.gain.linearRampToValueAtTime(0,c.currentTime+fade);s.stop(c.currentTime+fade+.05)}catch(e){}}this.src=this.g=null;this.cur=null},
   async play(k){this.want=k;if(!this.on||!k){if(!k)this.stop();return}SFX.init();const c=SFX.ctx;if(!c)return;if(c.state==='suspended')c.resume();if(this.cur===k)return;let b=await this.load(k);for(let i=0;i<40&&b===null;i++){await new Promise(r=>setTimeout(r,150));b=this.buf[k]}
@@ -2994,7 +3032,7 @@ document.addEventListener('pointerdown',e=>{const p=document.getElementById('snd
 // ================= HOME button: back one level, or leave to the title =================
 function homeWhere(){const vis=id=>{const e=document.getElementById(id);return e&&getComputedStyle(e).display!=='none'};if(vis('title'))return'title';if(vis('charsel'))return'explorer';return where}
 function homeToTitle(){try{saveGame()}catch(e){}SAVE.on=false;location.href=location.pathname}
-function homeOpen(){const w=homeWhere(),b=document.getElementById('hpBack'),l=document.getElementById('hpLeave'),o=document.getElementById('hpOver');b.disabled=false;l.style.display='';o.style.display=w==='title'?'none':'';o.textContent='Start over';delete o.dataset.arm;
+function homeOpen(){const w=homeWhere(),b=document.getElementById('hpBack'),l=document.getElementById('hpLeave'),o=document.getElementById('hpOver');b.disabled=false;l.style.display=w==='title'?'none':'';o.style.display=w==='title'?'none':'';o.textContent='Start over';delete o.dataset.arm;
   b.textContent=w==='room'?'← Back to the cube':w==='surface'?'← Back to choose your explorer':w==='title'?'You are at the start':'← Back to the title';if(w==='title'){b.disabled=true;l.style.display='none'}
   if(w==='explorer'||w==='playroom'||w==='house')l.style.display='none';document.getElementById('homePop').classList.add('on')}
 function homeClose(){document.getElementById('homePop').classList.remove('on')}
@@ -3010,7 +3048,7 @@ function hMouse(m){const on='#e8743a',ink='#6b5a45',bg='#fffaf0';const L=m==='L'
   if(m==='wheel')x+=`<path d="M55 10v12m-3-9 3-3 3 3m-6 6 3 3 3-3" stroke="${on}"/>`;
   return x+'</svg>'}
 function hKeys(...k){return '<span class="hkeys">'+k.map(x=>x==='/'?'<i>or</i>':x==='|'?'<br>':`<kbd>${x}</kbd>`).join('')+'</span>'}
-function hRow(ic,a,b){return `<div class="hrow"><div class="hic">${ic}</div><div class="htx"><b>${a}</b><span>${b}</span></div></div>`}
+function hRow(ic,a,b){return `<div class="hrow"><div class="hic">${ic}</div><div class="htx"><b>${b}</b><span>${a}</span></div></div>`}
 function hLegend(){const ink='#6b5a45';return '<div class="hleg">'+
   `<div><svg viewBox="0 0 34 34" width="34" height="34"><rect x="3" y="3" width="28" height="28" rx="7" fill="#f3d06a" stroke="${ink}" stroke-width="2"/><circle cx="17" cy="17" r="7" fill="none" stroke="#fffaf0" stroke-width="4"/><circle cx="17" cy="17" r="7" fill="none" stroke="${ink}" stroke-width="1.2"/></svg><span><b>Door</b>Join your path to it, then click it to go in.</span></div>`+
   `<div><svg viewBox="0 0 34 34" width="34" height="34"><circle cx="17" cy="17" r="12" fill="#fff" stroke="${ink}" stroke-width="2"/><text x="17" y="22.5" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-weight="800" font-size="15" fill="${ink}" stroke="none">2</text></svg><span><b>Number ball</b>Walk onto it. You need it in the white rooms.</span></div>`+
@@ -3020,8 +3058,8 @@ function helpHTML(){const inRoom=where==='room'&&room;let h='';
   if(inRoom){const tip=room.kind==='solar'?solarTip():(room.tip||'');if(tip)h+=`<div class="htip"><b>This room</b>${tip}</div>`}
   h+='<div class="hcols"><div><h4>Mouse</h4>';
   if(inRoom)h+=hRow(hMouse('L'),'Click a tile','Walk there')+hRow(hMouse('L'),'Click a thing','Use it or pick it up')+hRow(hMouse('drag'),'Drag','Look around the room')+hRow(hMouse('wheel'),'Scroll','Zoom in and out');
-  else h+=hRow(hMouse('L'),'Click a tile','Walk there')+hRow(hMouse('hold'),'Hold a tile','Turn its path')+hRow(hMouse('R'),'Right-click a tile','Also turns its path')+hRow(hMouse('drag'),'Drag the cube','Turn a whole row')+hRow(hMouse('dragE'),'Drag empty space','Look around the cube')+hRow(hMouse('wheel'),'Scroll','Zoom in and out');
-  h+='</div><div><h4>Keyboard</h4>'+hRow(hKeys('W','|','A','S','D'),'W A S D','Walk one tile')+hRow(hKeys('↑','|','←','↓','→'),'Arrow keys','Walk one tile too');
+  else h+=hRow(hMouse('L'),'Click a tile','Walk there')+hRow(hMouse('hold')+'<i class="hor">or</i>'+hMouse('R'),'Hold a tile, or right-click it','Turn its path')+hRow(hMouse('drag'),'Drag the cube','Turn a whole row')+hRow(hMouse('dragE'),'Drag empty space','Look around the cube')+hRow(hMouse('wheel'),'Scroll','Zoom in and out');
+  h+='</div><div><h4>Keyboard</h4>'+hRow(hKeys('W','|','A','S','D')+'<i class="hor">or</i>'+hKeys('↑','|','←','↓','→'),'W A S D, or the arrow keys','Walk one tile');
   if(inRoom){if(room.kind==='solar')h+=hRow(hKeys('R'),'R','Turn the mirror');if(room.kind==='waterReveal')h+=hRow(hKeys('Space'),'Space','Open or close the shell');h+=hRow(hKeys('Esc'),'Esc','Back up to the cube')}
   else h+=hRow(hKeys('Enter'),'Enter','Go into the door you stand on');
   h+='</div></div>';if(!inRoom)h+=hLegend()+'<p class="hgoal">Solve the rooms to fill the big key. Fill all five colours, then find the green door.</p>';
@@ -3029,10 +3067,43 @@ function helpHTML(){const inRoom=where==='room'&&room;let h='';
   return h}
 function helpOpen(){if(where==='playroom'&&P3.g){p3Hint();return}
   document.getElementById('howtoBody').innerHTML=helpHTML();document.getElementById('howtoCard').classList.add('open')}
-document.getElementById('helpBtn').onclick=helpOpen;
-document.getElementById('devBtn').onclick=()=>{const p=document.getElementById('devPop');p.classList.toggle('on');p.querySelector('[data-d=quick]').textContent='Dev shortcuts: '+(document.body.classList.contains('devquick')?'on':'off')};
-document.getElementById('devPop').addEventListener('click',e=>{const d=e.target.dataset.d;if(!d)return;if(d==='tool'){const a=document.getElementById('devlink');if(a)location.href=a.getAttribute('href')}else{document.body.classList.toggle('devquick');hud();e.target.textContent='Dev shortcuts: '+(document.body.classList.contains('devquick')?'on':'off')}});
-document.addEventListener('pointerdown',e=>{const p=document.getElementById('devPop');if(p.classList.contains('on')&&!e.target.closest('#devPop,#devBtn'))p.classList.remove('on')});document.getElementById('hpStay').onclick=homeClose;document.getElementById('hpLeave').onclick=homeToTitle;document.getElementById('homePop').addEventListener('pointerdown',e=>{if(e.target.id==='homePop')homeClose()});
+// ---- a real little padlock sitting on every locked centre door (croth03's lock logic is unchanged; this only replaces the flat icon) ----
+function lock3D(e,open,pieces,accent){const d=e.dot;if(!d)return;let L=d.userData.lock3;
+  if(!L){L=d.userData.lock3=new THREE.Group();L.position.set(0,-.012,.087+.03);d.add(L);
+    const sh=new THREE.Shape(),w=.2,h=.15,r=.04;sh.moveTo(-w/2+r,-h/2);sh.lineTo(w/2-r,-h/2);sh.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r);sh.lineTo(w/2,h/2-r);sh.quadraticCurveTo(w/2,h/2,w/2-r,h/2);sh.lineTo(-w/2+r,h/2);sh.quadraticCurveTo(-w/2,h/2,-w/2,h/2-r);sh.lineTo(-w/2,-h/2+r);sh.quadraticCurveTo(-w/2,-h/2,-w/2+r,-h/2);
+    const bg=new THREE.ExtrudeGeometry(sh,{depth:.05,bevelEnabled:true,bevelThickness:.014,bevelSize:.014,bevelSegments:4,curveSegments:8});
+    L.userData.body=new THREE.Mesh(bg,new THREE.MeshStandardMaterial({color:0xf3d9a4,roughness:.55,metalness:.05}));L.userData.body.castShadow=true;L.add(L.userData.body);
+    const piv=new THREE.Group();piv.position.set(-.052,h/2,.025);L.add(piv);L.userData.piv=piv;
+    const smat=new THREE.MeshStandardMaterial({color:0x8a7558,roughness:.4,metalness:.35});
+    const arc=new THREE.Mesh(new THREE.TorusGeometry(.052,.017,10,24,Math.PI),smat);arc.position.set(.052,.035,0);piv.add(arc);
+    [0,.104].forEach(x=>{const leg=new THREE.Mesh(new THREE.CylinderGeometry(.017,.017,.05,10),smat);leg.position.set(x,.012,0);piv.add(leg)});
+    const kh=new THREE.Group();kh.position.set(0,.012,.066);L.add(kh);const km=new THREE.MeshBasicMaterial({color:0x6b5a45});
+    const kc=new THREE.Mesh(new THREE.CircleGeometry(.02,16),km);kc.position.y=.012;kh.add(kc);const ks=new THREE.Mesh(new THREE.PlaneGeometry(.016,.04),km);ks.position.y=-.012;kh.add(ks);
+    L.userData.pips=[0,1,2,3].map(i=>{const p=new THREE.Mesh(new THREE.CircleGeometry(.0125,14),new THREE.MeshBasicMaterial({color:0xffffff}));p.position.set(-.063+i*.042,-.052,.066);L.add(p);return p})}
+  const u=L.userData;u.body.material.color.set(open?'#fff3d6':'#f3d9a4');u.piv.rotation.set(0,open?-.95:0,0);u.piv.position.y=.075+(open?.028:0);
+  u.pips.forEach((p,i)=>p.material.color.set(i<pieces?accent:'#d9c9a6'));L.visible=!e.solved}
+(function(){const base=setEntranceIcon;setEntranceIcon=function(e,text,bg,fg,sub){base.apply(this,arguments);if(!e||!e.dot||!e.dot.userData.icon)return;
+  if(text==='LOCK'||text==='OPEN'){const nums=((sub||'').match(/\d+/g)||[]).map(Number),pieces=text==='OPEN'?4:(nums[0]||0);e.dot.userData.icon.visible=false;lock3D(e,text==='OPEN',pieces,{white:'#8f8a80',blue:'#4f9fd0',orange:'#e8843a',yellow:'#e2b53a',pink:'#e58aa8'}[colorRole(e)]||fg)}
+  else if(e.dot.userData.lock3)e.dot.userData.lock3.visible=false};try{if(ENT.length)refreshProgressIcons()}catch(e){}})();
+const DOOR_COL={white:'#f4ecd8',blue:'#63b3c2',orange:'#e99d56',yellow:'#e9c46e',pink:'#e48c77',green:'#8bb86c'};
+function doorTint(){ENT.forEach(e=>{const m=e.dot&&e.dot.children[1],c=DOOR_COL[colorRole(e)];if(m&&c&&!e.dot.userData.tinted){m.material.color.set(c);e.dot.children[0].material.color.set('#8a7558');e.dot.children[0].material.metalness=.15;e.dot.children[0].material.roughness=.55;e.dot.userData.tinted=1}})}
+setInterval(()=>{try{if(ENT.length)doorTint()}catch(e){}},600);
+// first time in each colour: open the picture help with that room's goal
+function firstVisitHelp(){if(where!=='room'||!room||!room.ent||new URLSearchParams(location.search).get('room'))return;const c=room.g==='drawing'?'green':colorRole(room.ent),k='mc-intro-'+c;try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){return}
+  helpOpen();const b=document.querySelector('#howtoCard .hc>b');if(b){b.textContent='Your first '+c+' room';const cl=()=>{b.textContent='How to play'};document.getElementById('howtoClose').addEventListener('click',cl,{once:true})}}
+(function(){let last=null;setInterval(()=>{const cur=where==='room'&&room&&!busy?room:null;if(cur&&cur!==last){last=cur;setTimeout(firstVisitHelp,700)}if(where!=='room')last=null},400)})();
+// ---- Dev: a small password window before the dev page / shortcuts; shortcuts work on every host once unlocked ----
+const DEV={ok:false,hash:'u7n6pp'};try{DEV.ok=sessionStorage.getItem('mc-dev')==='1'}catch(e){}
+function devHash(s){let h=5381;for(const c of s.trim().toLowerCase())h=((h*33)^c.charCodeAt(0))>>>0;return h.toString(36)}
+function devAsk(){const o=document.getElementById('devAsk'),i=document.getElementById('devPass'),m=document.getElementById('devMsg');o.classList.add('on');i.value='';m.textContent='';setTimeout(()=>i.focus(),50)}
+function devTry(){const i=document.getElementById('devPass');if(devHash(i.value)===DEV.hash){DEV.ok=true;try{sessionStorage.setItem('mc-dev','1')}catch(e){}document.getElementById('devAsk').classList.remove('on');devMenu()}else{document.getElementById('devMsg').textContent='Wrong password';i.select()}}
+function devMenu(){const p=document.getElementById('devPop');p.classList.add('on');p.querySelector('[data-d=quick]').textContent='Room shortcuts: '+(document.body.classList.contains('devquick')?'on':'off')}
+document.getElementById('helpBtn').onclick=helpOpen;document.getElementById('sndX').onclick=()=>document.getElementById('sndPop').classList.remove('on');
+document.getElementById('devBtn').onclick=()=>{const p=document.getElementById('devPop');if(p.classList.contains('on')){p.classList.remove('on');return}DEV.ok?devMenu():devAsk()};
+document.getElementById('devGo').onclick=devTry;document.getElementById('devPass').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')devTry();if(e.key==='Escape')document.getElementById('devAsk').classList.remove('on')});document.getElementById('devCancel').onclick=()=>document.getElementById('devAsk').classList.remove('on');
+document.getElementById('devPop').addEventListener('click',e=>{const d=e.target.dataset.d;if(!d)return;if(d==='tool'){const a=document.getElementById('devlink');if(a)location.href=a.getAttribute('href')}else{document.body.classList.toggle('devquick');hud();devMenu()}});
+(function(){const q=document.getElementById('demoQuick');q.querySelectorAll('[data-entry]').forEach(b=>b.onclick=()=>{b.blur();devOpenEntry(b.dataset.entry)});q.querySelector('[data-action="solve"]').onclick=devSolveCurrent})();
+document.addEventListener('pointerdown',e=>{const p=document.getElementById('devPop');if(p.classList.contains('on')&&!e.target.closest('#devPop,#devBtn'))p.classList.remove('on')});document.getElementById('hpStay').onclick=homeClose;document.getElementById('hpKeep').onclick=homeClose;document.getElementById('hpLeave').onclick=homeToTitle;document.getElementById('homePop').addEventListener('pointerdown',e=>{if(e.target.id==='homePop')homeClose()});
 document.getElementById('hpBack').onclick=()=>{const w=homeWhere();homeClose();if(w==='room'){if(!busy)leaveRooms()}else if(w==='surface'){if(!busy)csShow()}else homeToTitle()};
 setInterval(()=>document.body.classList.toggle('started',!!started&&homeWhere()!=='title'&&homeWhere()!=='explorer'),400);
 // ================= SAVE · progress is kept between visits (solved rooms, keys, numbers) =================
@@ -3042,7 +3113,7 @@ function saveData(){const ent={};ENT.forEach(e=>{const s={};if(e.solved)s.s=1;if
     inv:inv.filter(x=>x.kind==='num').map(x=>({v:x.v,owner:x.owner})),orbs:[...NUMBER_ORBS.map(o=>o.reward),...orbRewardQueue].map(r=>({id:r.id,value:r.value})),rel:[...releasedMazeLevels],stage:where==='playroom'?(PR.won?'done':'playroom'):'cube'}}
 function saveGame(){if(!SAVE.on||SAVE.loading||devBypass||!started||!ENT.length||where==='house')return;try{const d=saveData();if(!Object.keys(d.ent).length&&d.stage==='cube'&&!d.inv.length)return;localStorage.setItem(SAVE.key,JSON.stringify(d))}catch(e){}}
 function savePeek(){try{const d=JSON.parse(localStorage.getItem(SAVE.key)||'null');return d&&d.v===1&&d.stage!=='done'?d:null}catch(e){return null}}
-function saveClear(){try{localStorage.removeItem(SAVE.key)}catch(e){}}
+function saveClear(){try{localStorage.removeItem(SAVE.key);['white','blue','orange','yellow','pink','green'].forEach(c=>localStorage.removeItem('mc-intro-'+c))}catch(e){}}
 function loadGame(d){SAVE.loading=true;try{
     whiteVisitCount=d.wv||0;orangeVisits=d.ov||0;Object.assign(ypVisits,d.yv||{});const f=d.f||{};tutDone=!!f.tutDone;visitedTut=!!f.visitedTut;blueTutorialDone=!!f.blueTutorialDone;
     NUMBER_ORBS.forEach(x=>x.g.parent&&x.g.parent.remove(x.g));NUMBER_ORBS=[];orbRewardQueue=[];usedOrbSlots.clear();releasedMazeLevels.clear();(d.rel||[1]).forEach(l=>releasedMazeLevels.add(l));
