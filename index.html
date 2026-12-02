@@ -1439,7 +1439,7 @@ function resetRoom(){if(where!=='room'||busy||room.done)return;if(room.kind==='A
 
 // ================= falling =================
 async function fade(to,dur=.35){const f=$('fade'),a=+f.style.opacity||0;await tween(dur,k=>f.style.opacity=a+(to-a)*k)}
-async function dropIn(){const entryPadRoom=room&&['blueAlign','waterReveal','sudoku6'].includes(room.kind)&&room.entryPad,to=entryPadRoom?room.entryPad.position.clone().setY(RY+.16):(room&&room.kind==='waterReveal'&&room.gridSize===6?waterCellPos(rr,rc):roomPos(rr,rc)),from=to.clone().setY(to.y+4);player.position.copy(from);await Promise.all([fade(0,.4),tween(.7,k=>player.position.lerpVectors(from,to,k*k))])}
+async function dropIn(){if(room&&room.kind==='yp'&&room.g==='puppet')player.rotation.set(0,Math.PI,0);const entryPadRoom=room&&['blueAlign','waterReveal','sudoku6'].includes(room.kind)&&room.entryPad,to=entryPadRoom?room.entryPad.position.clone().setY(RY+.16):(room&&room.kind==='yp'&&room.g==='puppet'?new THREE.Vector3(-.5,RY+.12,1.5*S-.22):room&&room.kind==='waterReveal'&&room.gridSize===6?waterCellPos(rr,rc):roomPos(rr,rc)),from=to.clone().setY(to.y+4);player.position.copy(from);await Promise.all([fade(0,.4),tween(.7,k=>player.position.lerpVectors(from,to,k*k))])}
 function enterRoomSpace(){az=-30;el=42;scene.attach(player);player.quaternion.identity();player.rotation.set(0,0,0);body.rotation.set(-Math.PI/2,0,0)}
 function setSharedPuzzleArrival(R){
   if(!R||!R.entryPad||!R.door)return;const forward=R.door.position.clone().sub(R.entryPad.position);forward.y=0;if(forward.lengthSq()<.001)return;forward.normalize();
@@ -2594,7 +2594,7 @@ function ypTap(obj){const R=room;if(R.g==='drawing'&&!busy){act();if(obj.userDat
   if(R.g==='latin'){if(!R.sel){R.sel=[r,c]}else{const[a,b]=R.sel;[R.state[a][b],R.state[r][c]]=[R.state[r][c],R.state[a][b]];R.sel=null}ypDraw();ypCheck();return}
   ypMove(r,c)}
 function ypTurn(a){const R=room;if(!R||R.g!=='shadow'||R.done||busy)return;act();R.vox=ypRot(R.vox,a);ypShadowMesh();tween(.25,k=>R.obj.scale.setScalar(1+Math.sin(k*Math.PI)*.12));ypDraw();ypCheck()}
-function ypReset(){const R=room;if(!R||R.kind!=='yp'||R.done||busy)return;act();if(R.timer)clearInterval(R.timer);const e=R.e,[a,b]=R.rc;clearRoom();room=R.g==='drawing'?buildGreenDoor(a,b,e):buildYP(a,b,e);room.ent=e;[rr,rc]=room.spawn;player.position.copy(roomPos(rr,rc));ypDraw();hud()}
+function ypReset(){const R=room;if(!R||R.kind!=='yp'||R.done||busy)return;act();if(R.timer)clearInterval(R.timer);const e=R.e,[a,b]=R.rc;clearRoom();room=R.g==='drawing'?buildGreenDoor(a,b,e):buildYP(a,b,e);room.ent=e;[rr,rc]=room.spawn;player.position.copy(roomPos(rr,rc));if(room.g==='puppet'){player.position.set(-.5,RY+.12,1.5*S-.22);player.rotation.set(0,Math.PI,0)}ypDraw();hud()}
 function ypDevSolve(){const R=room;if(!R||R.kind!=='yp'||R.done)return;ypWin('SOLVED (dev)')}
 
 // ---------- entering / leaving ----------
