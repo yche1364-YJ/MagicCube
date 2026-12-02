@@ -3331,6 +3331,11 @@ function solvedDress(e){const d=e.dot;if(!d||d.userData.dressed)return;const pla
   if(plate.material.map)plate.material.map.dispose();plate.material.map=retroStickerTex(c);plate.material.color.set('#ffffff');plate.material.opacity=1;plate.material.needsUpdate=true;plate.scale.setScalar(.8);plate.position.set(x,y,.079);plate.rotation.z=((ENT.indexOf(e)*37)%40-20)*Math.PI/180;
   const f=new THREE.Mesh(new THREE.PlaneGeometry(.2,.2),new THREE.MeshBasicMaterial({map:footTex(),transparent:true,depthWrite:false}));f.position.z=.091;f.renderOrder=3;d.add(f)}
 (function(){const ms=markSolved;markSolved=function(e){const r=ms.apply(this,arguments);try{solvedDress(e)}catch(err){}return r};setInterval(()=>{try{ENT.forEach(e=>{if(e.solved)solvedDress(e)})}catch(e){}},900)})();
+// ---- when a white room is finished, its numbers are used up: balls still on the cube and numbers still in the bag go away ----
+(function(){let seen=null;setInterval(()=>{try{if(!ENT.length||SAVE.loading)return;const done=ENT.filter(e=>e.role==='white'&&e.solved&&e.level);if(seen===null){seen=new Set(done);return}
+  done.forEach(e=>{if(seen.has(e))return;seen.add(e);const L=e.level,def=WHITE_LEVELS[L-1];if(!def)return;
+    NUMBER_ORBS.filter(o=>String(o.reward.id).startsWith('maze-'+L+'-')).forEach(o=>{if(o.g.parent)o.g.parent.remove(o.g)});NUMBER_ORBS=NUMBER_ORBS.filter(o=>!String(o.reward.id).startsWith('maze-'+L+'-'));
+    def.controlled.forEach(x=>{let i=inv.findIndex(it=>it.kind==='num'&&it.v===x.value&&String(it.owner||'').startsWith('maze-'+L+'-'));if(i<0)i=inv.findIndex(it=>it.kind==='num'&&it.v===x.value);if(i>=0)inv.splice(i,1)});hud();try{saveGame()}catch(err){}})}catch(e){}},400)})();
 // ---- on the cube the whole view sits a little higher, clear of the bottom button ----
 (function(){let key='';setInterval(()=>{try{const up=where==='surface'&&started?Math.round(innerHeight*.065):0,k=up+'|'+innerWidth+'|'+innerHeight;if(k===key)return;key=k;if(up)cam.setViewOffset(innerWidth,innerHeight,0,up,innerWidth,innerHeight);else cam.clearViewOffset();cam.updateProjectionMatrix()}catch(e){}},200)})();
 // ---- reference info (charts, number pictures) as a see-through panel in the room colour, instead of boards on the walls ----
