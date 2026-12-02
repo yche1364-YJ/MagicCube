@@ -1068,9 +1068,9 @@ async function walk(path){for(const st of path){const a=frame(on),b=frame(st);co
       else{player.position.lerpVectors(p0,p1,k);player.position.add(a.N.clone().multiplyScalar(Math.sin(k*Math.PI)*.1))}player.quaternion.slerpQuaternions(q0,q1,k)});
     standOn(st);const orb=NUMBER_ORBS.find(x=>x.st===st);if(orb)collectNumberOrb(orb);if(wrap)faceCamTo(b.N)}}
 async function goInside(st){if(busy||turning)return;if(st!==on){await walkTo(st);if(on!==st)return}if(entAt(on)&&!busy)enterRoom()}
-async function walkTo(st){if(st===on)return;arrived=false;const path=bfs(s=>s===st);act();if(!path){toast(coarse?'No path there yet\nTap tiles or swipe the cube to join the paths':'No path there yet\nClick tiles or drag the cube to join the paths');return}
+async function walkTo(st){if(st===on)return;arrived=false;const path=bfs(s=>s===st);act();if(!path){toast(coarse?'No path there yet\nHold a tile to turn it, or swipe the cube':'No path there yet\nRight-click a tile to turn it, or drag the cube');return}
   busy=true;await walk(path);if(on.black)await fallInto(on);else{busy=false;arrivedSurface()}hud()}
-function arrivedSurface(){arrived=true;const orb=NUMBER_ORBS.find(x=>x.st===on);if(orb){collectNumberOrb(orb)}else if(entAt(on)){toast((on===goal?'You found it!\n':'A room entrance\n')+(coarse?'Tap Go inside':'Press Enter or click it to go inside'))}hud()}
+function arrivedSurface(){arrived=true;const orb=NUMBER_ORBS.find(x=>x.st===on);if(orb){collectNumberOrb(orb)}else if(entAt(on)){toast((on===goal?'You found it!\n':'A room entrance\n')+(coarse?'Tap it again to go inside':'Click it again or press Enter to go inside'))}hud()}
 // arrow keys: pick the tile direction that best matches the screen direction
 const camDir=k=>{const r=V(1,0,0).applyQuaternion(cam.quaternion),u=V(0,1,0).applyQuaternion(cam.quaternion);return k==='up'?u:k==='down'?u.negate():k==='right'?r:r.negate()};
 async function keyStep(k){if(busy||turning)return;act();if(where==='playroom'){if(P3.g)p3Key(k);return}const want=camDir(k);
@@ -2276,8 +2276,8 @@ ren.domElement.addEventListener('pointerdown',e=>{ren.domElement.setPointerCaptu
   if(e.pointerType==='touch'){touchPts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(touchPts.size===2){const[a,b]=[...touchPts.values()];pinch0={d:Math.hypot(a.x-b.x,a.y-b.y),z:viewZoom};if(drag){clearTimeout(drag.timer);drag.turned=drag.moved=true}return}}
   const h=where==='surface'?pick(e,stickerMeshes()):null;
   drag={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,button:e.button,moved:false,held:false,turned:false,st:h?h.object.userData.st:null,pt:h?h.point.clone():null,touch:e.pointerType==='touch'};
-  // phone: hold a tile to rotate its path
-  
+  // phone: hold a tile to turn its path (tap = walk there)
+  if(drag.touch&&drag.st&&where==='surface'&&!painting){const d=drag;d.timer=setTimeout(()=>{if(drag!==d||d.moved||d.turned||busy||turning||touchPts.size>1)return;d.held=true;if(navigator.vibrate)navigator.vibrate(12);spinTile(d.st).then(()=>hud())},320)}
   });
 ren.domElement.addEventListener('pointermove',e=>{
   if(e.pointerType==='touch'&&touchPts.has(e.pointerId)){touchPts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(touchPts.size===2&&pinch0){const[a,b]=[...touchPts.values()];if(where==='surface'||where==='house')viewZoom=Math.max(.52*(where==='house'?.6:1),Math.min(1.65,pinch0.z*pinch0.d/Math.max(20,Math.hypot(a.x-b.x,a.y-b.y))));return}}
@@ -2286,8 +2286,7 @@ ren.domElement.addEventListener('pointermove',e=>{
   if(d.moved&&!d.turned&&((where==='surface'&&(d.button===1||!d.st))||where!=='surface')){if(where==='room'&&room&&room.kind==='blueAlign'&&room.phase==='puzzle'&&!room.firstPerson){room.firstPerson=true;az=14;el=0}az-=(e.clientX-d.lx)*.35;const lo=where==='room'&&room&&room.kind==='blueAlign'&&room.phase==='puzzle'?-65:-80,hi=where==='room'&&room&&room.kind==='blueAlign'&&room.phase==='puzzle'?65:80;el=Math.max(lo,Math.min(hi,el+(e.clientY-d.ly)*.3))}d.lx=e.clientX;d.ly=e.clientY});
 const touchEnd=e=>{touchPts.delete(e.pointerId);if(touchPts.size<2)pinch0=null};ren.domElement.addEventListener('pointercancel',e=>{touchEnd(e);if(drag)clearTimeout(drag.timer);drag=null});
 ren.domElement.addEventListener('pointerup',e=>{touchEnd(e);const d=drag;drag=null;if(!d)return;clearTimeout(d.timer);if(where==='house'){if(!d.moved)houseClick(e);return}if(where==='playroom'){if(!d.moved&&P3.g)p3Click(e);return}if(d.moved&&where==='room'&&room&&room.kind==='blueAlign')checkBlueAlignment();if(d.moved||d.held||busy||turning)return;
-  if(where==='surface'&&d.st){if(d.button===2)spinTile(d.st);else if(d.button===0){if(painting)paintTile(d.st);else{const ctr=d.st.base.getWorldPosition(new THREE.Vector3()),near=d.pt&&d.pt.distanceTo(ctr)<.24,dest=entAt(d.st)||NUMBER_ORBS.some(o=>o.st===d.st);
-      if(near&&dest)goInside(d.st);else spinTile(d.st)}}}
+  if(where==='surface'&&d.st){if(d.button===2)spinTile(d.st);else if(d.button===0){if(painting)paintTile(d.st);else{if(d.st===on){if(entAt(on))goInside(on);else toast(coarse?'Hold a tile to turn its path':'Right-click a tile to turn its path')}else walkTo(d.st)}}}
   else if(where==='room'){
     if(room.kind==='sudoku6'&&room.phase==='puzzle'){const h=pick(e,[...room.cells,...room.bankWall,room.helpBack,room.helpSign]);if(h){const d=h.object.userData;d.sudokuHelp?sudokuRoomHelp():d.bankValue?wallNumberClick(d.bankValue):selectSudokuCell(d.r,d.c)}}
     else if(room.kind==='sudoku6'&&room.phase==='floor'){const h=pick(e,room.cells);if(h){const d=h.object.userData;walkSudokuFloor(d.r,d.c)}}
@@ -2345,8 +2344,8 @@ function legacyKeyCards(iv){const keySvg=p=>`<svg viewBox="0 0 110 60" aria-hidd
   const greenParts=KEY_COLORS.map(c=>KEY_PROGRESS[c].green),greenCount=greenParts.filter(Boolean).length,green=document.createElement('div');green.className='keycard green';green.innerHTML=`<svg viewBox="0 0 110 60" aria-hidden="true"><path class="keypiece ${greenParts[0]?'on':''}" d="M8 30a20 20 0 0 1 20-20v14a6 6 0 0 0-6 6z"/><path class="keypiece ${greenParts[1]?'on':''}" d="M22 30a6 6 0 0 0 6 6v14A20 20 0 0 1 8 30z"/><path class="keypiece ${greenParts[2]?'on':''}" d="M28 24h24v12H28z"/><path class="keypiece ${greenParts[3]?'on':''}" d="M52 24h24v12H52z"/><path class="keypiece ${greenParts[4]?'on':''}" d="M76 24h25v12H90v12H78V36h-2z"/></svg><div class="keyname">GREEN KEY<span class="keycount">${greenCount} / 5 pieces</span></div>`;iv.appendChild(green)}
 let keyOpen=false;
 function hud(){document.body.classList.toggle('inside-game',where==='room'||where==='house');document.body.classList.toggle('on-surface',where==='surface');let help='',stat='';const bb='style="display:inline;font-size:inherit"';const gl=(goal&&where==='surface'?'<br><span style="color:#b9561f">★ Walk to the glowing tile.</span>':'')+(painting?'<br><span style="color:#b9561f">✏️ Tap a tile to draw a crossroad.</span>':'');
-  if(where==='surface'){help=coarse?`<b style="color:#4f8a3a">EXPLORE THE CUBE</b><i><b ${bb}>Tap</b> a tile to turn its path · <b ${bb}>swipe</b> the cube to turn a row.<br><b ${bb}>Tap a door</b> to walk in · drag empty space to look · pinch to zoom.</i>`
-      :`<b style="color:#4f8a3a">EXPLORE THE CUBE</b><i><b ${bb}>Click</b> a tile to turn its path · <b ${bb}>drag</b> the cube to turn a row.<br><b ${bb}>Click a door</b> to walk in (or WASD) · drag empty space to look · wheel zooms.</i>`;
+  if(where==='surface'){help=coarse?`<b style="color:#4f8a3a">EXPLORE THE CUBE</b><i><b ${bb}>Tap</b> a tile to walk there · <b ${bb}>hold</b> a tile to turn its path.<br><b ${bb}>Swipe</b> the cube to turn a row · drag empty space to look · pinch to zoom.</i>`
+      :`<b style="color:#4f8a3a">EXPLORE THE CUBE</b><i><b ${bb}>Left-click</b> a tile to walk there (or WASD) · <b ${bb}>right-click</b> a tile to turn its path.<br><b ${bb}>Drag</b> the cube to turn a row · drag empty space to look · wheel zooms.</i>`;
     stat=`FACES <span style="color:#3d8fa1">${facesDone} / 6</span>`}
   else if(where==='room'){const c=entry.a,e=room.ent,nm=`<b style="color:#b9561f">${NAMES[e.type].toUpperCase()} · ${layerName(c)} ${typeOf(c).toUpperCase()}</b>`;
     const blueTip=room.phase==='traversal'?'Cross only the glowing number pieces and reach the door.':room.phase==='complete'?'Door reached. This entrance is complete.':room.kind==='waterReveal'?`Form ${room.targetValue} using exactly +3 and −4 shells. Current: +${room.added}/3, −${room.removed}/4.`:'Find the number among the twinkling stars and hold the view steady.';
@@ -2393,8 +2392,8 @@ function toast(s,duration=2000){if(!s)return;const el=$('toast');el.innerHTML=s.
 (function(){const mb=document.getElementById('menuBtn'),mp=document.getElementById('menuPanel'),hc=document.getElementById('howtoCard');
   mb.onclick=e=>{e.stopPropagation();mp.classList.toggle('open')};addEventListener('pointerdown',e=>{if(!mp.contains(e.target)&&!mb.contains(e.target))mp.classList.remove('open')});
   const howto=()=>{const touch=matchMedia('(pointer:coarse)').matches;document.getElementById('howtoBody').innerHTML=(touch?
-    '<p><b>Tap</b> a tile to turn its path.</p><p><b>Swipe</b> the cube to turn a row and join the paths.</p><p><b>Tap a door</b> (the ring in the middle of a tile) to walk there and go in.</p><p><b>Drag</b> empty space to look around, <b>pinch</b> to zoom.</p>':
-    '<p><b>Click</b> a tile to turn its path.</p><p><b>Drag</b> the cube to turn a row and join the paths.</p><p><b>Click a door</b> (the ring in the middle of a tile) to walk there and go in. WASD also walks.</p><p><b>Drag</b> empty space to look around, <b>scroll</b> to zoom.</p>')+
+    '<p><b>Tap</b> a tile to walk there.</p><p><b>Hold</b> a tile to turn its path.</p><p><b>Swipe</b> the cube to turn a row and join the paths.</p><p>Standing on a door? <b>Tap it again</b> to go in.</p><p><b>Drag</b> empty space to look around, <b>pinch</b> to zoom.</p>':
+    '<p><b>Left-click</b> a tile to walk there. WASD also walks.</p><p><b>Right-click</b> a tile to turn its path.</p><p><b>Drag</b> the cube to turn a row and join the paths.</p><p>Standing on a door? <b>Click it again</b> or press Enter to go in.</p><p><b>Drag</b> empty space to look around, <b>scroll</b> to zoom.</p>')+
     '<p>Every room you solve fills a tile of the big key. Fill all five colours, then find the green door.</p>';hc.classList.add('open')};
   document.getElementById('howtoClose').onclick=()=>hc.classList.remove('open');
   mp.addEventListener('click',e=>{const m=e.target.dataset.m;if(!m)return;mp.classList.remove('open');
