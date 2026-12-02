@@ -38,6 +38,45 @@
   #bar{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 8px 12px;background:rgba(0,0,0,.35)}
   .b{border:0;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;font-size:13px;font-weight:700;height:40px;padding:0 11px;cursor:pointer}
   .b.on{background:#e5484d}.b:active{background:rgba(255,255,255,.3)}
+
+  /* ===== tabs + 27 Puzzles ===== */
+  #tabs{display:flex;gap:4px;background:rgba(255,255,255,.08);border-radius:999px;padding:3px;margin-left:6px}
+  #tabs button{border:0;border-radius:999px;background:transparent;color:#cfcce6;font:700 12.5px -apple-system,'Segoe UI',sans-serif;padding:6px 12px;cursor:pointer;white-space:nowrap}
+  #tabs button.on{background:#ffd166;color:#1a1530}
+  #puzzles{display:none;flex:1;overflow:auto;padding:12px 14px 40px;-webkit-overflow-scrolling:touch}
+  body.tab-puzzles #main,body.tab-puzzles #bar{display:none}body.tab-puzzles #puzzles{display:block}body.tab-puzzles{overflow:auto}
+  #puzzles h3{margin:18px 0 8px;font:800 12px ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#ffd166}
+  #puzzles .lead{color:#cfcce6;font-size:13px;line-height:1.5;margin:0 0 6px;max-width:900px}
+  .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;margin:6px 0 4px}
+  .flow span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 10px}.flow i{color:#8a86a8;font-style:normal}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:#aab;margin:8px 0}
+  .legend b{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+  .layers{display:flex;flex-wrap:wrap;gap:14px}
+  .layer{flex:1 1 280px;max-width:420px}.layer .lt{font:800 11px ui-monospace,Menlo,monospace;color:#9a9cc0;letter-spacing:.08em;margin-bottom:5px}
+  .layer .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .pz{position:relative;border-radius:12px;padding:7px 8px 8px;min-height:92px;background:#1a1733;border:2px solid rgba(255,255,255,.1);cursor:pointer;display:flex;flex-direction:column;gap:3px;transition:transform .12s,border-color .12s}
+  .pz:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.35)}.pz.sel{border-color:#ffd166;box-shadow:0 0 0 2px #ffd16655}
+  .pz .ty{font:800 9.5px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#8a86a8;display:flex;justify-content:space-between}
+  .pz .faces{display:flex;gap:3px}.pz .faces i{width:10px;height:10px;border-radius:3px;border:1px solid #0006}
+  .pz .room{font-weight:800;font-size:13px;line-height:1.2}.pz .role{font-size:11px;color:#cfcce6;line-height:1.3;margin-top:auto}
+  .pz .badge{display:inline-block;padding:1px 6px;border-radius:6px;font:800 10px ui-monospace,monospace;color:#1a1530;margin-right:4px}
+  .pz.core{background:repeating-linear-gradient(45deg,#2a2350,#2a2350 8px,#231d44 8px,#231d44 16px)}
+  .cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+  .col{background:#15132b;border:1px solid rgba(255,255,255,.1);border-radius:14px;overflow:hidden}.col.sel{border-color:#ffd166;box-shadow:0 0 0 2px #ffd16655}
+  .col .ch{padding:8px 11px;font:800 13px -apple-system,'Segoe UI',sans-serif;color:#1a1530;display:flex;justify-content:space-between;align-items:center}
+  .col .ch small{font:700 10.5px ui-monospace,monospace;opacity:.75}
+  .lv{padding:8px 11px;border-top:1px solid rgba(255,255,255,.07);font-size:12px;line-height:1.4}
+  .lv .n{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:800;font-size:12.5px;color:#fff}
+  .lv .n em{font:800 10px ui-monospace,monospace;font-style:normal;color:#8a86a8;margin-right:5px}
+  .lv .r{color:#aeb0cc;margin-top:2px}.lv .w{font:700 10.5px ui-monospace,monospace;color:#ffd166;margin-top:3px}
+  .lv a{flex:0 0 auto;color:#1a1530;background:#ffd166;border-radius:999px;padding:2px 9px;font:800 11px -apple-system,sans-serif;text-decoration:none}
+  .lv.centre{background:rgba(255,209,102,.06)}
+  @media (max-width:560px){#head .t small,#save{display:none}#tabs button{padding:6px 9px}}
+  .housebox{position:relative;height:min(78vh,820px);min-height:420px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.14);margin-top:8px}
+  #houseframe{width:100%;height:100%;border:0;display:block;background:#efe8d8}
+  .hopen{position:absolute;background:#ffd166;color:#1a1530;border-radius:999px;padding:6px 12px;font:800 12px -apple-system,sans-serif;text-decoration:none;left:12px;top:12px;right:auto;bottom:auto}
+  details.lvl{margin-top:18px}details.lvl summary{cursor:pointer;font:800 12px ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#ffd166;margin-bottom:10px}
+  #pzfoot{color:#8a86a8;font-size:11.5px;margin-top:16px}
   #toast{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);background:rgba(10,12,20,.88);padding:8px 16px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
 </style>
 </head>
@@ -45,20 +84,21 @@
 <div id="gate"><form id="gateform" autocomplete="off">
   <h2>DEV TOOL</h2><p>Still in development — team only.<br>Enter the password to continue.</p>
   <input id="gatepw" type="password" placeholder="Password" aria-label="Password">
-  <button type="submit">Enter</button><div class="err" id="gateerr"></div><a href="../">← Back to demo</a>
+  <button type="submit">Enter</button><div class="err" id="gateerr"></div><a href="../" onclick="if(history.length>1&&document.referrer){history.back();return false}">← Back</a>
 </form></div>
 <script>
 // Simple dev-only lock. Not real security (static site): it only keeps casual visitors out.
 (function(){const H='5586650db7c3c0ca970106e3ca3f4e68b378d7acb25c2c5507f6e091088e8958',K='mc-dev-ok';
   const g=document.getElementById('gate'),open=()=>{g.remove();document.body.classList.remove('locked');dispatchEvent(new Event('resize'))};
-  document.body.classList.add('locked');try{if(sessionStorage.getItem(K)===H){open();return}}catch(e){}
+  document.body.classList.add('locked');try{if(sessionStorage.getItem(K)===H||sessionStorage.getItem('mc-dev')==='1'){open();return}}catch(e){}
   async function hash(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
   document.getElementById('gateform').onsubmit=async e=>{e.preventDefault();const v=document.getElementById('gatepw').value.trim();
-    if(await hash(v)===H){try{sessionStorage.setItem(K,H)}catch(e){}open()}else{document.getElementById('gateerr').textContent='Wrong password';document.getElementById('gatepw').select()}};
+    const hv=await hash(v.toLowerCase());if(hv===H||hv==='6984c04bfb352995010db2205702daf796c9c34a458c107446bb8ee270c50011'||await hash(v)===H){try{sessionStorage.setItem(K,H)}catch(e){}open()}else{document.getElementById('gateerr').textContent='Wrong password';document.getElementById('gatepw').select()}};
   document.getElementById('gatepw').focus()})();
 </script>
 <div id="app">
-  <div id="head"><a href="../">← Demo</a><span class="t">DEV TOOL<small>for level design and path tool creative</small></span><span id="save">loading…</span></div>
+  <div id="head"><a href="../" onclick="if(history.length>1&&document.referrer){history.back();return false}">← Back</a><span class="t">DEV TOOL<small>for level design and path tool creative</small></span><div id="tabs"><button data-tab="path" class="on">Path tool</button><button data-tab="puzzles">27 Puzzles</button></div><span id="save">loading…</span></div>
+  <div id="puzzles"></div>
   <div id="main">
     <div id="netbox"><div id="netwrap"><canvas id="net"></canvas>
       <div class="pc" id="pc1"><h4>Pieces by colours</h4><table>
@@ -204,6 +244,59 @@ try{const s=localStorage.getItem('cube-net');if(s)strokes=JSON.parse(s)||[]}catc
 layout();sizeAll();
 (function loop(){requestAnimationFrame(loop);if(dirty){dirty=false;stickers.forEach(paintSticker)}ren.render(scene,cam)})();
 addEventListener('resize',sizeAll);
+</script>
+<script>
+// ===== 27 Puzzles tab — data is generated from the game by scripts/build-puzzle-map.js =====
+const PUZ=/*PUZZLE_DATA_START*/{"generated":"2026-12-02","entrances":[{"key":"D-1,-1","face":"D","color":"yellow","pos":[-1,-1,-1],"center":false},{"key":"L0,-1","face":"L","color":"orange","pos":[-1,-1,0],"center":false},{"key":"L1,-1","face":"L","color":"orange","pos":[-1,-1,1],"center":false},{"key":"B1,0","face":"B","color":"blue","pos":[-1,0,-1],"center":false},{"key":"L0,0","face":"L","color":"orange","pos":[-1,0,0],"center":true},{"key":"L1,0","face":"L","color":"orange","pos":[-1,0,1],"center":false},{"key":"B1,1","face":"B","color":"blue","pos":[-1,1,-1],"center":false},{"key":"U-1,0","face":"U","color":"white","pos":[-1,1,0],"center":false},{"key":"L1,1","face":"L","color":"orange","pos":[-1,1,1],"center":false},{"key":"D0,-1","face":"D","color":"yellow","pos":[0,-1,-1],"center":false},{"key":"D0,0","face":"D","color":"yellow","pos":[0,-1,0],"center":true},{"key":"D0,1","face":"D","color":"yellow","pos":[0,-1,1],"center":false},{"key":"B0,0","face":"B","color":"blue","pos":[0,0,-1],"center":true},{"key":"F0,0","face":"F","color":"green","pos":[0,0,1],"center":true},{"key":"B0,1","face":"B","color":"blue","pos":[0,1,-1],"center":false},{"key":"U0,0","face":"U","color":"white","pos":[0,1,0],"center":true},{"key":"U0,-1","face":"U","color":"white","pos":[0,1,1],"center":false},{"key":"B-1,-1","face":"B","color":"blue","pos":[1,-1,-1],"center":false},{"key":"R0,-1","face":"R","color":"pink","pos":[1,-1,0],"center":false},{"key":"D1,1","face":"D","color":"yellow","pos":[1,-1,1],"center":false},{"key":"R1,0","face":"R","color":"pink","pos":[1,0,-1],"center":false},{"key":"R0,0","face":"R","color":"pink","pos":[1,0,0],"center":true},{"key":"R-1,0","face":"R","color":"pink","pos":[1,0,1],"center":false},{"key":"U1,1","face":"U","color":"white","pos":[1,1,-1],"center":false},{"key":"R0,1","face":"R","color":"pink","pos":[1,1,0],"center":false},{"key":"U1,-1","face":"U","color":"white","pos":[1,1,1],"center":false}],"levels":{"white":[{"name":"Sudoku 1","rule":"6×6 Sudoku, then cross the floor in groups of 2 that total 7. 1 locked number (from maze)."},{"name":"Sudoku 2","rule":"6×6 Sudoku, then cross the floor in groups of 2 that total 7. 2 locked numbers (from maze + blue)."},{"name":"Sudoku 3","rule":"6×6 Sudoku, then cross the floor in groups of 2 that total 7. 3 locked numbers (from maze + blue)."},{"name":"Sudoku 4","rule":"6×6 Sudoku, then cross the floor in groups of 3 that total 11. 3 locked numbers (from maze + blue)."},{"name":"Sudoku 5","rule":"6×6 Sudoku, then cross the floor in groups of 3 that total 11. 5 locked numbers (from maze + blue + blue-center)."}],"blue":[{"name":"Sky 2","rule":"Move until the stars line up into the number 2, then cross the glowing pieces to the door. Gives number 2."},{"name":"Water 5","rule":"Form the number 5 with exactly +3 / −4 shells, then cross to the door. Gives number 5."},{"name":"Sky 6","rule":"Move until the stars line up into the number 6, then cross the glowing pieces to the door. Gives number 6."},{"name":"Water 3","rule":"Form the number 3 with exactly +3 / −4 shells, then cross to the door. Gives number 3."},{"name":"Deep Blue","rule":"Two numbers (4 and 6) hidden in one sky: find both, then cross to the door."}],"orange":[{"name":"Turn from Above","rule":"Reflect · Light enters from the back. Some mirrors already face the right way. (3 mirrors, 1 receiver)"},{"name":"Find the Missing Corner","rule":"Move + Reflect · Find a new position for the mirror on the blue base. (3 mirrors, 1 receiver)"},{"name":"Build a Solar Circuit","rule":"Move + Reflect · Reposition two mirrors and light both receivers at once. (4 mirrors, 2 receivers)"},{"name":"Shifting Reflections","rule":"Move + Reflect · Find the blue mirror’s position and complete four reflections. (4 mirrors, 1 receiver)"},{"name":"Traffic Jam","rule":"The destination is right. The order may be wrong. (4 mirrors, 2 receivers)"}],"yellow":[{"name":"Hide the teddy","rule":"Through RED glasses every colour is either LIGHT or DARK. Teddy is red, so he looks light. Put him on a tile that also looks light."},{"name":"Blue teddy","rule":"This teddy is BLUE. Through red glasses blue looks dark. Find a tile that looks dark too."},{"name":"Two robots","rule":"RED glasses and BLUE glasses. Check both charts: Teddy needs a tile that matches him in each."},{"name":"New glasses","rule":"The robot changes glasses after each look: RED, then GREEN. Read the new chart and move Teddy in between."},{"name":"Hide everything","rule":"Two robots, RED and GREEN glasses, two toys. Each toy needs a tile that matches it in both charts."}],"pink":[{"name":"Shadow lamp","rule":"Walk onto a thing to pick it up, then onto the stand in front of the lamp. Which one fits the dotted line?"},{"name":"Moonrise","rule":"The shape is right but it is in the wrong place. Slide the lamp up or down and watch the shadow move."},{"name":"Look-alikes","rule":"A book, a tin can and a block all make four-sided shadows. Compare each one with the dotted line, then move the lamp."},{"name":"Small tent","rule":"Two stands. Close to the lamp the shadow is big; close to the wall it is small."},{"name":"Lollipop","rule":"Two things can stand on the stand, one on top of the other. Build the shape, then move the lamp."}]}}/*PUZZLE_DATA_END*/;
+(function(){
+  const COL={white:'#e2dbc9',blue:'#63b3c2',orange:'#e99d56',yellow:'#e9c46e',pink:'#e48c77',green:'#8bb86c'};
+  const FACE_COL={U:'white',D:'yellow',F:'green',B:'blue',R:'pink',L:'orange'};
+  const NAME={white:'White',blue:'Blue',orange:'Orange',yellow:'Yellow',pink:'Pink',green:'Green'};
+  const KIND={white:'Sudoku + number floor',blue:'Sky / water numbers',orange:'Solar mirrors',yellow:'Colour puzzles',pink:'Shape puzzles',green:'Gate to the core'};
+  const el=document.getElementById('puzzles');
+  // every cubie: which home faces it shows
+  const facesOf=([x,y,z])=>[y===1&&'U',y===-1&&'D',z===1&&'F',z===-1&&'B',x===1&&'R',x===-1&&'L'].filter(Boolean);
+  const typeOf=p=>{const n=p.filter(v=>v!==0).length;return n===3?'Corner':n===2?'Edge':n===1?'Centre':'Core'};
+  const entAt=p=>PUZ.entrances.find(e=>e.pos.join()===p.join());
+  const role=e=>!e?{t:'★ The core',d:'Final room. Opens with the green key.'}:e.color==='green'?{t:'🚪 Gate to the core',d:'Needs the GREEN key (5/5).'}
+    :e.center?{t:`🔒 ${NAME[e.color]} centre · level 5`,d:`Needs the ${e.color} key (4/4). Gives 1 green piece.`}
+    :{t:`🔑 ${NAME[e.color]} key piece`,d:'Level 1–4, in the order you visit.'};
+  const card=p=>{const e=entAt(p),ty=typeOf(p),r=role(e),c=e?e.color:null;
+    const faces=facesOf(p).map(f=>`<i style="background:${COL[FACE_COL[f]]}" title="${NAME[FACE_COL[f]]} face"></i>`).join('');
+    return `<div class="pz${e?'':' core'}" data-col="${c||'core'}" style="${c?`background:linear-gradient(160deg,${COL[c]}33,#1a1733 60%)`:''}">
+      <div class="ty"><span>${ty.toUpperCase()}</span><span class="faces">${faces}</span></div>
+      <div class="room">${e?`<span class="badge" style="background:${COL[c]}">${NAME[c]}</span>`:''}${e?KIND[c]:'Core'}</div>
+      <div class="role"><b>${r.t}</b><br>${r.d}</div></div>`};
+  // layers seen from above: columns x = -1..1 (left→right), rows z = -1..1 (back→front)
+  const layer=(y,label)=>{let h=`<div class="layer"><div class="lt">${label}</div><div class="grid">`;
+    for(let z=-1;z<=1;z++)for(let x=-1;x<=1;x++)h+=card([x,y,z]);return h+'</div></div>'};
+  const play=(c,n)=>`<a href="../?room=${c}-${n}" target="_blank" title="Open this room in the game">Play ▶</a>`;
+  const colCard=c=>{if(c==='green')return `<div class="col" data-col="green"><div class="ch" style="background:${COL.green}">Green <small>1 PIECE · CENTRE</small></div>
+      <div class="lv centre"><div class="n"><span><em>GATE</em>The last door</span><a href="../?room=green-5" target="_blank" title="Open this room in the game">Play ▶</a></div><div class="r">The last door. Sealed until all five colours of the big key are done. The key opens it, you walk into the core, light blooms and you are back in the playroom for the last puzzle.</div><div class="w">NEEDS: GREEN KEY 5/5</div></div><div class="lv centre"><div class="n"><span><em>END</em>The playroom</span><a href="../?room=playroom" target="_blank">Play ▶</a></div><div class="r">One sunbeam, five things: clock, window film, toy, mirror, stars. Put the cube where the right shadow lands on the only mark still showing. The cube turns out to be a kaleidoscope.</div><div class="w">AFTER THE CORE</div></div></div>`;
+    const L=PUZ.levels[c]||[];return `<div class="col" data-col="${c}"><div class="ch" style="background:${COL[c]}">${NAME[c]} <small>${KIND[c].toUpperCase()}</small></div>`+
+      L.map((l,i)=>`<div class="lv${i===4?' centre':''}"><div class="n"><span><em>L${i+1}</em>${l.name}</span>${play(c,i+1)}</div><div class="r">${l.rule}</div><div class="w">${i<4?`OUTER ROOM · ${i+1}${['st','nd','rd','th'][i]} VISIT · GIVES ${c.toUpperCase()} KEY PIECE`:`CENTRE · NEEDS ${c.toUpperCase()} KEY 4/4 · GIVES GREEN PIECE`}</div></div>`).join('')+'</div>'};
+  const count=c=>PUZ.entrances.filter(e=>e.color===c).length;
+  el.innerHTML=`
+    <h3>THE 27 PIECES</h3>
+    <p class="lead">The cube is split into its 27 small pieces. The 26 outer pieces each hold one room; the hidden 27th is the core.</p>
+    <div class="flow"><span>20 corners + edges</span><i>→</i><span>4 per colour = key pieces</span><i>→</i><span>colour key 4/4 opens its centre</span><i>→</i><span>5 centres give 5 green pieces</span><i>→</i><span>green gate</span><i>→</i><span>★ core</span></div>
+    <div class="housebox"><iframe id="houseframe" data-src="../index.html?house=1" title="All 27 rooms"></iframe><a class="hopen" href="../index.html?house=1" target="_blank">Open full screen ↗</a></div>
+    <details class="lvl"><summary>LEVEL LIST (text reference)</summary>
+    <p class="lead">Outer rooms are not tied to a position: the 1st one you enter is level 1, the 2nd is level 2, and so on. The centre is always level 5. “Play ▶” opens that exact room.</p>
+    <div class="cols">${['white','blue','orange','yellow','pink','green'].map(colCard).join('')}</div>
+    </details>
+    <div id="pzfoot">Generated ${PUZ.generated} from the game files · run <code>node scripts/build-puzzle-map.js</code> after changing levels or entrances.</div>`;
+  // click a piece → highlight its colour's level list
+  el.addEventListener('click',ev=>{const p=ev.target.closest('.pz');if(!p)return;const c=p.dataset.col;
+    el.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));p.classList.add('sel');
+    const col=el.querySelector(`.col[data-col="${c}"]`);if(col){col.classList.add('sel');col.scrollIntoView({behavior:'smooth',block:'nearest'})}});
+  // tabs
+  const tabs=document.getElementById('tabs');
+  const show=t=>{tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));document.body.classList.toggle('tab-puzzles',t==='puzzles');if(t==='puzzles'){const f=document.getElementById('houseframe');if(f&&!f.src)f.src=f.dataset.src}
+    try{sessionStorage.setItem('mc-dev-tab',t)}catch(e){}if(t==='path')dispatchEvent(new Event('resize'))};
+  tabs.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)show(b.dataset.tab)});
+  let t0='path';try{t0=sessionStorage.getItem('mc-dev-tab')||'path'}catch(e){}if(location.hash==='#puzzles')t0='puzzles';show(t0);
+})();
 </script>
 </body>
 </html>

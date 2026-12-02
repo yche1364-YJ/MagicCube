@@ -1,6 +1,6 @@
 # Magic Cube — White + Blue + Orange
 
-> 🚧 **Work in progress.** Rough prototype for team discussion — rules, rooms and ending are all still open.
+> A puzzle game by **Team 23D**: Christopher Roth, Koki Kamijima, Ying-Ju Chen.
 
 | | Link |
 |---|---|
@@ -143,3 +143,32 @@ No build step — open `index.html` in a browser, or use GitHub Pages.
 ### Turn on GitHub Pages (one time)
 
 Settings → Pages → Source: **Deploy from a branch** → Branch: `main` / `(root)` → Save.
+
+---
+
+## How to play
+
+See [PLAY.md](PLAY.md) for the full walkthrough of the rules, the key, the rooms and the ending.
+
+## Team
+
+**Team 23D**: Christopher Roth, Koki Kamijima, Ying-Ju Chen.
+
+The game concept, the story, the puzzle designs and the art direction are the team's own.
+
+## Tools
+
+We used AI coding assistants (OpenAI Codex and Anthropic Claude) to help write and integrate the code. The playroom illustration was made with ChatGPT from the team's direction. The ideas and design decisions are ours.
+
+## Music and sound
+
+| Track | Used for | Source and licence |
+|---|---|---|
+| Chasing Critters (No Drums), by Chris Raggatt | Opening and cube music, ending music (two cuts) | SoundQ Music, Team License |
+| Hammered Wood | Playroom puzzle | Original, composed by Ying-Ju Chen |
+
+All sound effects are generated in code. Details are in [CREDITS-music.md](CREDITS-music.md).
+
+## Platform and what is next
+
+This version is made for a computer with a mouse and keyboard. A phone version is planned for a later release.
