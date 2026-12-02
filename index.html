@@ -1196,11 +1196,21 @@ function shell(L,r,c,floorCol,wallCol){
       const tx=nz?-.8:0,tz=nx?.8:0;w.position.set(nx*(W/2-.005)+tx,RY+1.35,nz*(W/2-.005)+tz);w.lookAt(new THREE.Vector3(tx,RY+1.35,tz));m.userData.win=w;roomG.add(w);
       const fr=new THREE.Mesh(new THREE.PlaneGeometry(.06,1.1),new THREE.MeshBasicMaterial({color:T?0x6b5a45:0x223}));fr.position.copy(w.position).multiplyScalar(1).add(new THREE.Vector3(0,0,0));fr.position.set(w.position.x*.999,w.position.y,w.position.z*.999);fr.lookAt(new THREE.Vector3(tx,RY+1.35,tz));roomG.add(fr);m.userData.fr=fr}
     return m};
-  wall(0,-1);wall(0,1);wall(-1,0);wall(1,0);
+  wall(0,-1);wall(0,1);wall(-1,0);wall(1,0);const corners=T?shellRound(walls,W,H,wallCol,T):[];
   const fl=new THREE.Mesh(new THREE.BoxGeometry(W+.24,.2,W+.24),std(T?(roomThemeKey==='blue'?'#4a7f99':ROOM_BASE):'#1b1d27'));fl.position.y=RY-.1;fl.receiveShadow=true;roomG.add(fl);
   const tilesR=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++){const t=new THREE.Mesh(new THREE.BoxGeometry(S*.94,.12,S*.94),std(floorCol,T?{map:FLOOR_TEX,roughness:.85}:{}));t.position.copy(roomPos(i,j)).setY(RY+.06);t.receiveShadow=true;roomG.add(t);tilesR.push(t)}
   const lt=new THREE.PointLight(0xfff0d8,.7,9);lt.position.set(0,RY+2.3,0);roomG.add(lt);
-  return{walls,floor:tilesR,base:fl}}
+  if(T)fl.geometry=p3Slab(W+.24,W+.24,.2,.36,.05);
+  return{walls,floor:tilesR,base:fl,corners}}
+// rounded room: walls stop short of the corners and a quarter-round piece joins them, like the rounded tiles of the cube
+function shellRound(walls,W,H,wallCol,T){const R=.36,len=W+.24-2*R,out=[];
+  walls.forEach(m=>{const n=m.userData.n;m.geometry=new THREE.BoxGeometry(n.x?.12:len,H,n.z?.12:len);const[wain,cap]=m.children;if(wain)wain.geometry=new THREE.BoxGeometry(n.x?.1:len,.36,n.z?.1:len);if(cap)cap.geometry=new THREE.BoxGeometry(n.x?.14:len,.07,n.z?.14:len)});
+  const arc=(ro,ri,h)=>{const sh=new THREE.Shape();sh.moveTo(ro,0);sh.absarc(0,0,ro,0,Math.PI/2,false);sh.lineTo(0,ri);sh.absarc(0,0,ri,Math.PI/2,0,true);sh.lineTo(ro,0);const g=new THREE.ExtrudeGeometry(sh,{depth:h,bevelEnabled:false,curveSegments:10});g.rotateX(-Math.PI/2);return g};
+  [[1,-1],[1,1],[-1,1],[-1,-1]].forEach(([sx,sz])=>{const g=new THREE.Group(),c=W/2+.12-R;g.position.set(sx*c,RY,sz*c);g.rotation.y=Math.atan2(-sz,sx)-Math.PI/4;
+    const w=new THREE.Mesh(arc(R,R-.12,H),std(wallCol,{roughness:.9}));w.userData.themeWall=roomThemeKey;g.add(w);
+    const sk=new THREE.Mesh(arc(R-.11,R-.22,.36),std(T.accent,{roughness:.8}));sk.position.y=.12;g.add(sk);
+    const cp=new THREE.Mesh(arc(R+.01,R-.13,.07),std(ROOM_EDGE,{roughness:.7}));cp.position.y=H;g.add(cp);
+    g.userData.walls=[walls.find(m=>m.userData.n.x===sx),walls.find(m=>m.userData.n.z===sz)];roomG.add(g);out.push(g)});return out}
 function buildRoomA(r,c){// top layer: three lamps, three floor buttons
   const sh=shell(0,r,c,'#d9c7a8','#e9dcc6');
   const beam=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,6,16,1,true),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.08,side:2,depthWrite:false}));beam.position.set(0,RY+3,0);roomG.add(beam);
@@ -2637,7 +2647,7 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.
   halo.position.z=.5+Math.sin(t*3)*.03;ENT.forEach((e,i)=>{if(!e.solved&&e.dot.userData.glow)e.dot.userData.glow.material.opacity=.18+.14*Math.sin(t*2+i);const icon=e.dot.userData.icon;if(icon&&icon.visible&&icon.parent){const q=new THREE.Quaternion();icon.parent.getWorldQuaternion(q);const normal=V(0,0,1).applyQuaternion(q),camUp=V(0,1,0).applyQuaternion(cam.quaternion),desired=camUp.clone().sub(normal.clone().multiplyScalar(camUp.dot(normal)));if(desired.lengthSq()>1e-5){desired.normalize().applyQuaternion(q.clone().invert());icon.rotation.set(0,0,Math.atan2(-desired.x,desired.y))}}});NUMBER_ORBS.forEach((o,i)=>{o.g.position.z=o.g.userData.baseZ+Math.sin(t*2.4+i)*.035;const p=o.g.getWorldPosition(V(0,0,0));o.sprite.visible=frame(o.st).N.dot(cam.position.clone().sub(p))>.02});if(beacon.visible){beacon.userData.fr.material.opacity=.6+.4*Math.sin(t*4);beacon.userData.col.material.opacity=.2+.15*Math.sin(t*4)}
   
   hintM.material.opacity=hintUntil>now?.55+.35*Math.sin(t*6):Math.max(0,hintM.material.opacity-dt*2);
-  if(room&&room.sh){const cd=V(cam.position.x,0,cam.position.z).normalize();room.sh.walls.forEach(w=>{const vis=w.userData.n.dot(cd)<.35;w.visible=vis;if(w.userData.win){w.userData.win.visible=vis;w.userData.fr.visible=vis}})}
+  if(room&&room.sh){const cd=V(cam.position.x,0,cam.position.z).normalize();room.sh.walls.forEach(w=>{const vis=w.userData.n.dot(cd)<.35;w.visible=vis;if(w.userData.win){w.userData.win.visible=vis;w.userData.fr.visible=vis}});(room.sh.corners||[]).forEach(c=>{c.visible=c.userData.walls.every(w=>w&&w.visible)})}
   if(room&&room.kind==='waterReveal'&&!busy){if(room.phase==='puzzle')player.position.y=RY+.22+Math.sin(t*2.2)*.025;room.waterPlane.position.y=RY+(room.phase==='puzzle'?.105:.035)+Math.sin(t*1.7)*.014;room.waterPlane.material.opacity=(room.phase==='puzzle'?.47:.22)+.035*Math.sin(t*1.4);if(room.waterCaustics){room.waterCaustics.position.y=room.waterPlane.position.y+.013;room.waterCaustics.material.map.offset.set((t*.025)%1,(t*.014)%1);room.waterCaustics.material.opacity=.25+.08*Math.sin(t*1.25)}if(room.ripple){room.ripple.position.x=player.position.x;room.ripple.position.z=player.position.z;room.ripple.position.y=room.waterPlane.position.y+.025;room.ripple.scale.setScalar(1+.12*Math.sin(t*2.2));room.ripple.material.opacity=.48+.2*Math.sin(t*2.2)}if(room.poolRings)room.poolRings.forEach((q,i)=>{q.scale.setScalar(.75+((t*.34+i*.27)%1)*1.25);q.material.opacity=.38*(1-((t*.34+i*.27)%1))})}
   if(room&&room.kind==='blueAlign'&&!busy){if(room.phase==='puzzle')room.stars.forEach((s,i)=>s.scale.setScalar(.78+.22*Math.sin(t*(3.1+i%3*.35)+s.userData.twinkle)));room.ambientStars.forEach((s,i)=>s.scale.setScalar(.55+.45*Math.sin(t*(2.2+i%4*.27)+s.userData.twinkle)));if(room.starVoid)room.starVoid.underStars.forEach((s,i)=>s.scale.setScalar(.65+.35*Math.sin(t*(1.8+i%5*.21)+s.userData.twinkle)))}
   if(room&&room.kind==='blueAlign'&&!room.done&&room.phase==='puzzle')checkBlueAlignment();
@@ -2782,7 +2792,7 @@ function buildHouse(){
     HOUSE_DIST=toCube?40:47;if(toCube){az=38;el=26}else{az=0;el=12}};
   document.getElementById('houseLabels').onclick=ev=>{const on=!house.labels[0].visible;house.labels.forEach(l=>l.visible=on);house.rowLabels.forEach(l=>l.visible=on&&house.layout==='rows');ev.target.textContent='Labels: '+(on?'on':'off')}}
 function houseFrame(){const cp=cam.position;house.rooms.forEach(h=>{const dx=cp.x-h.g.position.x,dz=cp.z-h.g.position.z,l=Math.hypot(dx,dz)||1;
-  h.walls.forEach(w=>{const vis=w.userData.n.x*dx/l+w.userData.n.z*dz/l<.35;w.visible=vis;if(w.userData.win){w.userData.win.visible=vis;if(w.userData.fr)w.userData.fr.visible=vis}})})}
+  h.walls.forEach(w=>{const vis=w.userData.n.x*dx/l+w.userData.n.z*dz/l<.35;w.visible=vis;if(w.userData.win){w.userData.win.visible=vis;if(w.userData.fr)w.userData.fr.visible=vis}});(h.corners||[]).forEach(c=>{c.visible=c.userData.walls.every(w=>w&&w.visible)})})}
 function houseClick(ev){const r=ren.domElement.getBoundingClientRect();ndc.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
   const hit=ray.intersectObjects(house.rooms.map(h=>h.g),true).find(x=>x.object.visible);if(!hit)return;let o=hit.object;while(o.parent&&!house.rooms.some(h=>h.g===o))o=o.parent;
   const h=house.rooms.find(h=>h.g===o);if(!h)return;if(!h.spec){toast(h.id==='core'?'The core opens with the green key':'The green gate room is still being designed');return}
