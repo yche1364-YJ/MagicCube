@@ -72,8 +72,7 @@ We used AI coding assistants (OpenAI Codex and Anthropic Claude) to help write a
 
 | Track | Used for | Source and licence |
 |---|---|---|
-| Chasing Critters (No Drums), by Chris Raggatt | Opening and cube music, ending music (two cuts) | SoundQ Music, Team License |
-| Hammered Wood | Playroom puzzle | Original, composed by Ying-Ju Chen |
+| Chasing Critters (No Drums), by Chris Raggatt | Opening and cube music; the core, the playroom and the ending (two cuts) | SoundQ Music, Team License |
 
 All sound effects are generated in code. Details are in [CREDITS-music.md](CREDITS-music.md).
 
