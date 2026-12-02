@@ -239,6 +239,8 @@
   #tutCard .tt{flex:1}#tutCard .tt b{color:#b9561f;font-size:15px}#tutCard .tt p{margin:2px 0 0}#tutCard .tt p b{color:#4a3d2f;font-size:14px}#tutCard button{flex:none;border:0;background:transparent;color:#8a7a62;font:600 12.5px -apple-system,sans-serif;cursor:pointer;padding:6px}
   #t-continue{border:none;border-radius:999px;cursor:pointer;font:800 18px -apple-system,'Segoe UI',sans-serif;background:var(--acc);color:#fff;padding:13px 46px;box-shadow:0 6px 0 var(--accd),0 10px 30px rgba(232,116,58,.3);display:flex;flex-direction:column;align-items:center;line-height:1.15;margin-bottom:14px}#t-continue small{font:600 12px -apple-system,sans-serif;opacity:.9}
   #gest{display:none!important}
+  #wallClock::before{animation:none!important;transform:rotate(var(--cm,0deg))!important}#wallClock::after{animation:none!important;transform:rotate(var(--ch,60deg))!important}
+  #homePop .hp-time{font:600 12.5px -apple-system,Segoe UI,sans-serif;color:#8a7558;margin:-2px 0 4px}
   .rh-leg{display:flex;justify-content:center;gap:22px;margin-top:16px;padding-top:14px;border-top:1.5px dashed #e2d6bd;font:600 13px -apple-system,Segoe UI,sans-serif;color:#8a7558}.rh-leg span{display:flex;align-items:center;gap:8px}.rh-leg i{width:34px;height:34px;border-radius:50%;background:#fff;border:1.5px solid #e2d6bd;display:flex;align-items:center;justify-content:center}
   #howtoCard .hc.rh.rhwide{width:min(700px,94vw)!important}.rh-ctl{text-align:left;margin-top:14px!important;padding-top:10px;border-top:1.5px dashed #e2d6bd}
   #devBtn{background:transparent!important;border:1.5px solid rgba(255,255,255,.75)!important;color:#fff!important;box-shadow:none!important;text-shadow:0 1px 3px rgba(74,61,47,.45);height:32px!important;font-size:12px!important;padding:0 12px!important}#devBtn:hover{background:rgba(255,255,255,.18)!important}
@@ -350,7 +352,7 @@
 <button id="devBtn">Dev tool</button><div id="devPop"><button data-d="tool">Open the dev page</button><button data-d="quick">Room shortcuts: off</button></div>
 <div id="devAsk"><div><b>Team only</b><p>Enter the password to open the dev tools.</p><input id="devPass" type="password" autocomplete="off" placeholder="Password"><span id="devMsg"></span><div class="dr"><button id="devGo">Enter</button></div><button id="devCancel" class="xbtn" aria-label="Close"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div></div>
 <button id="helpBtn" aria-label="How to play" title="How to play">?</button>
-<div id="homePop"><div class="hp"><b>Paused</b><button id="hpKeep">Keep playing</button><button id="hpOver" class="danger">Start over</button><button id="hpLeave" class="ghost">Back to home page</button><button id="hpBack" style="display:none!important"></button><button id="hpStay" class="xbtn" aria-label="Close"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div></div>
+<div id="homePop"><div class="hp"><b>Paused</b><div class="hp-time" id="hpTime"></div><button id="hpKeep">Keep playing</button><button id="hpOver" class="danger">Start over</button><button id="hpLeave" class="ghost">Back to home page</button><button id="hpBack" style="display:none!important"></button><button id="hpStay" class="xbtn" aria-label="Close"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div></div>
 <button id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
 <div id="menuPanel"><button data-m="howto">How to play</button><button data-m="explorer">Change explorer</button><button data-m="newgame">Start over</button><button data-m="dev">Dev tool</button><button data-m="quick">Dev shortcuts</button></div>
 <div id="howtoCard"><div class="hc"><b>How to play</b><div id="howtoBody"></div><button id="howtoClose" class="xbtn" aria-label="Close"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div></div>
@@ -3045,7 +3047,7 @@ document.addEventListener('pointerdown',e=>{const p=document.getElementById('snd
 // ================= HOME button: back one level, or leave to the title =================
 function homeWhere(){const vis=id=>{const e=document.getElementById(id);return e&&getComputedStyle(e).display!=='none'};if(vis('title'))return'title';if(vis('charsel'))return'explorer';return where}
 function homeToTitle(){try{saveGame()}catch(e){}SAVE.on=false;location.href=location.pathname}
-function homeOpen(){const w=homeWhere(),b=document.getElementById('hpBack'),l=document.getElementById('hpLeave'),o=document.getElementById('hpOver');b.disabled=false;l.style.display=w==='title'?'none':'';o.style.display=w==='title'?'none':'';o.textContent='Start over';delete o.dataset.arm;
+function homeOpen(){const w=homeWhere(),b=document.getElementById('hpBack'),l=document.getElementById('hpLeave'),o=document.getElementById('hpOver');b.disabled=false;l.style.display=w==='title'?'none':'';o.style.display=w==='title'?'none':'';o.textContent='Start over';delete o.dataset.arm;{const ht=document.getElementById('hpTime');ht.textContent=w==='title'?'':'Time played: '+(window.playTimeText?playTimeText():'');}
   b.textContent=w==='room'?'← Back to the cube':w==='surface'?'← Back to choose your explorer':w==='title'?'You are at the start':'← Back to the title';if(w==='title'){b.disabled=true;l.style.display='none'}
   if(w==='explorer'||w==='playroom'||w==='house')l.style.display='none';document.getElementById('homePop').classList.add('on')}
 function homeClose(){document.getElementById('homePop').classList.remove('on')}
@@ -3159,6 +3161,12 @@ function barTidy(){if(where!=='room')return;const row=document.querySelector('#b
   const first=row.querySelector('.sysb');row.querySelectorAll('.sysb').forEach(b=>b.classList.remove('sysfirst'));if(first&&first.previousElementSibling&&getComputedStyle(first.previousElementSibling).display!=='none')first.classList.add('sysfirst')}
 (function(){const base=hud;hud=function(){const r=base.apply(this,arguments);try{barTidy()}catch(e){}return r}})();
 document.getElementById('helpBtn').onclick=helpOpen;
+// ---- the wall clock is the play timer: it starts at 2:00 in the afternoon and moves in real time while you play ----
+const PLAY={ms:0,last:0};
+(function(){const sd=saveData;saveData=function(){const d=sd.apply(this,arguments);d.pt=Math.round(PLAY.ms);return d};const lg=loadGame;loadGame=function(d){PLAY.ms=(d&&d.pt)||0;return lg.apply(this,arguments)};
+  const wc=document.getElementById('wallClock'),fmt=()=>{const m=Math.floor(PLAY.ms/60000),h=Math.floor(m/60);return h?`${h} h ${m%60} min`:`${m} min`};window.playTimeText=fmt;
+  setInterval(()=>{const now=performance.now(),playing=started&&!document.hidden&&getComputedStyle(document.getElementById('title')).display==='none'&&!csOpen&&!document.getElementById('homePop').classList.contains('on')&&!(typeof PR!=='undefined'&&PR.won);
+    if(playing&&PLAY.last)PLAY.ms+=Math.min(1000,now-PLAY.last);PLAY.last=now;const t=PLAY.ms/1000;wc.style.setProperty('--cm',((t/60)%60*6)+'deg');wc.style.setProperty('--ch',((2+t/3600)%12*30)+'deg');wc.title='Playing for '+fmt()},250)})();
 // standing on a door for a while: a small bubble above the explorer says how to go in
 (function(){const b=document.createElement('div');b.id='doorTip';document.body.appendChild(b);let since=0,at=null;
   setInterval(()=>{const here=where==='surface'&&!busy&&started&&on&&entAt(on)&&!csOpen&&getComputedStyle(document.getElementById('title')).display==='none'?on:null;
