@@ -239,6 +239,13 @@
   #tutCard .tt{flex:1}#tutCard .tt b{color:#b9561f;font-size:15px}#tutCard .tt p{margin:2px 0 0}#tutCard .tt p b{color:#4a3d2f;font-size:14px}#tutCard button{flex:none;border:0;background:transparent;color:#8a7a62;font:600 12.5px -apple-system,sans-serif;cursor:pointer;padding:6px}
   #t-continue{border:none;border-radius:999px;cursor:pointer;font:800 18px -apple-system,'Segoe UI',sans-serif;background:var(--acc);color:#fff;padding:13px 46px;box-shadow:0 6px 0 var(--accd),0 10px 30px rgba(232,116,58,.3);display:flex;flex-direction:column;align-items:center;line-height:1.15;margin-bottom:14px}#t-continue small{font:600 12px -apple-system,sans-serif;opacity:.9}
   #gest{display:none!important}
+  .rh-leg{display:flex;justify-content:center;gap:22px;margin-top:16px;padding-top:14px;border-top:1.5px dashed #e2d6bd;font:600 13px -apple-system,Segoe UI,sans-serif;color:#8a7558}.rh-leg span{display:flex;align-items:center;gap:8px}.rh-leg i{width:34px;height:34px;border-radius:50%;background:#fff;border:1.5px solid #e2d6bd;display:flex;align-items:center;justify-content:center}
+  #howtoCard .hc.rh.rhwide{width:min(700px,94vw)!important}.rh-ctl{text-align:left;margin-top:14px!important;padding-top:10px;border-top:1.5px dashed #e2d6bd}
+  #devBtn{opacity:.4;transition:opacity .2s}#devBtn:hover{opacity:1}
+  #howtoCard .hc.rh{width:min(460px,92vw)!important;border:5px solid var(--rc)!important;text-align:center;padding:22px 26px 24px!important}#howtoCard .hc.rh>b{color:var(--rk)!important;font-size:19px!important}
+  .rh-strip{display:flex;align-items:center;justify-content:center;gap:8px;margin:16px 0 12px}.rh-strip span{width:76px;height:76px;border-radius:18px;background:#fff;border:1.5px solid #e2d6bd;display:flex;align-items:center;justify-content:center}.rh-strip span svg{width:58px;height:58px}
+  .rh-say{font:700 16.5px/1.4 -apple-system,Segoe UI,sans-serif!important;color:#4a3d2f;margin:0!important}.rh-tip{font-size:13px!important;color:#8a7558;margin:10px 0 0!important;padding-top:10px;border-top:1.5px dashed #e2d6bd}
+  #bar .row button.sysb{width:46px;height:46px;min-width:0;padding:0!important;border-radius:50%!important;display:inline-flex;align-items:center;justify-content:center;color:#6b5a45}#bar .row button.sysb.sysfirst{margin-left:18px}#bar .row{align-items:center}
   #enterb,.enterb{display:none!important}
   #doorTip{position:fixed;z-index:30;transform:translate(-50%,-100%) scale(.9);background:#fffaf0;border:1.5px solid #e2d6bd;border-radius:999px;padding:6px 14px;font:700 13px -apple-system,Segoe UI,sans-serif;color:#6b5a45;box-shadow:0 6px 16px rgba(107,90,69,.2);pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap}
   #doorTip.on{opacity:1;transform:translate(-50%,-100%) scale(1);animation:doorTipBob 1.6s ease-in-out infinite}@keyframes doorTipBob{50%{margin-top:-5px}}
@@ -1294,7 +1301,7 @@ function shell(L,r,c,floorCol,wallCol){
       const cap=new THREE.Mesh(new THREE.BoxGeometry(bw,.07,bd),std(ROOM_EDGE,{roughness:.7}));cap.position.y=H/2+.035;m.add(cap)}
     // window on faces that are outside the big cube
     const outside=(nz===-1&&r===0)||(nz===1&&r===2)||(nx===-1&&c===0)||(nx===1&&c===2);
-    if(outside){const w=new THREE.Mesh(new THREE.PlaneGeometry(.9,1.1),new THREE.MeshBasicMaterial({color:T?0xcfe6ea:0x8fd8ff}));
+    if(outside&&window.ROOM_WINDOWS){const w=new THREE.Mesh(new THREE.PlaneGeometry(.9,1.1),new THREE.MeshBasicMaterial({color:T?0xcfe6ea:0x8fd8ff}));
       const tx=nz?-.8:0,tz=nx?.8:0;w.position.set(nx*(W/2-.005)+tx,RY+1.35,nz*(W/2-.005)+tz);w.lookAt(new THREE.Vector3(tx,RY+1.35,tz));m.userData.win=w;roomG.add(w);
       const fr=new THREE.Mesh(new THREE.PlaneGeometry(.06,1.1),new THREE.MeshBasicMaterial({color:T?0x6b5a45:0x223}));fr.position.copy(w.position).multiplyScalar(1).add(new THREE.Vector3(0,0,0));fr.position.set(w.position.x*.999,w.position.y,w.position.z*.999);fr.lookAt(new THREE.Vector3(tx,RY+1.35,tz));roomG.add(fr);m.userData.fr=fr}
     return m};
@@ -1889,7 +1896,7 @@ function buildPedestal(r,c,e){const sh=shell(1,r,c,'#d6cfe6','#e9e4f3');
 let orangeVisits=0;
 const solarAt=(r,c,y=.6)=>new THREE.Vector3((Math.max(-.42,Math.min(2.42,c))-1)*S,RY+y,(Math.max(-.42,Math.min(2.42,r))-1)*S);
 function buildSolar(r,c,e){if(e.solarLevel==null)e.solarLevel=isCenter(e)?SolarEngine.levels.length-1:Math.min(orangeVisits++,SolarEngine.levels.length-2);
-  const R=SolarRooms.build(r,c,e);R.spawn=R.land;R.L=R.solar.level;R.e=e;sign(`Orange ${e.solarLevel+1} · ${R.L.name}`);return R}
+  const R=SolarRooms.build(r,c,e);R.spawn=R.land;R.L=R.solar.level;R.e=e;sign(`Orange ${e.solarLevel+1} · ${R.L.name}`).visible=false;return R}
 function solarUpdate(){}
 function solarTip(){return room&&room.kind==='solar'?SolarRooms.tip():''}
 function solarRotate(){return SolarRooms.rotate()}
@@ -1921,7 +1928,7 @@ function tileCol(r,c,col){room.sh.floor[r*3+c].material.color.set(col)}
 function buildYP(rP,cP,e){
   if(e.ypLevel==null)e.ypLevel=isCenter(e)?4:Math.min(ypVisits[e.type]++,3);
   const lv=YP_LEVELS[e.type][e.ypLevel],sh=shell(1,rP,cP,'#e9e6df',e.type==='yellow'?'#f6e7b0':'#f4d3dc');
-  sign(`${e.type==='yellow'?'Yellow':'Pink'} ${e.ypLevel+1} · ${lv.name}`).position.y=RY+2.3;
+  sign(`${e.type==='yellow'?'Yellow':'Pink'} ${e.ypLevel+1} · ${lv.name}`).visible=false;
   const R={kind:'yp',g:lv.g,name:lv.name,e,sh,rc:[rP,cP],objs:[],spawn:[2,1],step:false,blocked:[],done:!!e.solved,B:ypBoard()};room=R;
   YP_INIT[lv.g](R);return R}
 const sameGrid=(a,b)=>a.every((row,i)=>row.every((v,j)=>v===b[i][j]));
@@ -3024,7 +3031,7 @@ const MUSIC={on:(()=>{try{return localStorage.getItem('mc-music')!=='off'}catch(
 setInterval(()=>MUSIC.tick(),500);(b=>{if(b)b.textContent='Music: '+(MUSIC.on?'on':'off')})(document.querySelector('[data-m="music"]'));(b=>{if(b)b.textContent='Sound: '+(SFX.on?'on':'off')})(document.querySelector('[data-m="sound"]'));
 function keyTip(){try{if(localStorage.getItem('mc-keytip'))return;localStorage.setItem('mc-keytip','1')}catch(e){}setTimeout(()=>{const inv=document.getElementById('inv');if(!inv)return;const r=inv.getBoundingClientRect(),t=document.createElement('div');t.id='keyTip';t.innerHTML='<b>Your big key</b>Five colours, four pieces each. Tap it to see what you have.';t.style.left=Math.max(8,r.left)+'px';t.style.top=(r.bottom+10)+'px';document.body.appendChild(t);inv.classList.add('pulse');setTimeout(()=>{t.remove();inv.classList.remove('pulse')},7000)},2600)}
 function roomSignFor(e){const col=colorRole(e);let t='';if(col==='white')t=`White ${e.level||1} · Missing numbers`;else if(col==='blue')t=e.type==='water'?'Blue · Water door':e.type==='blueHard'?'Blue 5 · Deep blue':'Blue · Starry door';if(!t)return;
-  const m=sign(t);if(col==='white'){m.scale.setScalar(.6);m.rotation.y=-Math.PI/2;m.position.set(1.5*S-.24,RY+1.9,1.15)}else{m.scale.setScalar(.8);m.rotation.y=Math.PI/2;m.position.set(-1.5*S+.09,RY+1.75,.35)}}
+  const m=sign(t);m.visible=false;if(col==='white'){m.scale.setScalar(.6);m.rotation.y=-Math.PI/2;m.position.set(1.5*S-.24,RY+1.9,1.15)}else{m.scale.setScalar(.8);m.rotation.y=Math.PI/2;m.position.set(-1.5*S+.09,RY+1.75,.35)}}
 // ================= SOUND button: sound effects and background music, each with a mute and a volume =================
 const SND_ICON=(on)=>`<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.4L12 18.5v-13L7.4 9.5z" fill="currentColor" stroke-width="1.4"/>${on?'<path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M18 6.8a7.4 7.4 0 0 1 0 10.4"/>':'<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`;
 function sndDraw(){const any=(SFX.on&&SFX.level>0)||(MUSIC.on&&MUSIC.level>0);document.getElementById('sndBtn').innerHTML=SND_ICON(any);document.querySelectorAll('#sndPop .mute').forEach(b=>{const o=b.dataset.k==='sfx'?SFX:MUSIC,on=o.on&&o.level>0;b.innerHTML=SND_ICON(on);b.classList.toggle('off',!on)});
@@ -3069,8 +3076,6 @@ function helpHTML(){const inRoom=where==='room'&&room;let h='';
   h+='</div></div>';if(!inRoom)h+=hLegend()+'<p class="hgoal">Solve the rooms to fill the big key. Fill all five colours, then find the green door.</p>';
   else h+='<p class="hgoal"><b>↑ Up</b> goes back to the cube. <b>Reset</b> starts the room again.</p>';
   return h}
-function helpOpen(){if(where==='playroom'&&P3.g){p3Hint();return}
-  document.getElementById('howtoBody').innerHTML=helpHTML();document.getElementById('howtoCard').classList.add('open')}
 // ---- a real little padlock sitting on every locked centre door (croth03's lock logic is unchanged; this only replaces the flat icon) ----
 function lock3D(e,open,pieces,accent){const d=e.dot;if(!d)return;let L=d.userData.lock3;
   if(!L){L=d.userData.lock3=new THREE.Group();L.position.set(0,-.012,.087+.03);d.add(L);
@@ -3093,8 +3098,6 @@ const DOOR_COL={white:'#f4ecd8',blue:'#63b3c2',orange:'#e99d56',yellow:'#e9c46e'
 function doorTint(){ENT.forEach(e=>{const m=e.dot&&e.dot.children[1],c=DOOR_COL[colorRole(e)];if(m&&c&&!e.dot.userData.tinted){m.material.color.set(c);e.dot.children[0].material.color.set('#8a7558');e.dot.children[0].material.metalness=.15;e.dot.children[0].material.roughness=.55;e.dot.userData.tinted=1}})}
 setInterval(()=>{try{if(ENT.length)doorTint()}catch(e){}},600);
 // first time in each colour: open the picture help with that room's goal
-function firstVisitHelp(){if(where!=='room'||!room||!room.ent||new URLSearchParams(location.search).get('room'))return;const c=room.g==='drawing'?'green':colorRole(room.ent),k='mc-intro-'+c;try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){return}
-  helpOpen();const b=document.querySelector('#howtoCard .hc>b');if(b){b.textContent='Your first '+c+' room';const cl=()=>{b.textContent='How to play'};document.getElementById('howtoClose').addEventListener('click',cl,{once:true})}}
 (function(){let last=null;setInterval(()=>{const cur=where==='room'&&room&&!busy?room:null;if(cur&&cur!==last){last=cur;setTimeout(firstVisitHelp,700)}if(where!=='room')last=null},400)})();
 // ---- Dev: a small password window before the dev page / shortcuts; shortcuts work on every host once unlocked ----
 const DEV={ok:false,hash:'u7n6pp'};try{DEV.ok=sessionStorage.getItem('mc-dev')==='1'}catch(e){}
@@ -3102,6 +3105,57 @@ function devHash(s){let h=5381;for(const c of s.trim().toLowerCase())h=((h*33)^c
 function devAsk(){const o=document.getElementById('devAsk'),i=document.getElementById('devPass'),m=document.getElementById('devMsg');o.classList.add('on');i.value='';m.textContent='';setTimeout(()=>i.focus(),50)}
 function devTry(){const i=document.getElementById('devPass');if(devHash(i.value)===DEV.hash){DEV.ok=true;try{sessionStorage.setItem('mc-dev','1')}catch(e){}document.getElementById('devAsk').classList.remove('on');devMenu()}else{document.getElementById('devMsg').textContent='Wrong password';i.select()}}
 function devMenu(){const p=document.getElementById('devPop');p.classList.add('on');p.querySelector('[data-d=quick]').textContent='Room shortcuts: '+(document.body.classList.contains('devquick')?'on':'off')}
+// ---- simple room card: colour frame, picture strip, one sentence ----
+const RH_COL={white:['#cfc6b2','#8f8a80'],blue:['#63b3c2','#2f7f90'],orange:['#e99d56','#b9561f'],yellow:['#e9c46e','#a67c12'],pink:['#e48c77','#b4513c'],green:['#8bb86c','#4f7f36']};
+function rhIcon(k,c){const i='#6b5a45',f='#fffaf0',S=(b)=>`<svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="${i}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
+  const M={
+  mirror:`<rect x="12" y="14" width="34" height="34" rx="7" fill="${f}"/><path d="M19 41 39 21" stroke="${c}" stroke-width="5"/><path d="M47 44a14 14 0 0 0 6-16" stroke="${c}"/><path d="M55 33l-2-6-6 2" stroke="${c}"/>`,
+  beam:`<circle cx="16" cy="18" r="7" fill="#ffd98a"/><path d="M16 5v3M16 28v3M3 18h3M26 18h3M7 9l2 2M25 9l-2 2M7 27l2-2"/><path d="M24 26 54 54" stroke="${c}" stroke-width="5"/>`,
+  crystal:`<path d="M32 8 50 26 32 56 14 26z" fill="${c}"/><path d="M14 26h36M32 8l-7 18 7 30M32 8l7 18-7 30"/>`,
+  grid:`<rect x="9" y="9" width="46" height="46" rx="6" fill="${f}"/><path d="M9 24.3h46M9 39.6h46M24.3 9v46M39.6 9v46"/><text x="16.6" y="21" font-size="11" font-weight="800" font-family="-apple-system,Segoe UI,sans-serif" fill="${i}" stroke="none" text-anchor="middle">1</text><text x="47.3" y="36.5" font-size="11" font-weight="800" font-family="-apple-system,Segoe UI,sans-serif" fill="${i}" stroke="none" text-anchor="middle">6</text><rect x="26.6" y="26.6" width="10.8" height="10.8" rx="2" fill="${c}" stroke="none"/>`,
+  ball:`<circle cx="32" cy="32" r="18" fill="#fff"/><text x="32" y="40" font-size="22" font-weight="800" font-family="-apple-system,Segoe UI,sans-serif" fill="${i}" stroke="none" text-anchor="middle">2</text>`,
+  path:`<rect x="8" y="34" width="14" height="14" rx="3" fill="${c}"/><rect x="25" y="34" width="14" height="14" rx="3" fill="${c}"/><rect x="25" y="17" width="14" height="14" rx="3" fill="${c}"/><rect x="42" y="17" width="14" height="14" rx="3" fill="${c}"/><path d="M15 41h17V24h17" stroke="${f}" stroke-dasharray="2 5"/>`,
+  door:`<path d="M18 56V20a14 14 0 0 1 28 0v36z" fill="${c}"/><circle cx="39" cy="38" r="2" fill="${i}"/><path d="M10 56h44"/>`,
+  stars:`<rect x="6" y="8" width="52" height="48" rx="10" fill="#2f4a7a"/>${[[18,20],[30,16],[42,22],[40,36],[26,44],[44,48],[16,34]].map(([x,y],n)=>`<circle cx="${x}" cy="${y}" r="${n<5?2.6:1.6}" fill="${n<5?'#ffe9a8':'#9fb6dc'}" stroke="none"/>`).join('')}<path d="M18 20 30 16 42 22 40 36 26 44" stroke="#ffe9a8" stroke-width="1.4" stroke-dasharray="2 4"/>`,
+  num:`<rect x="12" y="10" width="40" height="44" rx="8" fill="${f}"/><text x="32" y="43" font-size="30" font-weight="800" font-family="-apple-system,Segoe UI,sans-serif" fill="${c}" stroke="none" text-anchor="middle">5</text>`,
+  shells:`<path d="M8 44q12-10 24 0t24 0" stroke="${c}"/><path d="M12 30a10 10 0 0 1 20 0z" fill="${f}"/><path d="M34 30a10 10 0 0 1 20 0z" fill="${f}"/><text x="22" y="20" font-size="11" font-weight="800" font-family="-apple-system,Segoe UI,sans-serif" fill="${i}" stroke="none" text-anchor="middle">+3</text><text x="44" y="20" font-size="11" font-weight="800" font-family="-apple-system,Segoe UI,sans-serif" fill="${i}" stroke="none" text-anchor="middle">−4</text>`,
+  glasses:`<circle cx="20" cy="34" r="11" fill="#e8706e"/><circle cx="44" cy="34" r="11" fill="#e8706e"/><path d="M31 34h2M9 32 5 24M55 32l4-8"/>`,
+  toy:`<rect x="10" y="38" width="44" height="16" rx="5" fill="${c}"/><circle cx="32" cy="27" r="11" fill="#d9a066"/><circle cx="23" cy="18" r="4.5" fill="#d9a066"/><circle cx="41" cy="18" r="4.5" fill="#d9a066"/><circle cx="28" cy="26" r="1.3" fill="${i}"/><circle cx="36" cy="26" r="1.3" fill="${i}"/>`,
+  hidden:`<path d="M8 32q24-22 48 0-24 22-48 0z" fill="${f}"/><circle cx="32" cy="32" r="7" fill="${c}"/><path d="M12 52 52 12" stroke-width="3.4"/>`,
+  lamp:`<path d="M30 56V26"/><path d="M20 56h20"/><path d="M18 26 26 10h10l8 16z" fill="#ffd98a"/><path d="M48 30l8 4M48 40l7 8" stroke="#e8a23a"/>`,
+  thing:`<path d="M32 12 48 44H16z" fill="${c}"/><rect x="24" y="44" width="16" height="10" rx="3" fill="#c98f5b"/>`,
+  shadow:`<path d="M32 12 50 50H14z" stroke-dasharray="4 5"/><path d="M32 18 46 48H18z" fill="#55525f" stroke="none"/>`,
+  key:`<circle cx="20" cy="32" r="11" fill="${c}"/><circle cx="20" cy="32" r="4" fill="${f}"/><path d="M31 32h25M46 32v8M54 32v6"/>`};
+  return S(M[k]||'')}
+function rhInfo(){const R=room,c=R.g==='drawing'?'green':colorRole(R.ent);
+  if(R.kind==='solar')return{c,ic:['mirror','beam','crystal'],t:'Turn the mirrors. Send the sunlight to every crystal.'};
+  if(R.kind==='sudoku6')return{c,ic:['ball','grid','path','door'],t:'Fill the wall with numbers 1 to 6. Then cross the floor to the door.'};
+  if(R.kind==='blueAlign')return{c,ic:['stars','num','door'],t:R.ent.type==='blueHard'?'Two numbers hide in the stars. Look around to find both, then cross to the door.':'A number hides in the stars. Look around to find it, then cross to the door.'};
+  if(R.kind==='waterReveal')return{c,ic:['shells','num','door'],t:'Open and close shells to make the number. Then cross to the door.'};
+  if(R.kind==='yp'&&R.g==='hide')return{c,ic:['glasses','toy','hidden'],t:'Hide the toy from the robot. Put it on a tile that looks the same through the glasses.'};
+  if(R.kind==='yp'&&R.g==='puppet')return{c,ic:['thing','lamp','shadow'],t:'Put a thing in front of the lamp. Make its shadow fill the dotted line.'};
+  if(c==='green')return{c,ic:['key','door'],t:'Put the pieces of the big key together to open the core.'};
+  return{c,ic:['door'],t:(R.tip||'Find the way to open the door.')}}
+function rhLegend(){const R='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#6b5a45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 9.5A7.2 7.2 0 1 0 19 15"/><path d="M14.5 9.6h4.6V5"/></svg>',C='<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#6b5a45" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 20 7.5v9L12 21 4 16.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>';
+  return `<div class="rh-leg"><span><i>${R}</i>Start the room again</span><span><i>${C}</i>Back to the cube</span></div>`}
+function rhControls(){let h='<div class="hcols rh-ctl"><div><h4>Mouse</h4>'+hRow(hMouse('L'),'Click a tile','Walk there')+hRow(hMouse('L'),'Click a thing','Use it or pick it up')+hRow(hMouse('drag'),'Drag','Look around the room')+hRow(hMouse('wheel'),'Scroll','Zoom in and out')+'</div><div><h4>Keyboard</h4>'+hRow(hKeys('W','|','A','S','D')+'<i class="hor">or</i>'+hKeys('↑','|','←','↓','→'),'W A S D, or the arrow keys','Walk one tile');
+  if(room.kind==='solar')h+=hRow(hKeys('R'),'R','Turn the mirror');if(room.kind==='waterReveal')h+=hRow(hKeys('Space'),'Space','Open or close the shell');return h+hRow(hKeys('Esc'),'Esc','Back to the cube')+'</div></div>'}
+function roomHelpHTML(first){const o=rhInfo(),col=RH_COL[o.c]||RH_COL.orange,arrow=`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="${col[1]}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>`;
+  const tip=!first&&room.kind==='yp'&&room.tip?`<p class="rh-tip">${room.tip}</p>`:'';
+  return{col,title:(first?'Your first ':'')+o.c+' room',html:`<div class="rh-strip">${o.ic.map(k=>`<span>${rhIcon(k,col[0])}</span>`).join(arrow)}</div><p class="rh-say">${o.t}</p>${tip}${rhLegend()}${first?'':rhControls()}`}}
+function roomHelpOpen(first){const o=roomHelpHTML(first),card=document.getElementById('howtoCard'),hc=card.querySelector('.hc'),b=hc.querySelector(':scope>b');
+  document.getElementById('howtoBody').innerHTML=o.html;b.textContent=o.title[0].toUpperCase()+o.title.slice(1);hc.classList.add('rh');hc.classList.toggle('rhwide',!first);hc.style.setProperty('--rc',o.col[0]);hc.style.setProperty('--rk',o.col[1]);card.classList.add('open')}
+function helpOpen(){if(where==='playroom'&&P3.g){p3Hint();return}if(where==='room'&&room){roomHelpOpen(false);return}
+  const hc=document.querySelector('#howtoCard .hc');hc.classList.remove('rh','rhwide');hc.querySelector(':scope>b').textContent='How to play';document.getElementById('howtoBody').innerHTML=helpHTML();document.getElementById('howtoCard').classList.add('open')}
+function firstVisitHelp(){if(where!=='room'||!room||!room.ent||new URLSearchParams(location.search).get('room'))return;const c=room.g==='drawing'?'green':colorRole(room.ent),fam=c==='blue'?'blue-'+room.kind:c,k='mc-intro-'+fam;try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){return}roomHelpOpen(true)}
+// ---- room bar: the colour's own buttons on the left, Reset and Back-to-cube as round icons on the right ----
+function barTidy(){if(where!=='room')return;const row=document.querySelector('#bar .row');if(!row)return;
+  ['solar-select','solar-rotate'].forEach(id=>{const x=document.getElementById(id);if(x)x.style.display='none'});
+  const rs=[...row.querySelectorAll('button')].find(b=>/^\s*⟲\s*Reset\s*$/.test(b.textContent)),up=document.getElementById('leaveb');
+  if(rs){rs.classList.add('sysb');rs.title='Start this room again';rs.setAttribute('aria-label','Start this room again');rs.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M18.5 9.5A7.2 7.2 0 1 0 19 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14.5 9.6h4.6V5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';row.appendChild(rs)}
+  if(up){up.classList.add('sysb');up.title='Back to the cube';up.setAttribute('aria-label','Back to the cube');up.innerHTML='<svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 20 7.5v9L12 21 4 16.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/><path d="M6.7 9v9M9.3 10.5v9M14.7 10.5v9M17.3 9v9M4 10.5l8 4.5 8-4.5M4 13.5l8 4.5 8-4.5" stroke-width="1" opacity=".75"/></svg>';row.appendChild(up)}
+  const first=row.querySelector('.sysb');row.querySelectorAll('.sysb').forEach(b=>b.classList.remove('sysfirst'));if(first&&first.previousElementSibling&&getComputedStyle(first.previousElementSibling).display!=='none')first.classList.add('sysfirst')}
+(function(){const base=hud;hud=function(){const r=base.apply(this,arguments);try{barTidy()}catch(e){}return r}})();
 document.getElementById('helpBtn').onclick=helpOpen;
 // standing on a door for a while: a small bubble above the explorer says how to go in
 (function(){const b=document.createElement('div');b.id='doorTip';document.body.appendChild(b);let since=0,at=null;
@@ -3124,7 +3178,7 @@ function saveData(){const ent={};ENT.forEach(e=>{const s={};if(e.solved)s.s=1;if
     inv:inv.filter(x=>x.kind==='num').map(x=>({v:x.v,owner:x.owner})),orbs:[...NUMBER_ORBS.map(o=>o.reward),...orbRewardQueue].map(r=>({id:r.id,value:r.value})),rel:[...releasedMazeLevels],stage:where==='playroom'?(PR.won?'done':'playroom'):'cube'}}
 function saveGame(){if(!SAVE.on||SAVE.loading||devBypass||!started||!ENT.length||where==='house')return;try{const d=saveData();if(!Object.keys(d.ent).length&&d.stage==='cube'&&!d.inv.length)return;localStorage.setItem(SAVE.key,JSON.stringify(d))}catch(e){}}
 function savePeek(){try{const d=JSON.parse(localStorage.getItem(SAVE.key)||'null');return d&&d.v===1&&d.stage!=='done'?d:null}catch(e){return null}}
-function saveClear(){try{localStorage.removeItem(SAVE.key);['white','blue','orange','yellow','pink','green'].forEach(c=>localStorage.removeItem('mc-intro-'+c))}catch(e){}}
+function saveClear(){try{localStorage.removeItem(SAVE.key);['white','blue','orange','yellow','pink','green','blue-blueAlign','blue-waterReveal'].forEach(c=>localStorage.removeItem('mc-intro-'+c))}catch(e){}}
 function loadGame(d){SAVE.loading=true;try{
     whiteVisitCount=d.wv||0;orangeVisits=d.ov||0;Object.assign(ypVisits,d.yv||{});const f=d.f||{};tutDone=!!f.tutDone;visitedTut=!!f.visitedTut;blueTutorialDone=!!f.blueTutorialDone;
     NUMBER_ORBS.forEach(x=>x.g.parent&&x.g.parent.remove(x.g));NUMBER_ORBS=[];orbRewardQueue=[];usedOrbSlots.clear();releasedMazeLevels.clear();(d.rel||[1]).forEach(l=>releasedMazeLevels.add(l));
