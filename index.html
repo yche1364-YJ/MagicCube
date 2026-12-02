@@ -3377,7 +3377,7 @@ function tutDraw(){const c=document.getElementById('tutCard');if(!c)return;const
     coarse?['Turn one tile','<b>Hold</b> your finger on a tile. Its path turns.']:['Turn one tile','<b>Hold the mouse</b> on a tile, or <b>right-click</b> it. Its path turns.'],
     coarse?['Look around','<b>Drag the empty space</b> beside the cube. Pinch to zoom.']:['Look around','<b>Drag the empty space</b> beside the cube. Scroll to zoom.'],
     ['Follow the light','See the glowing door? Join the paths and walk to it.'],
-    ['We made it!',(coarse?'<b>Tap</b>':'<b>Click</b>')+' the door again to go in.']][TUT.step];
+    ['We made it!',(coarse?'<b>Tap</b>':'<b>Left-click</b>')+' the door again to go in.']][TUT.step];
   c.innerHTML=`<div class="tn">${TUT.step+1}<span>/6</span></div><div class="tt"><b>${T[0]}</b><p>${T[1]}</p></div>`+(TUT.step===0?'<button id="tutGo" class="tutgo">Next</button>':'')+`<button id="tutSkip">Skip</button>`;c.querySelector('#tutSkip').onclick=tutEnd;const g=c.querySelector('#tutGo');if(g)g.onclick=tutNext;
   if(TUT.step===0){const k=document.querySelector('#inv .keyring');if(k){k.classList.remove('kflash');void k.offsetWidth;k.classList.add('kflash');clearInterval(TUT.kf);TUT.kf=setInterval(()=>{if(!TUT.on||TUT.step!==0){clearInterval(TUT.kf);return}const q=document.querySelector('#inv .keyring');if(q){q.classList.remove('kflash');void q.offsetWidth;q.classList.add('kflash')}},1600)}}
   c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}
