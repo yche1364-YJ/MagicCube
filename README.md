@@ -6,7 +6,7 @@
 |---|---|
 | 🎮 **Play the demo** | https://yche1364-yj.github.io/MagicCube/ |
 | 🛠 **Dev tool** (team only, password) | https://yche1364-yj.github.io/MagicCube/dev/ |
-| 📄 Design doc (EN) | https://claude.ai/artifact/75xEzGdAY1R79nwgBR6trb |
+| 📄 How to play | [PLAY.md](PLAY.md) |
 
 Based on Koki's Unity prototype: https://kkoki0808.github.io/MagicCubePrototype_Koki-Demo/
 
