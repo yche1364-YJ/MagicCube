@@ -5,7 +5,7 @@
 | | Link |
 |---|---|
 | 🎮 **Play** | https://yche1364-yj.github.io/MagicCube/ |
-| 📄 How to play | [PLAY.md](PLAY.md) |
+| 📄 How to play | [HOW-TO-PLAY.md](HOW-TO-PLAY.md) |
 | 🎬 Trailer | [trailer/magic-cube-trailer.mp4](trailer/magic-cube-trailer.mp4) |
 | 🗺 Plan and what we cut | [PLAN.md](PLAN.md) |
 | 📊 Presentation | [docs/Magic-Cube-presentation.pdf](docs/Magic-Cube-presentation.pdf) |
@@ -57,7 +57,7 @@ White rooms need numbers that are found outside them: some lie on the cube as nu
 | Zoom | Scroll | |
 | Go into a door | Walk onto it, then click it again | Enter |
 
-The full rules are in [PLAY.md](PLAY.md).
+The full rules are in [HOW-TO-PLAY.md](HOW-TO-PLAY.md).
 
 ## Team
 
@@ -90,7 +90,7 @@ assets/           Playroom illustration and music
 scripts/          Checks for the white, blue and orange levels
 docs/images/      Screenshots used in this README
 prototypes/       Earlier experiments
-PLAY.md           How the game plays
+HOW-TO-PLAY.md           How the game plays
 PLAN.md           The plan, what we cut and why, how we worked with AI
 trailer/          The trailer
 CREDITS-music.md  Music credits

@@ -3,7 +3,7 @@
 Studio: **Team 23D** (Christopher Roth, Koki Kamijima, Ying-Ju Chen)
 
 This file records what we set out to build, what is in the final game, and what we cut and why.
-The rules of the finished game are in [PLAY.md](PLAY.md).
+The rules of the finished game are in [HOW-TO-PLAY.md](HOW-TO-PLAY.md).
 
 ## What we set out to build
 
