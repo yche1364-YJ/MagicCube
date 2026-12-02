@@ -1155,7 +1155,7 @@ const ROOM_THEME={white:{wall:'#efe7d6',accent:'#d9cfb8',ink:'#b2a78b'},blue:{wa
   orange:{wall:'#f5e1cb',accent:'#e99d56',ink:'#c77b34'},yellow:{wall:'#f6ebc9',accent:'#e9c46e',ink:'#c9a04a'},
   pink:{wall:'#f5ddd4',accent:'#e48c77',ink:'#c06a55'},green:{wall:'#e1edd6',accent:'#8bb86c',ink:'#67944c'},core:{wall:'#e6dfef',accent:'#a99bd0',ink:'#7b6aa6'}};
 let roomThemeKey=null;const setRoomTheme=k=>roomThemeKey=k;
-const ROOM_FLOOR='#f3ead8',ROOM_BASE='#5d6070',ROOM_EDGE='#6b5a45';
+const ROOM_FLOOR='#f3ead8',ROOM_BASE='#dba577',ROOM_EDGE='#e6ab7f';const ROOM_TINT={white:'#fff2e2',blue:'#e2f1f6',orange:'#ffdcb8',yellow:'#ffefc4',pink:'#ffe0e0',green:'#e6f4da',core:'#ece4f8'};
 const FLOOR_TEX=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,256,256);
   for(let i=0;i<900;i++){const v=236+Math.random()*19|0;x.fillStyle=`rgb(${v},${v-2},${v-6})`;x.fillRect(Math.random()*256,Math.random()*256,2+Math.random()*3,1.5)}
   x.strokeStyle='rgba(120,100,70,.35)';x.lineWidth=10;x.strokeRect(5,5,246,246);x.strokeStyle='rgba(255,255,255,.7)';x.lineWidth=3;x.strokeRect(14,14,228,228);
@@ -1164,8 +1164,7 @@ function shell(L,r,c,floorCol,wallCol){
   const walls=[];const H=2.6,W=3*S;const T=ROOM_THEME[roomThemeKey];if(T){wallCol=T.wall;if(roomThemeKey!=='blue'||new THREE.Color(floorCol).getHSL({}).l>.3)floorCol=ROOM_FLOOR}
   const wall=(nx,nz)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(nx?.12:W+.24,H,nz?.12:W+.24),std(wallCol,{roughness:.9}));
     m.position.set(nx*(W/2+.06),RY+H/2,nz*(W/2+.06));m.receiveShadow=true;roomG.add(m);m.userData.n=new THREE.Vector3(nx,0,nz);walls.push(m);
-    if(T){const bw=nx?.14:W+.24,bd=nz?.14:W+.24;const wain=new THREE.Mesh(new THREE.BoxGeometry(nx?.02:W,.62,nz?.02:W),std(T.accent,{roughness:.85}));wain.position.set(-nx*.07,-H/2+.43,-nz*.07);wain.receiveShadow=true;m.add(wain);
-      const rail=new THREE.Mesh(new THREE.BoxGeometry(nx?.035:W,.05,nz?.035:W),std(T.ink,{roughness:.7}));rail.position.set(-nx*.08,-H/2+.76,-nz*.08);rail.receiveShadow=true;m.add(rail);
+    if(T){const bw=nx?.14:W+.24,bd=nz?.14:W+.24;const wain=new THREE.Mesh(new THREE.BoxGeometry(nx?.1:W,.36,nz?.1:W),std(T.accent,{roughness:.8}));wain.position.set(-nx*.1,-H/2+.3,-nz*.1);wain.receiveShadow=true;m.add(wain);m.userData.themeWall=roomThemeKey;
       const cap=new THREE.Mesh(new THREE.BoxGeometry(bw,.07,bd),std(ROOM_EDGE,{roughness:.7}));cap.position.y=H/2+.035;m.add(cap)}
     // window on faces that are outside the big cube
     const outside=(nz===-1&&r===0)||(nz===1&&r===2)||(nx===-1&&c===0)||(nx===1&&c===2);
@@ -1174,7 +1173,7 @@ function shell(L,r,c,floorCol,wallCol){
       const fr=new THREE.Mesh(new THREE.PlaneGeometry(.06,1.1),new THREE.MeshBasicMaterial({color:T?0x6b5a45:0x223}));fr.position.copy(w.position).multiplyScalar(1).add(new THREE.Vector3(0,0,0));fr.position.set(w.position.x*.999,w.position.y,w.position.z*.999);fr.lookAt(new THREE.Vector3(tx,RY+1.35,tz));roomG.add(fr);m.userData.fr=fr}
     return m};
   wall(0,-1);wall(0,1);wall(-1,0);wall(1,0);
-  const fl=new THREE.Mesh(new THREE.BoxGeometry(W+.24,.2,W+.24),std(T?ROOM_BASE:'#1b1d27'));fl.position.y=RY-.1;fl.receiveShadow=true;roomG.add(fl);
+  const fl=new THREE.Mesh(new THREE.BoxGeometry(W+.24,.2,W+.24),std(T?(roomThemeKey==='blue'?'#4a7f99':ROOM_BASE):'#1b1d27'));fl.position.y=RY-.1;fl.receiveShadow=true;roomG.add(fl);
   const tilesR=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++){const t=new THREE.Mesh(new THREE.BoxGeometry(S*.94,.12,S*.94),std(floorCol,T?{map:FLOOR_TEX,roughness:.85}:{}));t.position.copy(roomPos(i,j)).setY(RY+.06);t.receiveShadow=true;roomG.add(t);tilesR.push(t)}
   const lt=new THREE.PointLight(0xfff0d8,.7,9);lt.position.set(0,RY+2.3,0);roomG.add(lt);
   return{walls,floor:tilesR,base:fl}}
@@ -2222,6 +2221,12 @@ function p3WoodTex(){const c=document.createElement('canvas');c.width=c.height=5
   for(let r=0;r<8;r++){let px=-((r*137)%190);while(px<512){const w=150+((r*53+px*7)%90+90)%90;x.fillStyle=cols[(r*3+Math.floor(px/97)+8)%4];x.fillRect(px+1,r*64+1,w-2,62);const g=x.createLinearGradient(0,r*64,0,r*64+64);g.addColorStop(0,'rgba(255,255,255,.14)');g.addColorStop(1,'rgba(150,80,30,.10)');x.fillStyle=g;x.fillRect(px+1,r*64+1,w-2,62);px+=w}}
   const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
 function p3WallTex(){const c=document.createElement('canvas');c.width=64;c.height=256;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,64,256);g.addColorStop(0,'#fbe3d4');g.addColorStop(.55,'#f5d3c2');g.addColorStop(1,'#efc3b1');x.fillStyle=g;x.fillRect(0,0,64,256);return new THREE.CanvasTexture(c)}
+// ---- soft look for every room: plain boxes get rounded edges, coarse round shapes get smoother (no gameplay change)
+const SOFT={cache:new Map(),last:0};
+function softenRoom(){const now=performance.now();if(now-SOFT.last<400)return;SOFT.last=now;SOFT.wall=SOFT.wall||p3WallTex();(where==='house'?scene:roomG).traverse(m=>{if(!m.isMesh||m.userData.soft)return;m.userData.soft=1;if(m.userData.themeWall&&!Array.isArray(m.material)){const c=m.material.color.getHSL({});if(c.l>.55||m.userData.themeWall==='orange')m.material=new THREE.MeshStandardMaterial({map:SOFT.wall,color:new THREE.Color(ROOM_TINT[m.userData.themeWall]||'#ffffff'),roughness:.95})}const g=m.geometry,mt=m.material;if(!g||!g.parameters||Array.isArray(mt)||!mt||mt.map||mt.visible===false||!m.visible)return;const P=g.parameters;
+    if(g.type==='BoxGeometry'||g.type==='BoxBufferGeometry'){const{width:w,height:h,depth:d}=P,mn=Math.min(w,h,d);if(mn<.05||Math.max(w,h,d)>6)return;const r=Math.min(.07,mn*.28),k=[w,h,d,r].map(v=>v.toFixed(3)).join();if(!SOFT.cache.has(k))SOFT.cache.set(k,p3RBox(w,h,d,r));m.geometry=SOFT.cache.get(k)}
+    else if(g.type==='CylinderGeometry'||g.type==='CylinderBufferGeometry'){if(P.radialSegments>=8&&P.radialSegments<22&&!P.openEnded&&(P.thetaLength===undefined||P.thetaLength>6.2))m.geometry=new THREE.CylinderGeometry(P.radiusTop,P.radiusBottom,P.height,28)}
+    else if(g.type==='SphereGeometry'||g.type==='SphereBufferGeometry'){if(P.widthSegments>=8&&P.widthSegments<20&&(P.phiLength===undefined||P.phiLength>6.2)&&(P.thetaLength===undefined||P.thetaLength>3.1))m.geometry=new THREE.SphereGeometry(P.radius,28,20)}})}
 function p3RRect(w,h,R){const s=new THREE.Shape(),a=w/2,b=h/2;R=Math.min(R,a,b);s.moveTo(-a+R,-b);s.lineTo(a-R,-b);s.absarc(a-R,-b+R,R,-Math.PI/2,0,false);s.lineTo(a,b-R);s.absarc(a-R,b-R,R,0,Math.PI/2,false);s.lineTo(-a+R,b);s.absarc(-a+R,b-R,R,Math.PI/2,Math.PI,false);s.lineTo(-a,-b+R);s.absarc(-a+R,-b+R,R,Math.PI,Math.PI*1.5,false);return s}
 function p3RBox(w,h,d,r=.08){r=Math.min(r,w/2-.005,h/2-.005,d/2-.005);const g=new THREE.ExtrudeGeometry(p3RRect(w-2*r,h-2*r,.004),{depth:d-2*r,bevelEnabled:true,bevelThickness:r,bevelSize:r,bevelSegments:4,curveSegments:4});g.translate(0,0,-(d-2*r)/2);return g}
 function p3Slab(w,d,h,R,r=.06){r=Math.min(r,h/2-.005);const g=new THREE.ExtrudeGeometry(p3RRect(w-2*r,d-2*r,Math.max(.01,R-r)),{depth:h-2*r,bevelEnabled:true,bevelThickness:r,bevelSize:r,bevelSegments:4,curveSegments:10});g.translate(0,0,-(h-2*r)/2);g.rotateX(Math.PI/2);return g}
@@ -2594,7 +2599,7 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.
   if(room&&room.kind==='blueAlign'&&!busy){if(room.phase==='puzzle')room.stars.forEach((s,i)=>s.scale.setScalar(.78+.22*Math.sin(t*(3.1+i%3*.35)+s.userData.twinkle)));room.ambientStars.forEach((s,i)=>s.scale.setScalar(.55+.45*Math.sin(t*(2.2+i%4*.27)+s.userData.twinkle)));if(room.starVoid)room.starVoid.underStars.forEach((s,i)=>s.scale.setScalar(.65+.35*Math.sin(t*(1.8+i%5*.21)+s.userData.twinkle)))}
   if(room&&room.kind==='blueAlign'&&!room.done&&room.phase==='puzzle')checkBlueAlignment();
   if(room&&room.kind==='core')room.holo.rotation.y=t*.4;if(room&&room.ring)room.ring.material.opacity=.55+.45*Math.sin(t*4);
-  if(where==='house')houseFrame();if(where==='playroom'&&P3.g)p3Frame();camUpdate(dt);ren.render(scene,cam)}
+  if(where==='house')houseFrame();if(where==='playroom'&&P3.g)p3Frame();if(where==='room'||where==='house')softenRoom();camUpdate(dt);ren.render(scene,cam)}
 stickers.forEach(s=>s.homeW=worldExits(s));// remember how every tile is drawn on the finished cube
 var csResolve;var charReady=new Promise(r=>csResolve=r);
 scramble(20);queue.push({axis:AX[0],idx:9,dir:0,dur:0,res:()=>{log.length=log.length;standOn(startSticker());setTimeout(()=>started=true,50);faceCamTo(V(0,1,0));camSnap();jumbleTiles();makeEntrances();tuneStart();refreshGoal();hud();charReady.then(()=>setTimeout(()=>toast('Find a way to the glowing tile'),400))}});
