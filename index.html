@@ -2035,9 +2035,10 @@ function prRender(){const svg=document.getElementById('prSvg');if(!svg)return;co
   // marks
   PR_SPOTS.forEach((s,i)=>{h+=`<g data-a="spot" data-i="${i}" class="prh"><ellipse cx="${s.x}" cy="${s.y}" rx="74" ry="34" fill="#fff" opacity="0"/>${prStar(s.x,s.y,20,PR_MARK[s.c],`opacity="${vis[i]?1:.05}" stroke="#fffaf0" stroke-width="3"`)}</g>`});
   // sunbeam
-  const sun=T.sun;if(tg<0)h+=`<line x1="${sun[0]}" y1="${sun[1]}" x2="360" y2="610" stroke="${beam}" stroke-width="44" stroke-linecap="round" opacity=".42"/><ellipse cx="368" cy="622" rx="66" ry="24" fill="${beam}" opacity=".5"/>`;
+  const sun=T.sun;h+='<g pointer-events="none">';if(tg<0)h+=`<line x1="${sun[0]}" y1="${sun[1]}" x2="360" y2="610" stroke="${beam}" stroke-width="44" stroke-linecap="round" opacity=".42"/><ellipse cx="368" cy="622" rx="66" ry="24" fill="${beam}" opacity=".5"/>`;
   else{const s=PR_SPOTS[tg];h+=`<polyline points="${sun[0]},${sun[1]} ${PR_TOYP[0]},${PR_TOYP[1]-34} ${PR_MIRROR[0]},${PR_MIRROR[1]-44} ${s.x},${s.y-8}" fill="none" stroke="${beam}" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" opacity=".42"/>
     <ellipse cx="${s.x}" cy="${s.y-6}" rx="92" ry="60" fill="${beam}" opacity=".55"/>${prShape(toy.s,s.x,s.y+14,1.25,'#46424f',.5)}`}
+  h+='</g>';
   // toy stand
   h+=`<g data-a="toy" class="prh"><ellipse cx="${PR_TOYP[0]}" cy="${PR_TOYP[1]+6}" rx="46" ry="15" fill="#e48c77" stroke="#a04f3c" stroke-width="3"/>${toy.s==='circle'?`<circle cx="${PR_TOYP[0]}" cy="${PR_TOYP[1]-26}" r="28" fill="#e48c77" stroke="#a04f3c" stroke-width="3"/>`:toy.s==='square'?`<rect x="${PR_TOYP[0]-26}" y="${PR_TOYP[1]-52}" width="52" height="52" rx="5" fill="#8bb86c" stroke="#4f7a3a" stroke-width="3"/>`:toy.s==='triangle'?`<polygon points="${PR_TOYP[0]},${PR_TOYP[1]-64} ${PR_TOYP[0]+30},${PR_TOYP[1]} ${PR_TOYP[0]-30},${PR_TOYP[1]}" fill="#e9c46e" stroke="#9a7426" stroke-width="3" stroke-linejoin="round"/>`:`<text x="${PR_TOYP[0]}" y="${PR_TOYP[1]-14}" text-anchor="middle" font-size="34" fill="#a04f3c">+</text>`}${lab(PR_TOYP[0]-30,PR_TOYP[1]+48,'Toy: '+toy.n)}</g>`;
   // mirror
