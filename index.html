@@ -2711,20 +2711,21 @@ const TERR_TILES={
   white:['M80 85 L80 27 A58 58 0 0 1 138 85 Z','M80 85 L138 85 A58 58 0 0 1 80 143 Z','M80 85 L80 143 A58 58 0 0 1 22 85 Z','M80 85 L22 85 A58 58 0 0 1 80 27 Z'],
   blue:['M138 63h32v22h-32z','M170 63h32v22h-32z','M138 85h32v22h-32z','M170 85h32v22h-32z'],
   orange:['M202 71h33v28h-33z','M235 71h33v28h-33z','M268 71h33v28h-33z','M301 71h33v28h-33z'],
-  yellow:['M262 99h17v22h-17z','M279 99h17v22h-17z','M262 121h17v22h-17z','M279 121h17v22h-17z'],
-  pink:['M302 99h15v30h-15z','M317 99h15v30h-15z','M302 129h15v30h-15z','M317 129h15v30h-15z']};
+  yellow:['M236 99h17v22h-17z','M253 99h17v22h-17z','M236 121h17v22h-17z','M253 121h17v22h-17z'],
+  pink:['M290 99h17v30h-17z','M307 99h17v30h-17z','M290 129h17v30h-17z','M307 129h17v30h-17z']};
 const TERR_EMBLEM={
   white:(c)=>`<g transform="translate(80 85)"><rect x="-11" y="-11" width="22" height="22" rx="3" fill="${c}"/><path d="M-4 -11V11M4 -11V11M-11 -4H11M-11 4H11" stroke="#fbf6ea" stroke-width="1.6"/></g>`,
   blue:(c)=>`<polygon transform="translate(170 85)" points="0,-12 3.5,-4 12,-4 5,1.5 7.5,10 0,5 -7.5,10 -5,1.5 -12,-4 -3.5,-4" fill="${c}"/>`,
   orange:(c)=>`<g transform="translate(268 85)" stroke="${c}" stroke-width="2.4" stroke-linecap="round"><circle r="6" fill="${c}"/><path d="M0-12V-9M0 9V12M-12 0H-9M9 0H12M-8.5-8.5L-6.4-6.4M8.5-8.5L6.4-6.4M-8.5 8.5L-6.4 6.4M8.5 8.5L6.4 6.4"/></g>`,
-  yellow:(c)=>`<path transform="translate(279 121)" d="M0-10C5-3 7 1 7 4A7 7 0 0 1-7 4C-7 1-5-3 0-10Z" fill="${c}"/>`,
-  pink:(c)=>`<polygon transform="translate(317 129)" points="0,-10 9,7 -9,7" fill="${c}" stroke-linejoin="round"/>`};
-const BIGKEY_OUTLINE='M80 27a58 58 0 1 1 0 116a58 58 0 1 1 0-116z M138 63h64v8h132v28h-2v60h-30v-30h-4v22h-34v-22h-62v8h-64z';
+  yellow:(c)=>`<g transform="translate(253 121)" fill="${c}"><circle cx="-6" r="5"/><circle cx="6" r="5"/><rect x="-2" y="-1" width="4" height="2"/></g>`,
+  pink:(c)=>`<polygon transform="translate(307 129)" points="0,-10 9,7 -9,7" fill="${c}" stroke-linejoin="round"/>`};
+const BIGKEY_OUTLINE='M80 27a58 58 0 1 1 0 116a58 58 0 1 1 0-116z M138 63h64v8h132v28h-10v60h-34v-60h-20v44h-34v-44h-34v8h-64z';
+const TERR_PALE={white:'#f3eee2',blue:'#d5e9ec',orange:'#f7e2cc',yellow:'#f7ecd0',pink:'#f6dcd4'},TERR_DEEP={white:'#8f8672',blue:'#2f7f90',orange:'#c26a25',yellow:'#b8891c',pink:'#b4513c'};
 function bigKeySVG(opts={}){const prog=opts.prog||KEY_PROGRESS,done=KEY_COLORS.every(c=>prog[c].green);let h=`<svg viewBox="0 0 340 170" class="bigkey${done?' done':''}" aria-label="Big key">`;
   h+=`<path d="${BIGKEY_OUTLINE}" fill="#fbf6ea"/>`;
-  KEY_COLORS.forEach(c=>{const T=TERR[c],p=prog[c];TERR_TILES[c].forEach((d,i)=>{const on=i<p.pieces;h+=`<path d="${d}" fill="${on?T.col:'#fbf6ea'}" stroke="${on?T.ink:'#c9b99a'}" stroke-width="${on?1.4:1}" ${on?'':'stroke-dasharray="3 3"'}/>`});
-    h+=p.green?TERR_EMBLEM[c](T.ink):`<g opacity=".28">${TERR_EMBLEM[c]('#8a7a62')}</g>`});
-  h+=`<circle cx="80" cy="85" r="15" fill="#efe5d1" stroke="#6b5a45" stroke-width="2"/>`;
+  KEY_COLORS.forEach(c=>{const T=TERR[c],p=prog[c];TERR_TILES[c].forEach((d,i)=>{const on=i<p.pieces;h+=`<path d="${d}" fill="${on?T.col:TERR_PALE[c]}" stroke="${on?T.ink:T.col}" stroke-width="${on?1.4:1}" ${on?'':'stroke-dasharray="3 3"'}/>`})});
+  h+=`<circle cx="80" cy="85" r="15" fill="${prog.white.green?TERR_DEEP.white:'#fbf6ea'}" stroke="#6b5a45" stroke-width="2" ${prog.white.green?'':'stroke-dasharray="3 3"'}/>`;
+  KEY_COLORS.forEach(c=>{const p=prog[c];if(c==='white'){h+=p.green?TERR_EMBLEM.white('#fbf6ea').replace('stroke="#fbf6ea"',`stroke="${TERR_DEEP.white}"`):'';return}h+=p.green?`<g>${TERR_EMBLEM[c](TERR_DEEP[c])}</g>`:`<g opacity=".55">${TERR_EMBLEM[c]('#fbf6ea')}</g><g opacity=".5" fill="none">${TERR_EMBLEM[c](TERR[c].col).replace(/fill="[^"]*"/g,'fill="none" stroke="'+TERR[c].ink+'" stroke-width="1" stroke-dasharray="2 2"')}</g>`});
   h+=`<path d="${BIGKEY_OUTLINE}" fill="none" stroke="${done?'#4f7a3a':'#6b5a45'}" stroke-width="${done?4:2.5}" stroke-linejoin="round"/></svg>`;return h}
 function legacyKeyCards(iv){const keySvg=p=>`<svg viewBox="0 0 110 60" aria-hidden="true"><path class="keypiece ${p>0?'on':''}" d="M8 30a20 20 0 0 1 20-20v14a6 6 0 0 0-6 6z"/><path class="keypiece ${p>1?'on':''}" d="M22 30a6 6 0 0 0 6 6v14A20 20 0 0 1 8 30z"/><path class="keypiece ${p>2?'on':''}" d="M28 24h48v12H28z"/><path class="keypiece ${p>3?'on':''}" d="M76 24h25v12H90v12H78V36h-2z"/></svg>`;
   KEY_COLORS.forEach(color=>{const p=KEY_PROGRESS[color],d=document.createElement('div');d.className=`keycard ${color}`;d.innerHTML=`${keySvg(p.pieces)}<div class="keyname">${color.toUpperCase()} KEY<span class="keycount">${p.pieces} / 4 pieces</span></div>`;iv.appendChild(d)});
@@ -3131,7 +3132,7 @@ function lock3D(e,open,pieces,accent){const d=e.dot;if(!d)return;let L=d.userDat
   else{if(e.dot.userData.lock3)e.dot.userData.lock3.visible=false;if(/^W/.test(String(text||'')))e.dot.userData.icon.visible=false}};try{if(ENT.length)refreshProgressIcons()}catch(e){}})();
 const DOOR_RIM={white:'#b3a78e',blue:'#2f7f90',orange:'#c26a25',yellow:'#b8891c',pink:'#b4513c',green:'#4f7f36'};
 const DOOR_COL={white:'#f4ecd8',blue:'#63b3c2',orange:'#e99d56',yellow:'#e9c46e',pink:'#e48c77',green:'#8bb86c'};
-function doorTint(){ENT.forEach(e=>{const m=e.dot&&e.dot.children[1],c=DOOR_COL[colorRole(e)];if(m&&c&&!e.dot.userData.tinted){m.material.color.set(c);{const rim=e.dot.children[0].material,k=new THREE.Color(DOOR_RIM[colorRole(e)]||'#8a7558');rim.color.copy(k);rim.metalness=.1;rim.roughness=.5}e.dot.userData.tinted=1}})}
+function doorTint(){ENT.forEach(e=>{const m=e.dot&&e.dot.children[1],c=DOOR_COL[colorRole(e)];if(m&&c&&!e.dot.userData.tinted){m.material.color.set(isCenter(e)&&DOOR_RIM[colorRole(e)]?DOOR_RIM[colorRole(e)]:c);{const rim=e.dot.children[0].material,k=new THREE.Color(DOOR_RIM[colorRole(e)]||'#8a7558');if(isCenter(e))k.multiplyScalar(.62);rim.color.copy(k);rim.metalness=.1;rim.roughness=.5}e.dot.userData.tinted=1}})}
 setInterval(()=>{try{if(ENT.length){doorTint();const g=ENT.find(e=>colorRole(e)==='green');if(g&&g.dot&&!g.solved&&g.dot.children.length>1){const cols=['white','blue','orange','pink','yellow'].map(c=>KEY_PROGRESS[c].green?DOOR_RIM[c]:null);lock3D(g,greenN()===5,0,cols)}}}catch(e){}},600);
 // first time in each colour: open the picture help with that room's goal
 (function(){let last=null,lastEnt=null,told=null;setInterval(()=>{const cur=where==='room'&&room&&!busy?room:null;if(cur&&cur!==last){last=cur;lastEnt=cur.ent;told=null;setTimeout(firstVisitHelp,700)}
