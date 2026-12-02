@@ -6,7 +6,7 @@
 |---|---|
 | 🎮 **Play** | https://yche1364-yj.github.io/MagicCube/ |
 | 📄 How to play | [PLAY.md](PLAY.md) |
-| 🎬 Trailer | [trailer/](trailer/) |
+| 🎬 Trailer | [trailer/magic-cube-trailer.mp4](trailer/magic-cube-trailer.mp4) |
 | 🗺 Plan and what we cut | [PLAN.md](PLAN.md) |
 | 🛠 Dev tool (team only, password) | https://yche1364-yj.github.io/MagicCube/dev/ |
 
