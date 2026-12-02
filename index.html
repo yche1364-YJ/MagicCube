@@ -1117,7 +1117,7 @@ async function flipTile(st){if(st.center){toast("Center tiles won't flip");retur
   busy=true;act();const others=stickers.filter(o=>o.black&&o!==st);
   const fl=(x,b)=>tween(.35,k=>{x.g.scale.set(1,Math.abs(Math.cos(k*Math.PI)),1);if(k>=.5)x.cover.visible=b}).then(()=>{x.g.scale.set(1,1,1);x.black=b;x.cover.visible=b});
   await Promise.all([fl(st,!st.black),...others.map(o=>fl(o,false))]);busy=false;afterChange()}
-function afterChange(){hud();if(goal&&on!==goal&&bfs(s=>s===goal)){toast('A path to the glowing tile is open!\nSwitch to Explore');$('modeb')&&$('modeb').classList.add('pulse');return}const p=routeToHole();if(p){toast('Path connected!\nSwitch to Explore and walk in');$('modeb')&&$('modeb').classList.add('pulse')}}
+function afterChange(){hud();if(goal&&on!==goal&&bfs(s=>s===goal)){toast('A path to the glowing tile is open!\n'+(coarse?'Tap':'Click')+' the door to walk in');$('modeb')&&$('modeb').classList.add('pulse');return}const p=routeToHole();if(p){toast('Path connected!\n'+(coarse?'Tap':'Click')+' the tile to walk there');$('modeb')&&$('modeb').classList.add('pulse')}}
 
 // ================= hints (pink, only when asked) =================
 const hintM=new THREE.Mesh(new THREE.RingGeometry(.42,.6,4,1),new THREE.MeshBasicMaterial({color:0xff7aa2,transparent:true,opacity:0,side:2,depthTest:false}));hintM.renderOrder=9;scene.add(hintM);
