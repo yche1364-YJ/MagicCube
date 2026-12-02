@@ -8,6 +8,7 @@
 | 📄 How to play | [PLAY.md](PLAY.md) |
 | 🎬 Trailer | [trailer/magic-cube-trailer.mp4](trailer/magic-cube-trailer.mp4) |
 | 🗺 Plan and what we cut | [PLAN.md](PLAN.md) |
+| 📊 Presentation | [docs/Magic-Cube-presentation.pdf](docs/Magic-Cube-presentation.pdf) |
 | 🛠 Dev tool (team only, password) | https://yche1364-yj.github.io/MagicCube/dev/ |
 
 <img src="docs/images/shot-title.jpg" width="49%" alt="Title screen"> <img src="docs/images/shot-cube.jpg" width="49%" alt="The cube in the playroom">
