@@ -2775,7 +2775,7 @@ function buildHouse(){
     g.position.copy(rowP);scene.add(g);
     const walls=[];g.children.forEach(o=>{if(o.userData&&o.userData.n)walls.push(o)});
     const lab=houseLabel(info.top,info.main,info.col);lab.position.set(0,RY+3.2,0);g.add(lab);house.labels=(house.labels||[]).concat(lab);
-    house.rooms.push({g,walls,spec:info.spec,id:info.id,cubeP,rowP})};
+    house.rooms.push({g,walls,corners:g.children.filter(o=>o.userData&&Array.isArray(o.userData.walls)),spec:info.spec,id:info.id,cubeP,rowP})};
   ENT.forEach(e=>{const col=colorRole(e),n=e.devIndex||5,hp=homePos(e.st),r=hp.z+1,c=hp.x+1;
     if(col==='white')initWhiteEntry(e,n);if(col==='orange')e.solarLevel=n-1;if(col==='yellow'||col==='pink')e.ypLevel=n-1;
     const kind=e.st.center?'CENTRE':Math.abs(hp.x)+Math.abs(hp.y)+Math.abs(hp.z)===3?'CORNER':'EDGE';
