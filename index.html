@@ -3150,7 +3150,7 @@ const DEV={ok:false,hash:'u7n6pp'};try{DEV.ok=sessionStorage.getItem('mc-dev')==
 function devHash(s){let h=5381;for(const c of s.trim().toLowerCase())h=((h*33)^c.charCodeAt(0))>>>0;return h.toString(36)}
 function devAsk(){const o=document.getElementById('devAsk'),i=document.getElementById('devPass'),m=document.getElementById('devMsg');o.classList.add('on');i.value='';m.textContent='';setTimeout(()=>i.focus(),50)}
 function devTry(){const i=document.getElementById('devPass');if(devHash(i.value)===DEV.hash){DEV.ok=true;try{sessionStorage.setItem('mc-dev','1')}catch(e){}document.getElementById('devAsk').classList.remove('on');devMenu()}else{document.getElementById('devMsg').textContent='Wrong password';i.select()}}
-function devMenu(){const a=document.getElementById('devlink');if(a)location.href=a.getAttribute('href')}
+function devMenu(){try{saveGame();sessionStorage.setItem('mc-resume','1')}catch(e){}const a=document.getElementById('devlink');if(a)location.href=a.getAttribute('href')}
 // ---- simple room card: colour frame, picture strip, one sentence ----
 const RH_COL={white:['#cfc6b2','#8f8a80'],blue:['#63b3c2','#2f7f90'],orange:['#e99d56','#b9561f'],yellow:['#e9c46e','#a67c12'],pink:['#e48c77','#b4513c'],green:['#8bb86c','#4f7f36']};
 function rhIcon(k,c){const i='#6b5a45',f='#fffaf0',S=(b)=>`<svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="${i}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
@@ -3311,6 +3311,7 @@ function tutDraw(){const c=document.getElementById('tutCard');if(!c)return;const
   if(d&&SAVE.on){const n=Object.values(d.ent||{}).filter(x=>x.s).length,cb=document.createElement('button');cb.id='t-continue';cb.textContent='Continue';sb.textContent='New game';sb.classList.add('second');sb.before(cb);
     cb.onclick=()=>{begin();applyExplorer();csResolve();whenReady(()=>loadGame(d))};sb.onclick=()=>{saveClear();try{localStorage.removeItem('mc-tut')}catch(e){}begin();csShow();charReady.then(()=>whenReady(tutStart))}}
   else sb.onclick=()=>{begin();csShow();charReady.then(()=>whenReady(tutStart))};
+  try{if(sessionStorage.getItem('mc-resume')&&!new URLSearchParams(location.search).get('room')){sessionStorage.removeItem('mc-resume');const cb=document.getElementById('t-continue');if(cb)cb.click();else{begin();applyExplorer();csResolve();try{localStorage.setItem('mc-tut','1')}catch(e){}}}}catch(e){}
   document.getElementById('t-exit').onclick=()=>{try{window.close()}catch(e){}document.getElementById('t-bye').classList.add('on')};document.getElementById('t-byeback').onclick=()=>document.getElementById('t-bye').classList.remove('on')})();
 
 </script>
