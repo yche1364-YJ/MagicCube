@@ -1200,17 +1200,21 @@ function shell(L,r,c,floorCol,wallCol){
   const fl=new THREE.Mesh(new THREE.BoxGeometry(W+.24,.2,W+.24),std(T?(roomThemeKey==='blue'?'#4a7f99':ROOM_BASE):'#1b1d27'));fl.position.y=RY-.1;fl.receiveShadow=true;roomG.add(fl);
   const tilesR=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++){const t=new THREE.Mesh(new THREE.BoxGeometry(S*.94,.12,S*.94),std(floorCol,T?{map:FLOOR_TEX,roughness:.85}:{}));t.position.copy(roomPos(i,j)).setY(RY+.06);t.receiveShadow=true;roomG.add(t);tilesR.push(t)}
   const lt=new THREE.PointLight(0xfff0d8,.7,9);lt.position.set(0,RY+2.3,0);roomG.add(lt);
-  if(T)fl.geometry=p3Slab(W+.24,W+.24,.2,.36,.05);
+  if(T)fl.geometry=p3Slab(W+2*SHELL_T,W+2*SHELL_T,.2,SHELL_R,.05);
   return{walls,floor:tilesR,base:fl,corners}}
 // rounded room: walls stop short of the corners and a quarter-round piece joins them, like the rounded tiles of the cube
-function shellRound(walls,W,H,wallCol,T){const R=.36,len=W+.24-2*R,out=[];
-  walls.forEach(m=>{const n=m.userData.n;m.geometry=new THREE.BoxGeometry(n.x?.12:len,H,n.z?.12:len);const[wain,cap]=m.children;if(wain)wain.geometry=new THREE.BoxGeometry(n.x?.1:len,.36,n.z?.1:len);if(cap)cap.geometry=new THREE.BoxGeometry(n.x?.14:len,.07,n.z?.14:len)});
-  const arc=(ro,ri,h)=>{const sh=new THREE.Shape();sh.moveTo(ro,0);sh.absarc(0,0,ro,0,Math.PI/2,false);sh.lineTo(0,ri);sh.absarc(0,0,ri,Math.PI/2,0,true);sh.lineTo(ro,0);const g=new THREE.ExtrudeGeometry(sh,{depth:h,bevelEnabled:false,curveSegments:10});g.rotateX(-Math.PI/2);return g};
-  [[1,-1],[1,1],[-1,1],[-1,-1]].forEach(([sx,sz])=>{const g=new THREE.Group(),c=W/2+.12-R;g.position.set(sx*c,RY,sz*c);g.rotation.y=Math.atan2(-sz,sx)-Math.PI/4;
-    const w=new THREE.Mesh(arc(R,R-.12,H),std(wallCol,{roughness:.9}));w.userData.themeWall=roomThemeKey;g.add(w);
-    const sk=new THREE.Mesh(arc(R-.11,R-.22,.36),std(T.accent,{roughness:.8}));sk.position.y=.12;g.add(sk);
-    const cp=new THREE.Mesh(arc(R+.01,R-.13,.07),std(ROOM_EDGE,{roughness:.7}));cp.position.y=H;g.add(cp);
+function shellRound(walls,W,H,wallCol,T){const t=SHELL_T,Ro=SHELL_R,ri=.2,len=W+2*t-2*Ro,out=[],sh=(t-.12)/2;
+  walls.forEach(m=>{const n=m.userData.n;m.geometry=new THREE.BoxGeometry(n.x?t:len,H,n.z?t:len);m.position.x+=n.x*sh;m.position.z+=n.z*sh;const[wain,cap]=m.children;
+    if(wain){wain.geometry=new THREE.BoxGeometry(n.x?.1:len,.36,n.z?.1:len);wain.position.x-=n.x*sh;wain.position.z-=n.z*sh}if(cap)cap.geometry=new THREE.BoxGeometry(n.x?t+.02:len,.07,n.z?t+.02:len)});
+  const ext=(shape,h)=>{const g=new THREE.ExtrudeGeometry(shape,{depth:h,bevelEnabled:false,curveSegments:14});g.rotateX(-Math.PI/2);return g},q=Ro-t,
+    corner=(grow)=>{const s=new THREE.Shape(),R=Ro+grow;s.moveTo(R,0);s.absarc(0,0,R,0,Math.PI/2,false);s.lineTo(0,q);s.lineTo(q-ri,q);s.absarc(q-ri,q-ri,ri,Math.PI/2,0,true);s.lineTo(q,0);s.lineTo(R,0);return s},
+    skirt=()=>{const s=new THREE.Shape(),c=q-ri;s.moveTo(c+ri,c);s.absarc(c,c,ri,0,Math.PI/2,false);s.lineTo(c,c+ri-.1);s.absarc(c,c,ri-.1,Math.PI/2,0,true);s.lineTo(c+ri,c);return s};
+  [[1,-1],[1,1],[-1,1],[-1,-1]].forEach(([sx,sz])=>{const g=new THREE.Group(),c=W/2+t-Ro;g.position.set(sx*c,RY,sz*c);g.rotation.y=Math.atan2(-sz,sx)-Math.PI/4;
+    const w=new THREE.Mesh(ext(corner(0),H),std(wallCol,{roughness:.9}));w.userData.themeWall=roomThemeKey;g.add(w);
+    const sk=new THREE.Mesh(ext(skirt(),.36),std(T.accent,{roughness:.8}));sk.position.y=.12;g.add(sk);
+    const cp=new THREE.Mesh(ext(corner(.01),.07),std(ROOM_EDGE,{roughness:.7}));cp.position.y=H;g.add(cp);
     g.userData.walls=[walls.find(m=>m.userData.n.x===sx),walls.find(m=>m.userData.n.z===sz)];roomG.add(g);out.push(g)});return out}
+const SHELL_T=.3,SHELL_R=.8;
 function buildRoomA(r,c){// top layer: three lamps, three floor buttons
   const sh=shell(0,r,c,'#d9c7a8','#e9dcc6');
   const beam=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,6,16,1,true),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.08,side:2,depthWrite:false}));beam.position.set(0,RY+3,0);roomG.add(beam);
