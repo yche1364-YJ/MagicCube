@@ -123,9 +123,11 @@
   body:has(#houseBack) #side{top:60px}
   #bloom{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 55%,#ffffff 0,#fff8e2 30%,#ffeec2 55%,rgba(255,238,194,.0) 80%);transform:scale(.15);transition:opacity 1.3s ease,transform 1.5s cubic-bezier(.2,.7,.2,1)}
   #bloom.on{opacity:1;transform:scale(2.6)}
+  #bloomText{position:fixed;inset:0;z-index:81;display:none;align-items:center;justify-content:center;text-align:center;padding:0 8vw;font:700 clamp(20px,3.4vw,34px)/1.4 -apple-system,Segoe UI,sans-serif;color:#8a5a2a;opacity:0;transition:opacity .45s;pointer-events:none}#bloomText.on{display:flex}#bloomText.show{opacity:1}
   body.playroom-end #bar,body.playroom-end #gest,body.playroom-end #help{display:none!important}
   body.playroom-end #playroomBg{inset:0}body.playroom-end #playroomScene{transform:none}body.playroom-end #wallClock,body.playroom-end #inv{display:none!important}
   body.pr3.pr3-eve{background:radial-gradient(circle at 50% 35%,#a394bf,#5d4f80)}body.pr3.pr-won{background:radial-gradient(circle at 50% 40%,#fffdf4,#f6e3c8)}body.pr3{transition:background 1s}
+  #p3hint{position:fixed;left:14px;bottom:58px;z-index:32;border:1.5px solid #e2d6bd;border-radius:999px;background:rgba(251,246,234,.95);color:#4a3d2f;font:700 13px -apple-system,Segoe UI,sans-serif;padding:8px 14px;cursor:pointer}@media (orientation:portrait){#p3hint{bottom:auto;top:70px;left:auto;right:10px}}
   #p3reset{position:fixed;left:14px;bottom:16px;z-index:32;border:1.5px solid #e2d6bd;border-radius:999px;background:rgba(251,246,234,.95);color:#4a3d2f;font:700 13px -apple-system,Segoe UI,sans-serif;padding:8px 14px;cursor:pointer}@media (orientation:portrait){#p3reset{bottom:auto;top:70px;left:10px}}
   body.pr3 #playroomBg{display:none}body.pr3{background:radial-gradient(circle at 50% 35%,#fbf6ea,#e9dcc4)}
   #prGame{position:fixed;inset:0;z-index:30}#prSvg{width:100%;height:100%;display:block}
@@ -159,6 +161,12 @@
   #inv .legacy{display:flex;flex-direction:column;gap:4px;border-top:1px dashed #d9ccb2;padding-top:6px}
   #menuBtn{position:fixed;right:12px;top:12px;z-index:40;width:42px;height:42px;border-radius:50%;border:1.5px solid #e2d6bd;background:rgba(251,246,234,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;box-shadow:0 4px 14px rgba(107,90,69,.14)}
   #menuBtn span{display:block;width:16px;height:2.4px;border-radius:2px;background:#6b5a45}
+  #tutCard{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:35;display:flex;align-items:center;gap:12px;width:min(440px,calc(100vw - 24px));background:rgba(251,246,234,.97);border:1.5px solid #e2d6bd;border-radius:16px;padding:10px 14px;box-shadow:0 10px 28px rgba(107,90,69,.2);font:400 14px/1.4 -apple-system,Segoe UI,sans-serif;color:#4a3d2f}
+  #tutCard.pop{animation:tutpop .35s ease}@keyframes tutpop{from{transform:translateX(-50%) scale(.94);opacity:.4}to{transform:translateX(-50%) scale(1);opacity:1}}
+  #tutCard .tn{flex:none;width:42px;height:42px;border-radius:50%;background:#e8743a;color:#fff;font:800 18px -apple-system,sans-serif;display:flex;align-items:center;justify-content:center}#tutCard .tn span{font-size:11px;opacity:.8;margin-left:1px}
+  #tutCard .tt{flex:1}#tutCard .tt b{color:#b9561f;font-size:15px}#tutCard .tt p{margin:2px 0 0}#tutCard .tt p b{color:#4a3d2f;font-size:14px}#tutCard button{flex:none;border:0;background:transparent;color:#8a7a62;font:600 12.5px -apple-system,sans-serif;cursor:pointer;padding:6px}
+  #t-continue{border:none;border-radius:999px;cursor:pointer;font:800 18px -apple-system,'Segoe UI',sans-serif;background:var(--acc);color:#fff;padding:13px 46px;box-shadow:0 6px 0 var(--accd),0 10px 30px rgba(232,116,58,.3);display:flex;flex-direction:column;align-items:center;line-height:1.15;margin-bottom:14px}#t-continue small{font:600 12px -apple-system,sans-serif;opacity:.9}
+  #t-start.second{background:#fbf6ea;color:#6b5a45;box-shadow:0 4px 0 #d9cbb0;font-size:15px;padding:10px 30px;animation:none}
   #menuPanel{position:fixed;right:12px;top:60px;z-index:40;display:none;flex-direction:column;min-width:190px;background:#fbf6ea;border:1.5px solid #e2d6bd;border-radius:14px;padding:6px;box-shadow:0 10px 30px rgba(107,90,69,.2)}
   #menuPanel.open{display:flex}#menuPanel button{border:0;background:transparent;text-align:left;font:600 14px -apple-system,Segoe UI,sans-serif;color:#4a3d2f;padding:10px 12px;border-radius:10px;cursor:pointer}#menuPanel button:hover{background:#f1e8d6}
   #howtoCard{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(74,61,47,.28)}#howtoCard.open{display:flex}
@@ -215,10 +223,10 @@
   <button data-entry="blue-1">B1</button><button data-entry="blue-2">B2</button><button data-entry="blue-3">B3</button><button data-entry="blue-4">B4</button><button data-entry="blue-5">B5</button><button data-action="solve">Solve room</button>
 </div>
 <div id="inv"></div>
-<div id="bloom"></div>
+<div id="bloom"></div><div id="bloomText"></div>
 <div id="endCard"><div class="ec"><div class="spark">✦</div><b>The imagination ends…</b><p>The explorer is back in her hands. Everything you met inside the cube was here in the playroom all along.</p><p class="soon">The playroom puzzle is coming next.</p><button onclick="location.reload()">Play again</button></div></div>
 <button id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
-<div id="menuPanel"><button data-m="howto">How to play</button><button data-m="explorer">Change explorer</button><button data-m="dev">Dev tool</button><button data-m="quick">Dev shortcuts</button></div>
+<div id="menuPanel"><button data-m="howto">How to play</button><button data-m="explorer">Change explorer</button><button data-m="newgame">Start over</button><button data-m="dev">Dev tool</button><button data-m="quick">Dev shortcuts</button></div>
 <div id="howtoCard"><div class="hc"><b>How to play</b><div id="howtoBody"></div><button id="howtoClose">Got it</button></div></div>
 <div id="sudokuUI"><div id="sudokuNote"></div><div id="sudokuBankTitle">AVAILABLE NUMBER TILES</div><div id="sudokuNums"></div></div>
 <div id="bar"></div>
@@ -1098,7 +1106,7 @@ async function bumpDir(w){const p0=player.position.clone();const lw=w.clone();if
 async function enterGoal(){if(on!==goal||busy)return;const g=goal;g.black=true;g.cover.visible=true;await fallInto(g)}
 
 // ================= puzzle actions =================
-async function spinTile(st){if(st.black){toast('Hold it to close the hole');return}st.rot=(st.rot+1)%4;act();const r0=st.spin.rotation.z;
+async function spinTile(st){if(st.black){toast('Hold it to close the hole');return}if(typeof TUT!=='undefined')TUT.spin++;st.rot=(st.rot+1)%4;act();const r0=st.spin.rotation.z;
   await tween(.18,k=>{st.spin.rotation.z=r0+k*Math.PI/2;if(st===on)player.position.copy(anchorG(st))});st.spin.rotation.z=st.rot*Math.PI/2;if(st===on)player.position.copy(anchorG(st));afterChange()}
 async function flipTile(st){if(st.center){toast("Center tiles won't flip");return}if(st===on){toast('The traveller is standing on it');return}
   busy=true;act();const others=stickers.filter(o=>o.black&&o!==st);
@@ -2003,8 +2011,10 @@ async function drawingArrive(R){if(busy||!(rr===0&&rc===1))return;
   await tween(1.1,t=>R.pivot.rotation.y=-1.9*t*t*(3-2*t));R.stage='door';R.done=true;markSolved(R.e);busy=false;toast('The door is open\nWalk into the core');hud()}
 function drawingTurn(){}
 // ================= THE CORE · light blooms, the imagination ends, back in the playroom =================
-async function coreBloom(){if(busy)return;busy=true;act();const b=document.getElementById('bloom');b.classList.add('on');await hideWait(1500);
-  startPlayroom();await hideWait(300);b.classList.remove('on');busy=false}
+async function coreBloom(){if(busy)return;busy=true;act();const b=document.getElementById('bloom'),st=document.getElementById('bloomText');b.classList.add('on');await hideWait(1500);
+  let skip=false;const sk=()=>skip=true;addEventListener('pointerdown',sk);st.classList.add('on');
+  for(const line of ['The light fills everything…','…and you open your eyes.','The cube is still in your hands.<br>It was all inside your imagination.','But the playroom keeps one last secret.']){if(skip)break;st.innerHTML=line;st.classList.add('show');for(let i=0;i<24&&!skip;i++)await hideWait(100);st.classList.remove('show');await hideWait(skip?0:450)}
+  removeEventListener('pointerdown',sk);st.classList.remove('on','show');startPlayroom();await hideWait(300);b.classList.remove('on');busy=false}
 // ================= THE PLAYROOM · the last puzzle =================
 // Five things from the five colours act on one sunbeam. Clock (white) sets the sun and brings out the stars (blue),
 // window film (yellow) colours the light and hides some marks, the toy (pink) shapes the shadow, the mirror (orange)
@@ -2076,7 +2086,7 @@ function prClick(ev){if(PR.won)return;const g=ev.target.closest('[data-a]');if(!
   if(a==='spot'){prPlace(Number(g.dataset.i));return}
   prRender()}
 function startPlayroom(){pr3Start()}
-function startPlayroom2D(){if(P3.g){scene.remove(P3.g);P3.g=null}{const rb=document.getElementById('p3reset');if(rb)rb.remove();hemi0.intensity=.78;hemi0.color.set('#ffffff');sun.intensity=.55;document.body.classList.remove('pr3-eve')}document.body.classList.remove('pr3');const oh=document.getElementById('prHint');if(oh&&!oh.closest('#prGame'))oh.remove();if(room)clearRoom();where='playroom';cube.visible=false;document.body.classList.add('playroom-end');document.getElementById('endCard').classList.remove('on');
+function startPlayroom2D(){if(P3.g){scene.remove(P3.g);P3.g=null}{['p3reset','p3hint'].forEach(i=>{const x=document.getElementById(i);if(x)x.remove()});hemi0.intensity=.78;hemi0.color.set('#ffffff');sun.intensity=.55;document.body.classList.remove('pr3-eve')}document.body.classList.remove('pr3');const oh=document.getElementById('prHint');if(oh&&!oh.closest('#prGame'))oh.remove();if(room)clearRoom();where='playroom';cube.visible=false;document.body.classList.add('playroom-end');document.getElementById('endCard').classList.remove('on');
   Object.assign(PR,{t:0,m:0,film:0,toy:0,cube:-1,won:false});let g=document.getElementById('prGame');
   if(!g){g=document.createElement('div');g.id='prGame';g.innerHTML='<svg id="prSvg" viewBox="0 0 1672 941"></svg><div id="prHint"></div>';document.body.appendChild(g);g.querySelector('svg').addEventListener('click',prClick);
     const fit=()=>g.querySelector('svg').setAttribute('preserveAspectRatio',innerHeight>innerWidth?'xMidYMid meet':'xMidYMid slice');addEventListener('resize',fit);fit()}
@@ -2084,7 +2094,7 @@ function startPlayroom2D(){if(P3.g){scene.remove(P3.g);P3.g=null}{const rb=docum
 // ================= THE PLAYROOM IN 3D (prototype) · a tiny explorer in a giant room =================
 const P3={Y:-140,R:8,C:10,g:null,h:[],at:[7,3],cube:[5,2],hits:[],walls:[]};
 // ---- the playroom puzzle in 3D: clock (white) · stars (blue) · window film (yellow) · toy shadow (pink) · mirror (orange)
-const P3_STAND=[2,1],P3_MIRROR=[2,4],P3_RACK=[4,0],P3_SPOTS=[[4,1],[0,7],[4,4]],P3_HOMES=[[7,6],[7,7],[7,8]],P3_CLOCKT=[0,6],P3_CUBE0=[5,2];
+const P3_STAND=[2,1],P3_MIRROR=[2,4],P3_RACK=[4,0],P3_SPOTS=[[4,1],[0,7],[4,4]],P3_HOMES=[[3,5],[3,7],[7,7]],P3_CLOCKT=[0,6],P3_CUBE0=[5,2];
 const p3Target=()=>PR.t===1?-1:PR.m;
 const p3Eq=(a,r,c)=>a[0]===r&&a[1]===c;
 const p3Solid=(r,c)=>p3Eq(P3_STAND,r,c)||p3Eq(P3_MIRROR,r,c)||p3Eq(P3_RACK,r,c)||(P3.toys||[]).some(t=>t&&t.home>=0&&p3Eq(P3_HOMES[t.home],r,c));
@@ -2119,7 +2129,7 @@ function p3Seg(a,b,rad,col,op){const d=b.clone().sub(a),m=new THREE.Mesh(new THR
 function p3Refresh(){if(!P3.g)return;const Y=P3.Y,T=PR.t,F=PR_FILMS[PR.film],eve=T===2&&!PR.won,beamC=F.c||'#fff1b8',tg=p3Target(),vis=prVisible();
   P3.hour.rotation.z=-PR_TIMES[T].a*Math.PI/180;
   P3.stars.forEach(({s,halo})=>{s.material.color.set(T===2?'#fff3a0':'#dcc9b0');halo.visible=T===2});
-  P3.pane.material.color.set(F.c?new THREE.Color(F.c).lerp(new THREE.Color('#ffffff'),.35):new THREE.Color(T===2?'#f6c79a':'#cfeaf5'));
+  P3.pane.material.color.set(F.c?new THREE.Color(F.c).lerp(new THREE.Color('#ffffff'),.3):new THREE.Color(T===2&&!PR.won?'#f3b98d':'#ffffff'));
   for(let i=1;i<=3;i++)P3.cards[i].visible=PR.film!==i;
   P3.marks.forEach((m,i)=>{m.material.opacity=vis[i]?1:.05});
   // mirror faces half-way between the window light and its target
@@ -2132,9 +2142,9 @@ function p3Refresh(){if(!P3.g)return;const Y=P3.Y,T=PR.t,F=PR_FILMS[PR.film],eve
   // sunbeam
   while(P3.fx.children.length){const c=P3.fx.children.pop();c.geometry.dispose();c.material.dispose()}if(PR.won)return;
   const S=V(-P3.C/2-.05,Y+[4.3,5.1,3.4][T],-1.5),disc=(p,r)=>{const d=new THREE.Mesh(new THREE.CircleGeometry(r,32),new THREE.MeshBasicMaterial({color:new THREE.Color(beamC),transparent:true,opacity:.6,depthWrite:false}));d.rotation.x=-Math.PI/2;d.position.copy(p);P3.fx.add(d)};
-  if(tg<0){const f=p3Pos(2,0,.02);P3.fx.add(p3Seg(S,f,.3,beamC,.3));disc(f,.44);return}
+  if(tg<0){const f=p3Pos(2,0,.02);P3.fx.add(p3Seg(S,f,.3,beamC,.2));disc(f,.44);return}
   const a=p3Pos(...P3_STAND,1.0),b=mp.clone().setY(Y+1.0),sp=P3_SPOTS[tg],c=p3Pos(sp[0],sp[1],.02);
-  P3.fx.add(p3Seg(S,a,.3,beamC,.28),p3Seg(a,b,.26,beamC,.28),p3Seg(b,c,.24,beamC,.3));disc(c,.62);
+  P3.fx.add(p3Seg(S,a,.3,beamC,.2),p3Seg(a,b,.26,beamC,.2),p3Seg(b,c,.24,beamC,.22));disc(c,.62);
   const sh=PR_TOYS[PR.toy].s;if(sh){let geo;if(sh==='circle')geo=new THREE.CircleGeometry(.3,28);else if(sh==='square')geo=new THREE.PlaneGeometry(.5,.5);else{const s=new THREE.Shape();s.moveTo(0,.36);s.lineTo(.32,-.24);s.lineTo(-.32,-.24);geo=new THREE.ShapeGeometry(s)}
     const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0x46424f,transparent:true,opacity:.6,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.copy(c).setY(c.y+.012);P3.fx.add(m)}}
 async function p3Reach(t,onto){const key=p=>p[0]+','+p[1],ok=p=>onto?p3Eq(t,p[0],p[1]):(Math.abs(p[0]-t[0])+Math.abs(p[1]-t[1])===1&&P3.h[p[0]][p[1]]<1);
@@ -2158,10 +2168,16 @@ function p3Judge(i){const tg=p3Target(),vis=prVisible(),toy=PR_TOYS[PR.toy];
   if(PR.t!==2)return 'Something is still missing. The stars on the wall only glow in the evening.';
   if(toy.s!==PR_STAR_SHAPE)return toy.s?'The shadow doesn\'t match the shape the stars on the wall make.':'The stars on the wall make a shape. The light needs a shadow like it.';return ''}
 function p3Check(say){if(PR.won)return;const i=P3_SPOTS.findIndex(s=>p3Eq(s,P3.cube[0],P3.cube[1]));if(i<0)return;const why=p3Judge(i);if(why){if(say)prSay(why)}else p3Win()}
+function p3Hint(){if(PR.won||!P3.g)return;const tg=p3Target(),vis=prVisible(),one=vis.filter(Boolean).length===1,only=vis.indexOf(true);let h;
+  if(PR.t!==2)h='Look at the clock on the wall, and at the faint stars beside it. Tap the clock and watch what the time of day does to them.';
+  else if(PR_TOYS[PR.toy].s!==PR_STAR_SHAPE)h=P3.carry?'Put the toy on the round stand by the window, then look at the shadow inside the light on the floor.':'The glowing stars on the wall make a shape. One of the toys beside the table casts a shadow like it. Tap a toy to carry it, then tap the stand by the window.';
+  else if(!one)h='Three stars on the floor, but only one is real. Tap the coloured films under the window. Each colour hides different stars.';
+  else if(tg!==only)h='Tap the mirror until the light lands on the only star you can still see.';
+  else h='Everything is ready. Push the cube onto the lit star. Stand next to the cube and tap it.';prSay('💡 '+h)}
 function p3ResetCube(){if(busy||PR.won||!P3.g)return;const to=p3Eq(P3_CUBE0,P3.at[0],P3.at[1])?[4,2]:P3_CUBE0;P3.cube=to.slice();P3.cubeM.rotation.set(0,0,0);P3.cubeM.position.copy(p3Pos(to[0],to[1])).setY(P3.Y+.43);prSay('The cube is back where it started.')}
-async function p3Win(){PR.won=true;busy=true;prSay('');const rb=document.getElementById('p3reset');if(rb)rb.remove();const cb=P3.cubeM,y0=cb.position.y;
+async function p3Win(){PR.won=true;busy=true;prSay('');['p3reset','p3hint'].forEach(i=>{const x=document.getElementById(i);if(x)x.remove()});const cb=P3.cubeM,y0=cb.position.y;
   cb.material.forEach(m=>{m.transparent=true;m.emissive=new THREE.Color('#ffffff');m.emissiveMap=m.map;m.emissiveIntensity=0;m.roughness=.08;m.needsUpdate=true});
-  await tween(1.6,k=>{cb.position.y=y0+k*.9;cb.rotation.y=k*1.2;cb.material.forEach(m=>{m.opacity=1-k*.42;m.emissiveIntensity=k*.18})});
+  await tween(1.6,k=>{cb.position.y=y0+k*2.9;cb.rotation.y=k*1.2;cb.scale.setScalar(1+k*.5);cb.material.forEach(m=>{m.opacity=1-k*.42;m.emissiveIntensity=k*.18})});
   document.body.classList.add('pr-won');p3Refresh();
   const cols=['#ff8fa3','#ffd166','#8ce99a','#74c0fc','#b197fc','#ffa94d','#63e6be'],K=new THREE.Group();K.position.copy(cb.position);P3.g.add(K);P3.kal=K;P3.wheels=[];
   [[0,0,0,1],[Math.PI/2,0,0,-.7],[Math.PI/3,Math.PI/3,0,.5],[-Math.PI/3,-Math.PI/4,0,-.9]].forEach(([rx,ry,rz,sp],w)=>{const wh=new THREE.Group(),sub=new THREE.Group();wh.rotation.set(rx,ry,rz);wh.add(sub);K.add(wh);
@@ -2171,44 +2187,76 @@ async function p3Win(){PR.won=true;busy=true;prSay('');const rb=document.getElem
     if(f===0)s.position.set(u*W,P3.Y+.6+v*5.6,-D+.05);else if(f===1)s.position.set(-W+.05,P3.Y+.6+v*5.6,u*D);else s.position.set(u*W,P3.Y+.08+rnd(i+900)*3.2*(rnd(i+33)>.6?1:0),(rnd(i+600)*2-1)*D);s.scale.y=1.6;P3.g.add(s);P3.sparks.push({s,ph:rnd(i+50)*6.28,sp:1+rnd(i+70)*2})}
   P3.kLights=cols.slice(0,3).map((c,i)=>{const l=new THREE.PointLight(new THREE.Color(c),0,14);P3.g.add(l);return l});P3.wonAt=performance.now();
   await tween(1.8,k=>{P3.wheels.forEach(w=>w.sub.children.forEach(r=>r.material.opacity=k*.13));P3.kLights.forEach(l=>l.intensity=k*.3);P3.glow=k});busy=false;
-  setTimeout(()=>{if(!PR.won)return;const ec=document.getElementById('endCard');ec.querySelector('.ec').innerHTML='<div class="spark">✦</div><b>It was a kaleidoscope all along</b><p>The cube catches the light and paints the whole playroom. Everything you imagined inside it was right here.</p><button onclick="location.href=location.pathname">Play again</button>';ec.classList.add('on')},6500)}
+  setTimeout(()=>{if(!PR.won)return;const ec=document.getElementById('endCard');ec.querySelector('.ec').innerHTML='<div class="spark">✦</div><b>It was a kaleidoscope all along</b><p>The cube catches the light and paints the whole playroom. Everything you imagined inside it was right here.</p><button onclick="newGame()">Play again</button>';ec.classList.add('on');saveGame()},6500)}
 function p3DevSolve(){if(!P3.g||PR.won||busy)return;if(P3.carry){P3.toys[P3.carry].home=P3_HOMES.findIndex((h,n)=>!P3.toys.some(t=>t&&t.home===n));P3.carry=0}if(PR.toy&&PR.toy!==3){P3.toys[PR.toy].home=P3_HOMES.findIndex((h,n)=>!P3.toys.some(t=>t&&t.home===n))}P3.toys[3].home=-1;
   Object.assign(PR,{t:2,m:2,film:1,toy:3});P3.cube=P3_SPOTS[2].slice();if(p3Eq(P3.cube,P3.at[0],P3.at[1])){P3.at=[4,3];player.position.copy(p3Pos(4,3)).setY(P3.Y+.12)}P3.cubeM.position.copy(p3Pos(...P3.cube)).setY(P3.Y+.43);p3Refresh();p3Check(true)}
 
 const p3Pos=(r,c,h)=>V(c-(P3.C-1)/2,P3.Y+(h===undefined?P3.h[r][c]:h),r-(P3.R-1)/2);
-function p3FaceTex(col){const c=document.createElement('canvas');c.width=c.height=192;const x=c.getContext('2d');x.fillStyle='#5d6070';x.fillRect(0,0,192,192);x.fillStyle=col;for(let i=0;i<3;i++)for(let j=0;j<3;j++){x.beginPath();x.roundRect?x.roundRect(6+i*62,6+j*62,56,56,10):x.rect(6+i*62,6+j*62,56,56);x.fill()}return new THREE.CanvasTexture(c)}
-function pr3Build(){const g=new THREE.Group();P3.g=g;scene.add(g);P3.hits=[];P3.walls=[];const Y=P3.Y,add=(geo,col,x,y,z,o)=>{const m=new THREE.Mesh(geo,std(col,Object.assign({roughness:.75},o||{})));m.position.set(x,Y+y,z);g.add(m);return m};
+function p3FaceTex(col){const c=document.createElement('canvas');c.width=c.height=192;const x=c.getContext('2d');x.fillStyle='#f4e6d2';x.fillRect(0,0,192,192);x.fillStyle=col;for(let i=0;i<3;i++)for(let j=0;j<3;j++){x.beginPath();x.roundRect?x.roundRect(5+i*62,5+j*62,58,58,13):x.rect(5+i*62,5+j*62,58,58);x.fill()}return new THREE.CanvasTexture(c)}
+function p3SkyTex(){const c=document.createElement('canvas');c.width=256;c.height=352;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,352);g.addColorStop(0,'#6fc3ee');g.addColorStop(.7,'#c9ecf8');g.addColorStop(1,'#e9f7e4');x.fillStyle=g;x.fillRect(0,0,256,352);
+  x.fillStyle='#fff';[[60,70,26],[92,62,32],[124,74,24],[186,150,20],[210,144,26]].forEach(([a,b,r])=>{x.beginPath();x.arc(a,b,r,0,7);x.fill()});
+  [['#7cc46a',30,300,54],['#8fd07a',110,312,60],['#6fb85f',200,298,58],['#9bd884',250,318,44]].forEach(([col,a,b,r])=>{x.fillStyle=col;x.beginPath();x.arc(a,b,r,0,7);x.fill()});
+  x.fillStyle='#f6a6bd';for(let i=0;i<22;i++){x.beginPath();x.arc((i*47)%256,262+(i*29)%60,5,0,7);x.fill()}
+  x.fillStyle='#fffaf0';for(let i=0;i<9;i++){x.beginPath();x.moveTo(6+i*30,352);x.lineTo(6+i*30,318);x.lineTo(16+i*30,306);x.lineTo(26+i*30,318);x.lineTo(26+i*30,352);x.fill()}x.fillRect(0,326,256,7);return new THREE.CanvasTexture(c)}
+function pr3Build(){const g=new THREE.Group();P3.g=g;scene.add(g);P3.hits=[];P3.walls=[];P3.occ=[];const Y=P3.Y,M=(col,o)=>std(col,Object.assign({roughness:.8},o||{})),
+    add=(geo,col,x,y,z,o)=>{const m=new THREE.Mesh(geo,M(col,o));m.position.set(x,Y+y,z);g.add(m);return m},
+    blob=(x,z,rx,rz,op=.13)=>{const m=new THREE.Mesh(new THREE.CircleGeometry(1,32),new THREE.MeshBasicMaterial({color:0x7a4f2e,transparent:true,opacity:op,depthWrite:false}));m.rotation.x=-Math.PI/2;m.scale.set(rx,rz,1);m.position.set(x,Y+.006,z);g.add(m)},
+    starM=(R,col,d=.1)=>new THREE.Mesh(new THREE.ExtrudeGeometry(p3StarGeo(R).parameters.shapes,{depth:d,bevelEnabled:false}),M(col)),
+    pumpkin=(col,x,z,r,sy)=>{const p=add(new THREE.SphereGeometry(r,32,20),col,x,r*sy,z,{roughness:.95});p.scale.set(1,sy,1);P3.occ.push(p);for(let i=0;i<6;i++){const t=new THREE.Mesh(new THREE.TorusGeometry(r*1.002,.025,6,40),M(new THREE.Color(col).multiplyScalar(.86)));t.rotation.y=i*Math.PI/6;p.add(t)}
+      const b=new THREE.Mesh(new THREE.SphereGeometry(r*.12,12,8),M(new THREE.Color(col).multiplyScalar(.8)));b.position.y=r*.98;p.add(b);blob(x,z,r*1.15,r*1.15);return p},
+    plant=(par,x,y,z,s=1)=>{const pot=new THREE.Mesh(new THREE.CylinderGeometry(.2*s,.15*s,.26*s,16),M('#e48c77'));pot.position.set(x,y+.13*s,z);par.add(pot);[[0,.36,0,.2],[.14,.3,.06,.15],[-.14,.31,-.04,.15],[.03,.44,-.1,.13],[-.05,.27,.13,.13]].forEach(([a,b,c,r])=>{const l=new THREE.Mesh(new THREE.SphereGeometry(r*s,12,10),M('#7cc46a'));l.position.set(x+a*s,y+b*s,z+c*s);par.add(l)})};
   P3.h=[...Array(P3.R)].map(()=>Array(P3.C).fill(0));const block=(r0,r1,c0,c1)=>{for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)P3.h[r][c]=-1};
-  block(0,0,1,4);block(5,6,0,1);block(1,2,8,9);for(let r=4;r<=6;r++)for(let c=5;c<=8;c++)P3.h[r][c]=2.1;P3.h[6][4]=.7;P3.h[5][4]=1.4;
-  // floor, rug, walls
-  add(new THREE.BoxGeometry(P3.C+.3,.3,P3.R+.3),'#d9b98f',0,-.2,0);
-  for(let r=0;r<P3.R;r++)for(let c=0;c<P3.C;c++){const h=P3.h[r][c];if(h<0)continue;const p=p3Pos(r,c,h);const t=new THREE.Mesh(new THREE.BoxGeometry(.96,.06,.96),std(h>=2?'#f6d9bd':h>0?'#fbf5e6':(r+c)%2?'#f3e6cf':'#efe0c6',{roughness:.9}));t.position.copy(p).setY(p.y-.03);t.userData.p3=[r,c];t.receiveShadow=true;g.add(t);P3.hits.push(t)}
-  const rug=new THREE.Mesh(new THREE.CircleGeometry(2.6,40),std('#b8a2d9',{roughness:1}));rug.rotation.x=-Math.PI/2;rug.position.set(1.2,Y+.004,2.2);g.add(rug);
-  const W=P3.C+.3,D=P3.R+.3,H=7,wall=(nx,nz)=>{const m=add(new THREE.BoxGeometry(nx?.15:W,H,nz?.15:D),'#f1d9cb',nx*W/2,H/2-.05,nz*D/2);m.userData.n=V(nx,0,nz);
-    const base=new THREE.Mesh(new THREE.BoxGeometry(nx?.04:W,.5,nz?.04:D),std('#b8a2d9'));base.position.set(-nx*.09,-H/2+.25,-nz*.09);m.add(base);P3.walls.push(m);return m};
+  block(0,0,1,4);block(5,6,0,1);block(1,2,8,9);block(5,5,9,9);for(let r=4;r<=6;r++)for(let c=5;c<=8;c++)P3.h[r][c]=2.1;P3.h[6][4]=.7;P3.h[5][4]=1.4;
+  // wooden floor
+  add(new THREE.BoxGeometry(P3.C+.3,.3,P3.R+.3),'#b9814f',0,-.2,0);
+  for(let r=0;r<P3.R;r++)for(let c=0;c<P3.C;c++){const h=P3.h[r][c];if(h<0)continue;const p=p3Pos(r,c,h);const t=new THREE.Mesh(new THREE.BoxGeometry(.97,.06,.97),M(h>=2?((r+c)%2?'#f8dcc4':'#f6d5ba'):h>0?'#fbf5e6':(r+c)%2?'#eebd8c':'#e8b481',{roughness:.9}));t.position.copy(p).setY(p.y-.03);t.userData.p3=[r,c];g.add(t);P3.hits.push(t)}
+  // rug with rings
+  [[2.7,'#b8a2d9'],[2.1,'#d3c4ea'],[1.5,'#b8a2d9'],[.9,'#d3c4ea']].forEach(([rad,col],i)=>{const rug=new THREE.Mesh(new THREE.CircleGeometry(rad,48),M(col,{roughness:1}));rug.rotation.x=-Math.PI/2;rug.position.set(-.6,Y+.004+i*.001,2.4);g.add(rug)});
+  // walls: peach, purple skirting, cream rail
+  const W=P3.C+.3,D=P3.R+.3,H=7,wall=(nx,nz)=>{const m=add(new THREE.BoxGeometry(nx?.15:W,H,nz?.15:D),'#f4d6c6',nx*W/2,H/2-.05,nz*D/2,{roughness:.95});m.userData.n=V(nx,0,nz);
+    const base=new THREE.Mesh(new THREE.BoxGeometry(nx?.06:W,.5,nz?.06:D),M('#a892d6'));base.position.set(-nx*.09,-H/2+.25,-nz*.09);m.add(base);
+    const rail=new THREE.Mesh(new THREE.BoxGeometry(nx?.05:W,.07,nz?.05:D),M('#c9b6e6'));rail.position.set(-nx*.1,-H/2+.53,-nz*.1);m.add(rail);P3.walls.push(m);return m};
   const back=wall(0,-1),left=wall(-1,0);wall(1,0);wall(0,1);
-  // window (left wall), with warm light
-  const wz=-1.5,frame=new THREE.Mesh(new THREE.BoxGeometry(.1,3.8,3.4),std('#e99d56'));frame.position.set(.1,.3,wz);left.add(frame);
-  const pane=new THREE.Mesh(new THREE.PlaneGeometry(3,3.4),new THREE.MeshBasicMaterial({color:0xcfeaf5}));pane.rotation.y=Math.PI/2;pane.position.set(.16,.3,wz);left.add(pane);P3.pane=pane;pane.userData.p3act='rack';P3.hits.push(pane);
-  [[0,0,3.4,.1],[0,0,.1,3]].forEach(([y,z,hh,ww])=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.08,hh,ww),std('#e99d56'));b.position.set(.18,.3+y,wz+z);left.add(b)});
-  const sill=new THREE.Mesh(new THREE.BoxGeometry(.5,.12,3.6),std('#fbf5e6'));sill.position.set(.3,-1.62,wz);left.add(sill);
+  // arched window on the left wall
+  const wz=-1.5,arch=(w,y0,y1)=>{const s=new THREE.Shape();s.moveTo(-w,y0);s.lineTo(w,y0);s.lineTo(w,y1);s.absarc(0,y1,w,0,Math.PI,false);s.lineTo(-w,y0);return s};
+  const fr=new THREE.Mesh(new THREE.ShapeGeometry(arch(1.68,-1.72,.85),24),M('#ef9a5b'));fr.rotation.y=Math.PI/2;fr.position.set(.085,0,wz);left.add(fr);
+  const pg=new THREE.ShapeGeometry(arch(1.5,-1.55,.85),24),uv=pg.attributes.uv,pp=pg.attributes.position;for(let i=0;i<uv.count;i++)uv.setXY(i,(pp.getX(i)+1.5)/3,(pp.getY(i)+1.55)/3.9);
+  const pane=new THREE.Mesh(pg,new THREE.MeshBasicMaterial({map:p3SkyTex()}));pane.rotation.y=Math.PI/2;pane.position.set(.1,0,wz);left.add(pane);P3.pane=pane;pane.userData.p3act='rack';P3.hits.push(pane);
+  [[.12,3.9,.1,.4,0],[.12,.1,3,-.2,0]].forEach(([dx,hh,ww,y,z])=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.06,hh,ww),M('#ef9a5b'));b.position.set(.13,y,wz+z);left.add(b)});
+  const sill=new THREE.Mesh(new THREE.BoxGeometry(.55,.14,3.7),M('#fbf5e6'));sill.position.set(.32,-1.66,wz);left.add(sill);plant(left,.34,-1.59,wz+1.3,1.1);
+  [['#8f7fd0',.34],['#e9c46e',.14],['#e48c77',-.04]].forEach(([c,z])=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.34,.5,.16),M(c));b.position.set(.34,-1.34,wz-1.2+z);left.add(b)});
   const sunL=new THREE.PointLight(0xffe6b0,.55,16);sunL.position.set(-3.5,Y+4,-1.5);g.add(sunL);P3.sunL=sunL;
-  // clock + shelf on the back wall
-  const ck=new THREE.Group();ck.position.set(1.6,1.6,.1);back.add(ck);const face=new THREE.Mesh(new THREE.CylinderGeometry(.75,.75,.1,36),std('#fff8e8'));face.rotation.x=Math.PI/2;ck.add(face);
-  const rim=new THREE.Mesh(new THREE.TorusGeometry(.75,.08,10,40),std('#63b3c2'));ck.add(rim);const mh=new THREE.Mesh(new THREE.BoxGeometry(.05,.6,.04),std('#e5484d'));mh.position.set(0,.3,.08);ck.add(mh);P3.hour=new THREE.Group();P3.hour.position.z=.1;ck.add(P3.hour);const hh=new THREE.Mesh(new THREE.BoxGeometry(.09,.42,.04),std('#3a2f24'));hh.position.y=.21;P3.hour.add(hh);
+  // clock on the back wall
+  const ck=new THREE.Group();ck.position.set(1.6,1.6,.1);back.add(ck);const face=new THREE.Mesh(new THREE.CylinderGeometry(.75,.75,.1,36),M('#fff8e8'));face.rotation.x=Math.PI/2;ck.add(face);
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(.75,.09,12,40),M('#4fb3b5'));ck.add(rim);for(let i=0;i<12;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(i%3?.03:.05,8,6),M('#6b5a45'));d.position.set(Math.sin(i*Math.PI/6)*.6,Math.cos(i*Math.PI/6)*.6,.06);ck.add(d)}
+  const mh=new THREE.Mesh(new THREE.BoxGeometry(.05,.56,.04),M('#e5484d'));mh.position.set(0,.28,.08);ck.add(mh);P3.hour=new THREE.Group();P3.hour.position.z=.1;ck.add(P3.hour);const hh=new THREE.Mesh(new THREE.BoxGeometry(.09,.4,.04),M('#3a2f24'));hh.position.y=.2;P3.hour.add(hh);
   [face,rim,mh,hh].forEach(m=>{m.userData.p3act='clock';P3.hits.push(m)});
-  const shelf=new THREE.Mesh(new THREE.BoxGeometry(2.6,.14,.6),std('#e48c77'));shelf.position.set(-2.4,1.2,.36);back.add(shelf);
-  [['#8bb86c',-.8,.5],['#e9c46e',-.45,.6],['#63b3c2',-.1,.45]].forEach(([c,x,hh])=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.28,hh,.4),std(c));b.position.set(-2.4+x,1.27+hh/2,.36);back.add(b)});
-  const star=new THREE.Mesh(new THREE.OctahedronGeometry(.26),std('#b197fc'));star.position.set(-1.6,1.55,.36);back.add(star);
-  // furniture
-  add(new THREE.BoxGeometry(3.9,1.5,.9),'#e3b17d',-2,.75,-3.5);[-3.3,-2,-.7].forEach(x=>add(new THREE.BoxGeometry(1.1,.5,.7),'#c98f5a',x,.45,-3.42));
-  add(new THREE.BoxGeometry(1.9,1.3,1.9),'#c98f5a',-4,.65,2);add(new THREE.BoxGeometry(2,.14,2),'#e3b17d',-4,1.36,2);
-  const pouf=add(new THREE.SphereGeometry(1,28,18),'#63b3c2',4,.5,-2);pouf.scale.set(1,.55,1);
-  const top=add(new THREE.CylinderGeometry(1,1,.24,48),'#f0c9a8',2,1.95,1.5);top.scale.set(2.25,1,1.75);add(new THREE.CylinderGeometry(.22,.3,1.85,16),'#e48c77',2,.92,1.5);add(new THREE.CylinderGeometry(.9,1,.12,28),'#e48c77',2,.06,1.5);
-  [[6,4,.7,['#3d7fd1']],[5,4,1.4,['#e5484d','#e9c46e']]].forEach(([r,c,h,cols])=>{cols.forEach((col,i)=>{const p=p3Pos(r,c,0);const b=new THREE.Mesh(new THREE.BoxGeometry(.94,h/cols.length-.04,.9),std(col));b.position.set(p.x,Y+(i+.5)*h/cols.length-.03,p.z);b.rotation.y=i*.12;g.add(b)})});
+  // coral wall shelves with books, a rocket, a star and a trailing plant
+  [[1.3,.0],[-.1,.0]].forEach(([y],i)=>{const sh=new THREE.Mesh(new THREE.BoxGeometry(2.6,.16,.62),M('#ef8f73'));sh.position.set(-2.4,y,.38);back.add(sh)});
+  [['#8f7fd0',-.9,.56],['#e9c46e',-.66,.62],['#63b3c2',-.42,.5],['#e48c77',-.2,.58]].forEach(([c,x,h])=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.2,h,.4),M(c));b.position.set(-2.4+x,-.02+h/2,.38);back.add(b)});
+  const ballS=new THREE.Mesh(new THREE.SphereGeometry(.24,18,14),M('#f0cf8a'));ballS.position.set(-1.6,.22,.4);back.add(ballS);
+  const rk=new THREE.Group();rk.position.set(-2.5,1.38,.4);back.add(rk);const rb=new THREE.Mesh(new THREE.CylinderGeometry(.16,.18,.5,16),M('#fbf5e6'));rb.position.y=.3;rk.add(rb);const rn=new THREE.Mesh(new THREE.ConeGeometry(.16,.28,16),M('#e5644f'));rn.position.y=.69;rk.add(rn);
+  [-1,1].forEach(sx=>{const f=new THREE.Mesh(new THREE.ConeGeometry(.1,.24,10),M('#e5644f'));f.position.set(sx*.2,.14,0);rk.add(f)});const rw=new THREE.Mesh(new THREE.SphereGeometry(.06,10,8),M('#63b3c2'));rw.position.set(0,.36,.15);rk.add(rw);
+  const st1=starM(.24,'#a892d6',.12);st1.position.set(-1.7,1.62,.34);back.add(st1);plant(back,-3.3,1.38,.4,1);for(let i=0;i<7;i++){const l=new THREE.Mesh(new THREE.SphereGeometry(.09,10,8),M('#7cc46a'));l.position.set(-3.42+Math.sin(i*1.3)*.07,1.3-i*.2,.62);back.add(l)}
+  // cubby shelf (wood, rounded top) with books, a star, a little house and a rainbow
+  const cx=-2,cz=-3.5,wood='#eab98a',woodD='#d9a070',cub=(w,h,d,x,y,z,col=wood)=>add(new THREE.BoxGeometry(w,h,d),col,cx+x,y,cz+z);
+  P3.occ.push(cub(3.9,1.7,.9,0,.85,0,woodD));g.children[g.children.length-1].visible=false;cub(3.9,1.7,.08,0,.85,-.4,woodD);cub(3.9,.12,.9,0,.06,0);cub(3.9,.12,.9,0,.86,0);cub(4.0,.14,.94,0,1.67,0);[-1.9,0,1.9].forEach(x=>cub(.12,1.7,.9,x,.85,0));blob(cx,cz+.3,2.2,.75);
+  [['#8f7fd0',-1.6,.5],['#e9c46e',-1.38,.56],['#e48c77',-1.16,.46],['#63b3c2',-.94,.52]].forEach(([c,x,h])=>cub(.18,h,.5,x,.92+h/2,.1,c));
+  const st2=starM(.3,'#f2c14e',.14);st2.position.set(cx-.45,Y+1.25,cz+.1);g.add(st2);
+  cub(.6,.4,.5,1,1.12,.1,'#fbf5e6');const roof=add(new THREE.ConeGeometry(.5,.34,4),'#e5644f',cx+1,1.49,cz+.1);roof.rotation.y=Math.PI/4;cub(.14,.2,.02,1,1.02,.36,'#c98f5a');
+  [['#e48c77',-1.5,.26],['#ef9a5b',-1.5,.4]].forEach(([c,x,y])=>cub(.7,.13,.55,x,y-.07,.1,c));
+  [[.52,'#a892d6'],[.38,'#ef8f73'],[.24,'#f2c14e']].forEach(([r,c])=>{const a=new THREE.Mesh(new THREE.TorusGeometry(r,.07,10,24,Math.PI),M(c));a.position.set(cx+.95,Y+.13,cz+.12);g.add(a)});
+  // yellow pouf, teal pouf, teal chair
+  pumpkin('#f2c14e',-4,2,1.05,.72);pumpkin('#4fb3b5',4,-2,1,.62);
+  const chx=4.5,chz=1.5;add(new THREE.BoxGeometry(.86,.16,.86),'#4fb3b5',chx,1.2,chz);P3.occ.push(add(new THREE.BoxGeometry(.16,1.3,.86),'#4fb3b5',chx+.36,1.9,chz));[[-.32,-.32],[.32,-.32],[-.32,.32],[.32,.32]].forEach(([a,b])=>add(new THREE.CylinderGeometry(.06,.06,1.14,10),'#3a9698',chx+a,.57,chz+b));blob(chx,chz,.6,.6);
+  // the table: peach top, coral rim, purple legs
+  P3.occ.push(add(new THREE.BoxGeometry(4.2,.2,3.2),'#f8d9c0',2,1.94,1.5));add(new THREE.BoxGeometry(4.34,.12,3.34),'#ef8f73',2,1.86,1.5);
+  [[-1.8,-1.3],[1.8,-1.3],[-1.8,1.3],[1.8,1.3]].forEach(([a,b])=>add(new THREE.CylinderGeometry(.14,.1,1.8,14),'#a892d6',2+a,.9,1.5+b));blob(2,1.5,2.3,1.8,.16);
+  // books that make the stairs up to the table
+  [[6,4,.7,['#63b3c2']],[5,4,1.4,['#e5644f','#f2c14e']]].forEach(([r,c,h,cols])=>{cols.forEach((col,i)=>{const p=p3Pos(r,c,0);const b=new THREE.Mesh(new THREE.BoxGeometry(.94,h/cols.length-.04,.9),M(col));b.position.set(p.x,Y+(i+.5)*h/cols.length-.03,p.z);b.rotation.y=i*.12;g.add(b);P3.occ.push(b)})});
   // the cube
-  const F=['#e48c77','#e99d56','#e2dbc9','#e9c46e','#8bb86c','#63b3c2'].map(c=>new THREE.MeshStandardMaterial({map:p3FaceTex(c),roughness:.5}));
-  const cb=new THREE.Mesh(new THREE.BoxGeometry(.86,.86,.86),F);cb.userData.p3cube=true;cb.castShadow=true;g.add(cb);P3.cubeM=cb;P3.hits.push(cb);cb.position.copy(p3Pos(P3.cube[0],P3.cube[1])).setY(Y+.43);p3Props(g,back,left);p3Refresh()}
+  const F=['#ef8f73','#f2a65a','#fbf5e6','#f2c14e','#8bc47a','#63b3c2'].map(c=>new THREE.MeshStandardMaterial({map:p3FaceTex(c),roughness:.5}));
+  const cb=new THREE.Mesh(new THREE.BoxGeometry(.86,.86,.86),F);cb.userData.p3cube=true;g.add(cb);P3.cubeM=cb;P3.hits.push(cb);cb.position.copy(p3Pos(P3.cube[0],P3.cube[1])).setY(Y+.43);p3Props(g,back,left);p3Refresh()}
 const p3Free=(r,c)=>r>=0&&r<P3.R&&c>=0&&c<P3.C&&P3.h[r][c]>=0&&!(P3.cube[0]===r&&P3.cube[1]===c)&&!p3Solid(r,c);
 const p3Step=(a,b)=>p3Free(b[0],b[1])&&Math.abs(P3.h[a[0]][a[1]]-P3.h[b[0]][b[1]])<=.75;
 async function p3Walk(path){for(const[r,c]of path){const from=player.position.clone(),to=p3Pos(r,c).setY(P3.Y+P3.h[r][c]+.12),up=Math.abs(to.y-from.y)>.1;player.rotation.set(0,Math.atan2(c-P3.at[1],r-P3.at[0]),0);
@@ -2231,7 +2279,7 @@ function pr3Start(){if(room)clearRoom();const old=document.getElementById('prGam
   where='playroom';cube.visible=false;document.body.classList.add('playroom-end','pr3');document.getElementById('endCard').classList.remove('on');pr3Build();
   scene.attach(player);player.quaternion.identity();player.rotation.set(0,0,0);body.rotation.set(-Math.PI/2,0,0);player.position.copy(p3Pos(7,3)).setY(P3.Y+.12);
   let hn=document.getElementById('prHint');if(!hn){hn=document.createElement('div');hn.id='prHint';document.body.appendChild(hn)}
-  az=18;el=20;viewZoom=1;camSnap();let rb=document.getElementById('p3reset');if(!rb){rb=document.createElement('button');rb.id='p3reset';rb.textContent='↺ Cube back';rb.onclick=p3ResetCube;document.body.appendChild(rb)}
+  az=18;el=25;viewZoom=1;camSnap();let rb=document.getElementById('p3reset');if(!rb){rb=document.createElement('button');rb.id='p3reset';rb.textContent='↺ Cube back';rb.onclick=p3ResetCube;document.body.appendChild(rb)}let hb=document.getElementById('p3hint');if(!hb){hb=document.createElement('button');hb.id='p3hint';hb.textContent='💡 Hint';hb.onclick=p3Hint;document.body.appendChild(hb)}
   prSay('The imagination is over, but the cube is still here. Find where it belongs. Tap things in the room, and push the cube.');hud()}
 
 function ypWin(msg){const R=room;if(R.done)return;R.done=true;hud();setTimeout(()=>{if(room!==R)return;toast(msg||'SOLVED!');markSolved(R.e)},500)}
@@ -2350,7 +2398,8 @@ async function useItem(item){act();if(busy)return;if(item.power)return usePower(
 let az=35,el=32,viewZoom=1;const camLook=V(0,0,0);
 function faceCamTo(n){if(Math.abs(n.y)>.5){el=n.y>0?55:-55}else{el=25;az=Math.atan2(n.x,n.z)*180/Math.PI+20}}
 function camGoal(){let tgt,d,e=el;
-  if(where==='playroom'&&P3.g){const won=PR.won,dd=(won?7.5:3.6)*viewZoom,a=az*Math.PI/180,er=Math.max(won?18:4,Math.min(70,el))*Math.PI/180,tg=won&&P3.kal?P3.kal.position.clone():player.position.clone().add(V(0,.55,0)),pos=tg.clone().add(V(Math.sin(a)*Math.cos(er)*dd,Math.sin(er)*dd,Math.cos(a)*Math.cos(er)*dd));
+  if(where==='playroom'&&P3.g){const won=PR.won,dd=(won?7.5:4.1)*viewZoom,a=az*Math.PI/180,er=Math.max(won?18:4,Math.min(70,el))*Math.PI/180,tg=won&&P3.kal?P3.kal.position.clone():player.position.clone().add(V(0,.55,0)),pos=tg.clone().add(V(Math.sin(a)*Math.cos(er)*dd,Math.sin(er)*dd,Math.cos(a)*Math.cos(er)*dd));
+    if(!won&&P3.occ){const dir=pos.clone().sub(tg),L=dir.length();dir.normalize();P3.ray=P3.ray||new THREE.Raycaster();P3.ray.set(tg,dir);P3.ray.far=L;const hit=P3.ray.intersectObjects(P3.occ,false)[0];if(hit)pos.copy(tg).add(dir.multiplyScalar(Math.max(.7,hit.distance-.3)))}
     pos.y=Math.max(P3.Y+.35,Math.min(P3.Y+6.6,pos.y));return{tgt:tg,pos}}
   if(where==='house'){const dd=HOUSE_DIST*viewZoom*Math.max(1,1.15/cam.aspect),a=az*Math.PI/180,er=el*Math.PI/180,tg=house&&house.layout==='rows'?V(-3.4,1.4,0):V(0,0,0);return{tgt:tg,pos:tg.clone().add(V(Math.sin(a)*Math.cos(er)*dd,Math.sin(er)*dd,Math.cos(a)*Math.cos(er)*dd))}}
   if(where==='surface'){tgt=player.getWorldPosition(V(0,0,0)).multiplyScalar(.4);d=8.2}
@@ -2495,8 +2544,8 @@ function toast(s,duration=2000){if(!s)return;const el=$('toast');el.innerHTML=s.
     '<p><b>Left-click</b> a tile to walk there. WASD also walks.</p><p><b>Right-click</b> a tile to turn its path.</p><p><b>Drag</b> the cube to turn a row and join the paths.</p><p>Standing on a door? <b>Click it again</b> or press Enter to go in.</p><p><b>Drag</b> empty space to look around, <b>scroll</b> to zoom.</p>')+
     '<p>Every room you solve fills a tile of the big key. Fill all five colours, then find the green door.</p>';hc.classList.add('open')};
   document.getElementById('howtoClose').onclick=()=>hc.classList.remove('open');
-  mp.addEventListener('click',e=>{const m=e.target.dataset.m;if(!m)return;mp.classList.remove('open');
-    if(m==='howto')howto();if(m==='explorer'){const b=document.getElementById('cs-open');if(b)b.click()}
+  mp.addEventListener('click',e=>{const m=e.target.dataset.m;if(!m)return;if(m!=='newgame')mp.classList.remove('open');
+    if(m==='howto')howto();if(m==='newgame'){const b=e.target;if(b.dataset.arm){newGame()}else{b.dataset.arm='1';b.textContent='Tap again to erase progress';mp.classList.add('open');setTimeout(()=>{delete b.dataset.arm;b.textContent='Start over'},3500)}return}if(m==='explorer'){const b=document.getElementById('cs-open');if(b)b.click()}
     if(m==='dev'){const a=document.getElementById('devlink');if(a)location.href=a.getAttribute('href')}
     if(m==='quick'){document.body.classList.toggle('devquick');hud()}});
   if(new URLSearchParams(location.search).get('dev')==='1')document.body.classList.add('devquick');window.showHowTo=howto})();
@@ -2664,7 +2713,48 @@ function houseClick(ev){const r=ren.domElement.getBoundingClientRect();ndc.set((
   const go=()=>{if(!(ENT.length&&started&&where==='surface'&&!busy))return setTimeout(go,200);buildHouse()};setTimeout(go,400)})();
 (function(){const spec=new URLSearchParams(location.search).get('room');if(!spec)return;const t=document.getElementById('title');if(t)t.style.display='none';csResolve();
   const go=()=>{if(!(ENT.length&&started&&where==='surface'&&!busy))return setTimeout(go,200);spec==='playroom'?startPlayroom():spec==='playroom2d'?startPlayroom2D():devOpenEntry(spec)};setTimeout(go,400)})();
-document.getElementById('t-start').onclick=()=>{document.getElementById('title').classList.add('hide');setTimeout(()=>document.getElementById('title').style.display='none',460);csShow()};
+// ================= SAVE · progress is kept between visits (solved rooms, keys, numbers) =================
+const SAVE={key:'mc-save-v1',on:!/[?&](room|house|dev)=/.test(location.search),loading:false};
+function saveData(){const ent={};ENT.forEach(e=>{const s={};if(e.solved)s.s=1;if(e.level){s.level=e.level;if(e.unlockedValues&&e.unlockedValues.size)s.unlocked=[...e.unlockedValues]}if(Number.isInteger(e.solarLevel))s.solarLevel=e.solarLevel;if(Number.isInteger(e.ypLevel))s.ypLevel=e.ypLevel;if(Object.keys(s).length)ent[e.id]=s});
+  return{v:1,t:Date.now(),ent,key:JSON.parse(JSON.stringify(KEY_PROGRESS)),wv:whiteVisitCount,ov:orangeVisits,yv:Object.assign({},ypVisits),f:{tutDone,visitedTut,blueTutorialDone},
+    inv:inv.filter(x=>x.kind==='num').map(x=>({v:x.v,owner:x.owner})),orbs:[...NUMBER_ORBS.map(o=>o.reward),...orbRewardQueue].map(r=>({id:r.id,value:r.value})),rel:[...releasedMazeLevels],stage:where==='playroom'?(PR.won?'done':'playroom'):'cube'}}
+function saveGame(){if(!SAVE.on||SAVE.loading||devBypass||!started||!ENT.length||where==='house')return;try{const d=saveData();if(!Object.keys(d.ent).length&&d.stage==='cube'&&!d.inv.length)return;localStorage.setItem(SAVE.key,JSON.stringify(d))}catch(e){}}
+function savePeek(){try{const d=JSON.parse(localStorage.getItem(SAVE.key)||'null');return d&&d.v===1&&d.stage!=='done'?d:null}catch(e){return null}}
+function saveClear(){try{localStorage.removeItem(SAVE.key)}catch(e){}}
+function loadGame(d){SAVE.loading=true;try{
+    whiteVisitCount=d.wv||0;orangeVisits=d.ov||0;Object.assign(ypVisits,d.yv||{});const f=d.f||{};tutDone=!!f.tutDone;visitedTut=!!f.visitedTut;blueTutorialDone=!!f.blueTutorialDone;
+    NUMBER_ORBS.forEach(x=>x.g.parent&&x.g.parent.remove(x.g));NUMBER_ORBS=[];orbRewardQueue=[];usedOrbSlots.clear();releasedMazeLevels.clear();(d.rel||[1]).forEach(l=>releasedMazeLevels.add(l));
+    ENT.forEach(e=>{const s=(d.ent||{})[e.id];if(!s)return;const col=colorRole(e);
+      if(col==='white'&&s.level){initWhiteEntry(e,s.level);e.unlockedValues=new Set(s.unlocked||[]);e.visited=true;if(!s.s&&!isCenter(e))setEntranceIcon(e,`W${e.level}`,'#fff0b5','#8b5a00')}
+      if(Number.isInteger(s.solarLevel))e.solarLevel=s.solarLevel;if(Number.isInteger(s.ypLevel))e.ypLevel=s.ypLevel;
+      if(s.s){e.keyAwarded=true;if(col==='white'){e.sudokuSolved=true;e.traversalDone=true}markSolved(e)}});
+    KEY_COLORS.forEach(c=>{if(d.key&&d.key[c])Object.assign(KEY_PROGRESS[c],d.key[c])});
+    inv=inv.filter(x=>x.kind!=='num').concat((d.inv||[]).map(x=>itemOf('num',x.v,x.owner)));
+    (d.orbs||[]).forEach(reward=>{let st=orbSlots.find(s=>!usedOrbSlots.has(s.id)&&!NUMBER_ORBS.some(o=>o.st===s));if(!st)st=orbSlots.find(s=>!NUMBER_ORBS.some(o=>o.st===s));if(!st){orbRewardQueue.push(reward);return}usedOrbSlots.add(st.id);spawnNumberOrb(reward,st)});
+    activeWhite=null;leaveGlow=false;refreshProgressIcons();refreshGoal();hud()}catch(err){console.warn('load failed',err)}SAVE.loading=false;
+  if(d.stage==='playroom')startPlayroom();else toast('Welcome back\nYour progress is restored',2600)}
+setInterval(saveGame,4000);addEventListener('pagehide',saveGame);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame()});
+function newGame(){saveClear();try{localStorage.removeItem('mc-tut')}catch(e){}SAVE.on=false;location.href=location.pathname}
+// ================= FIRST STEPS · a four-step guide the first time you play =================
+const TUT={on:false,step:0,spin:0,base:null};
+function tutStart(){try{if(localStorage.getItem('mc-tut'))return}catch(e){}if(!SAVE.on)return;TUT.on=true;TUT.step=0;TUT.spin=0;TUT.base={turns:myTurns.length,on};let c=document.getElementById('tutCard');if(!c){c=document.createElement('div');c.id='tutCard';document.body.appendChild(c)}tutDraw();
+  TUT.iv=setInterval(()=>{if(!TUT.on)return;const s=TUT.step;if(s===0&&TUT.spin>0)tutNext();else if(s===1&&myTurns.length>TUT.base.turns)tutNext();else if(s===2&&on!==TUT.base.on&&!busy)tutNext();else if(s===3&&where==='room')tutEnd();
+    const tc=document.getElementById('tutCard');if(tc)tc.style.display=where==='surface'?'flex':'none'},250)}
+function tutNext(){TUT.step++;TUT.base={turns:myTurns.length,on};tutDraw()}
+function tutEnd(){TUT.on=false;clearInterval(TUT.iv);try{localStorage.setItem('mc-tut','1')}catch(e){}const c=document.getElementById('tutCard');if(c)c.remove()}
+function tutDraw(){const c=document.getElementById('tutCard');if(!c)return;const T=[
+    coarse?['Turn a tile','<b>Hold</b> your finger on any tile. Its path turns.']:['Turn a tile','<b>Right-click</b> any tile. Its path turns.'],
+    coarse?['Turn a whole row','<b>Swipe</b> across the cube. A row of rooms turns together.']:['Turn a whole row','<b>Drag</b> across the cube. A row of rooms turns together.'],
+    coarse?['Walk','<b>Tap</b> a tile that your path reaches. The explorer walks there.']:['Walk','<b>Left-click</b> a tile that your path reaches. The explorer walks there.'],
+    coarse?['Go inside','Join the paths to the <b>glowing tile</b>, walk onto it, then tap it again.']:['Go inside','Join the paths to the <b>glowing tile</b>, walk onto it, then click it again.']][TUT.step];
+  c.innerHTML=`<div class="tn">${TUT.step+1}<span>/4</span></div><div class="tt"><b>${T[0]}</b><p>${T[1]}</p></div><button id="tutSkip">Skip</button>`;c.querySelector('#tutSkip').onclick=tutEnd;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}
+(function(){const d=savePeek(),t=document.getElementById('title'),sb=document.getElementById('t-start');
+  const begin=()=>{t.classList.add('hide');setTimeout(()=>t.style.display='none',460)};
+  const whenReady=fn=>{const go=()=>{if(!(ENT.length&&started&&where==='surface'&&!busy))return setTimeout(go,200);fn()};setTimeout(go,300)};
+  if(d&&SAVE.on){const n=Object.values(d.ent||{}).filter(x=>x.s).length,cb=document.createElement('button');cb.id='t-continue';cb.innerHTML=`Continue<small>${d.stage==='playroom'?'the playroom':n+' / 26 rooms'}</small>`;sb.textContent='New game';sb.classList.add('second');sb.before(cb);
+    cb.onclick=()=>{begin();applyExplorer();csResolve();whenReady(()=>loadGame(d))};sb.onclick=()=>{saveClear();try{localStorage.removeItem('mc-tut')}catch(e){}begin();csShow();charReady.then(()=>whenReady(tutStart))}}
+  else sb.onclick=()=>{begin();csShow();charReady.then(()=>whenReady(tutStart))}})();
+
 </script>
 </body>
 </html>
