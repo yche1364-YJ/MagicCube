@@ -127,8 +127,8 @@
   body.playroom-end #bar,body.playroom-end #gest,body.playroom-end #help{display:none!important}
   body.playroom-end #playroomBg{inset:0}body.playroom-end #playroomScene{transform:none}body.playroom-end #wallClock,body.playroom-end #inv{display:none!important}
   body.pr3.pr3-eve{background:radial-gradient(circle at 50% 35%,#a394bf,#5d4f80)}body.pr3.pr-won{background:radial-gradient(circle at 50% 40%,#fffdf4,#f6e3c8)}body.pr3{transition:background 1s}
-  #p3hint{position:fixed;left:14px;bottom:58px;z-index:32;border:1.5px solid #e2d6bd;border-radius:999px;background:rgba(251,246,234,.95);color:#4a3d2f;font:700 13px -apple-system,Segoe UI,sans-serif;padding:8px 14px;cursor:pointer}@media (orientation:portrait){#p3hint{bottom:auto;top:70px;left:auto;right:10px}}
-  #p3reset{position:fixed;left:14px;bottom:16px;z-index:32;border:1.5px solid #e2d6bd;border-radius:999px;background:rgba(251,246,234,.95);color:#4a3d2f;font:700 13px -apple-system,Segoe UI,sans-serif;padding:8px 14px;cursor:pointer}@media (orientation:portrait){#p3reset{bottom:auto;top:70px;left:10px}}
+  #p3hint{position:fixed;left:14px;bottom:58px;z-index:32;border:1.5px solid #e2d6bd;border-radius:999px;background:rgba(251,246,234,.95);color:#4a3d2f;font:700 13px -apple-system,Segoe UI,sans-serif;padding:8px 14px;cursor:pointer}@media (orientation:portrait){#p3hint{bottom:16px;left:auto;right:10px}}
+  #p3reset{position:fixed;left:14px;bottom:16px;z-index:32;border:1.5px solid #e2d6bd;border-radius:999px;background:rgba(251,246,234,.95);color:#4a3d2f;font:700 13px -apple-system,Segoe UI,sans-serif;padding:8px 14px;cursor:pointer}@media (orientation:portrait){#p3reset{bottom:16px;left:10px}}
   body.pr3 #playroomBg{display:none}body.pr3{background:radial-gradient(circle at 50% 35%,#fbf6ea,#e9dcc4)}
   #prGame{position:fixed;inset:0;z-index:30}#prSvg{width:100%;height:100%;display:block}
   #prSvg .prh{cursor:pointer}#prSvg .prl rect{fill:rgba(251,246,234,.92);stroke:#e2d6bd;stroke-width:2}#prSvg .prl text{font:700 20px -apple-system,Segoe UI,sans-serif;fill:#4a3d2f}
@@ -2399,7 +2399,7 @@ async function useItem(item){act();if(busy)return;if(item.power)return usePower(
 let az=35,el=32,viewZoom=1;const camLook=V(0,0,0);
 function faceCamTo(n){if(Math.abs(n.y)>.5){el=n.y>0?55:-55}else{el=25;az=Math.atan2(n.x,n.z)*180/Math.PI+20}}
 function camGoal(){let tgt,d,e=el;
-  if(where==='playroom'&&P3.g){const won=PR.won,dd=(won?7.5:4.1)*viewZoom,a=az*Math.PI/180,er=Math.max(won?18:4,Math.min(70,el))*Math.PI/180,tg=won&&P3.kal?P3.kal.position.clone():player.position.clone().add(V(0,.55,0)),pos=tg.clone().add(V(Math.sin(a)*Math.cos(er)*dd,Math.sin(er)*dd,Math.cos(a)*Math.cos(er)*dd));
+  if(where==='playroom'&&P3.g){const won=PR.won,dd=(won?7.5:4.1)*viewZoom*(innerWidth<innerHeight?1.4:1),a=az*Math.PI/180,er=Math.max(won?18:4,Math.min(70,el))*Math.PI/180,tg=won&&P3.kal?P3.kal.position.clone():player.position.clone().add(V(0,.55,0)),pos=tg.clone().add(V(Math.sin(a)*Math.cos(er)*dd,Math.sin(er)*dd,Math.cos(a)*Math.cos(er)*dd));
     if(!won&&P3.occ){const dir=pos.clone().sub(tg),L=dir.length();dir.normalize();P3.ray=P3.ray||new THREE.Raycaster();P3.ray.set(tg,dir);P3.ray.far=L;const hit=P3.ray.intersectObjects(P3.occ,false)[0];if(hit)pos.copy(tg).add(dir.multiplyScalar(Math.max(.7,hit.distance-.3)))}
     pos.y=Math.max(P3.Y+.35,Math.min(P3.Y+6.6,pos.y));return{tgt:tg,pos}}
   if(where==='house'){const dd=HOUSE_DIST*viewZoom*Math.max(1,1.15/cam.aspect),a=az*Math.PI/180,er=el*Math.PI/180,tg=house&&house.layout==='rows'?V(-3.4,1.4,0):V(0,0,0);return{tgt:tg,pos:tg.clone().add(V(Math.sin(a)*Math.cos(er)*dd,Math.sin(er)*dd,Math.cos(a)*Math.cos(er)*dd))}}
