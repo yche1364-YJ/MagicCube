@@ -2129,7 +2129,7 @@ function puppetShadow(){const R=room;if(!R||!R.walls)return;const W=3*S,H=2.6,to
     x.setLineDash(ok?[]:[11,8]);x.lineWidth=ok?9:8;x.strokeStyle=ok?'rgba(63,166,107,.95)':'rgba(58,47,36,.9)';path();x.stroke();x.lineWidth=ok?4:4.5;x.strokeStyle=ok?'#d6ffe4':'#ffffff';path();x.stroke()});x.setLineDash([]);w.tex.needsUpdate=true}
 function puppetLampSet(i,quiet){const R=room;if(!R||R.g!=='puppet')return;R.lampH=Math.max(0,Math.min(PUPPET_H.length-1,i));const h=PUPPET_H[R.lampH];R.lampL.y=RY+h;R.lampHead.position.y=h;
   R.lampSpot.position.copy(R.lampL);R.lampSpot.target.position.set(R.lampL.x,RY+h+(1-h)*.6,-1.5*S);R.lampCone.position.set(R.lampL.x,RY+h+(1-h)*.28,R.lampL.z-1.72);R.lampCone.rotation.x=Math.PI/2-Math.atan2((1-h)*.6,3.45);
-  R.objs=[...R.lampParts,...R.stools.flatMap(s=>(s.meshes||[]).flatMap(m=>m.children))];puppetShadow();if(!quiet){ypDraw();puppetCheck();hud()}}
+  if(typeof puppetObjs==='function'&&R.lampParts&&R.stools)puppetObjs(R);else R.objs=[...R.lampParts,...R.stools.flatMap(s=>(s.meshes||[]).flatMap(m=>m.children))];puppetShadow();if(!quiet){ypDraw();puppetCheck();hud()}}
 function puppetLamp(d){const R=room;if(!R||R.g!=='puppet'||R.done||busy)return;act();const n=R.lampH+d;if(n<0||n>=PUPPET_H.length){toast(d>0?'The lamp is already at the top':'The lamp is already at the bottom');return}if(typeof SFX!=='undefined')SFX.play('tick');puppetLampSet(n)}
 function puppetTurn(){puppetLamp(room&&room.lampH>=PUPPET_H.length-1?-(PUPPET_H.length-1):1)}
 function puppetSetStool(i){const R=room,st=R.stools[i];(st.meshes||[]).forEach(m=>roomG.remove(m));st.meshes=puppetStackMeshes(st.stack,st.at);st.meshes.forEach(m=>m.children.forEach(c=>{c.userData.stool=i}));
