@@ -125,6 +125,7 @@
   #bloom.on{opacity:1;transform:scale(2.6)}
   body.playroom-end #bar,body.playroom-end #gest,body.playroom-end #help{display:none!important}
   body.playroom-end #playroomBg{inset:0}body.playroom-end #playroomScene{transform:none}body.playroom-end #wallClock,body.playroom-end #inv{display:none!important}
+  body.pr3 #playroomBg{display:none}body.pr3{background:radial-gradient(circle at 50% 35%,#fbf6ea,#e9dcc4)}
   #prGame{position:fixed;inset:0;z-index:30}#prSvg{width:100%;height:100%;display:block}
   #prSvg .prh{cursor:pointer}#prSvg .prl rect{fill:rgba(251,246,234,.92);stroke:#e2d6bd;stroke-width:2}#prSvg .prl text{font:700 20px -apple-system,Segoe UI,sans-serif;fill:#4a3d2f}
   #prSvg .prh:hover .prl rect{fill:#fff}
@@ -1071,7 +1072,7 @@ async function walkTo(st){if(st===on)return;arrived=false;const path=bfs(s=>s===
 function arrivedSurface(){arrived=true;const orb=NUMBER_ORBS.find(x=>x.st===on);if(orb){collectNumberOrb(orb)}else if(entAt(on)){toast((on===goal?'You found it!\n':'A room entrance\n')+(coarse?'Tap Go inside':'Press Enter or click it to go inside'))}hud()}
 // arrow keys: pick the tile direction that best matches the screen direction
 const camDir=k=>{const r=V(1,0,0).applyQuaternion(cam.quaternion),u=V(0,1,0).applyQuaternion(cam.quaternion);return k==='up'?u:k==='down'?u.negate():k==='right'?r:r.negate()};
-async function keyStep(k){if(busy||turning)return;act();const want=camDir(k);
+async function keyStep(k){if(busy||turning)return;act();if(where==='playroom'){if(P3.g)p3Key(k);return}const want=camDir(k);
   if(where==='room'&&room&&room.kind==='sudoku6'&&room.phase==='floor'){
     const w0=V(want.x,0,want.z),dirs=[[V(0,0,-1),-1,0],[V(0,0,1),1,0],[V(1,0,0),0,1],[V(-1,0,0),0,-1]],d=dirs.reduce((a,b)=>b[0].dot(w0)>a[0].dot(w0)?b:a);
     if(!room.current){if(d[1]!==0||d[2]!==1)return toast('Move toward the board to step onto the glowing tile');const[r,c]=room.route[0];return walkSudokuFloor(r,c)}
@@ -2071,11 +2072,68 @@ function prClick(ev){if(PR.won)return;const g=ev.target.closest('[data-a]');if(!
   if(a==='cube'){prSay('This is the cube you imagined inside. Tap a mark to put it there.')}
   if(a==='spot'){prPlace(Number(g.dataset.i));return}
   prRender()}
-function startPlayroom(){if(room)clearRoom();where='playroom';cube.visible=false;document.body.classList.add('playroom-end');document.getElementById('endCard').classList.remove('on');
+function startPlayroom(){pr3Start()}
+function startPlayroom2D(){if(P3.g){scene.remove(P3.g);P3.g=null}document.body.classList.remove('pr3');const oh=document.getElementById('prHint');if(oh&&!oh.closest('#prGame'))oh.remove();if(room)clearRoom();where='playroom';cube.visible=false;document.body.classList.add('playroom-end');document.getElementById('endCard').classList.remove('on');
   Object.assign(PR,{t:0,m:0,film:0,toy:0,cube:-1,won:false});let g=document.getElementById('prGame');
   if(!g){g=document.createElement('div');g.id='prGame';g.innerHTML='<svg id="prSvg" viewBox="0 0 1672 941"></svg><div id="prHint"></div>';document.body.appendChild(g);g.querySelector('svg').addEventListener('click',prClick);
     const fit=()=>g.querySelector('svg').setAttribute('preserveAspectRatio',innerHeight>innerWidth?'xMidYMid meet':'xMidYMid slice');addEventListener('resize',fit);fit()}
   prSay('The imagination is over, but the cube is still here. Find where it belongs. Tap the things in the room.');prRender();hud();dispatchEvent(new Event('resize'))}
+// ================= THE PLAYROOM IN 3D (prototype) · a tiny explorer in a giant room =================
+const P3={Y:-140,R:8,C:10,g:null,h:[],at:[7,3],cube:[4,2],hits:[],walls:[]};
+const p3Pos=(r,c,h)=>V(c-(P3.C-1)/2,P3.Y+(h===undefined?P3.h[r][c]:h),r-(P3.R-1)/2);
+function p3FaceTex(col){const c=document.createElement('canvas');c.width=c.height=192;const x=c.getContext('2d');x.fillStyle='#5d6070';x.fillRect(0,0,192,192);x.fillStyle=col;for(let i=0;i<3;i++)for(let j=0;j<3;j++){x.beginPath();x.roundRect?x.roundRect(6+i*62,6+j*62,56,56,10):x.rect(6+i*62,6+j*62,56,56);x.fill()}return new THREE.CanvasTexture(c)}
+function pr3Build(){const g=new THREE.Group();P3.g=g;scene.add(g);P3.hits=[];P3.walls=[];const Y=P3.Y,add=(geo,col,x,y,z,o)=>{const m=new THREE.Mesh(geo,std(col,Object.assign({roughness:.75},o||{})));m.position.set(x,Y+y,z);g.add(m);return m};
+  P3.h=[...Array(P3.R)].map(()=>Array(P3.C).fill(0));const block=(r0,r1,c0,c1)=>{for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)P3.h[r][c]=-1};
+  block(0,0,1,4);block(5,6,0,1);block(1,2,8,9);for(let r=4;r<=6;r++)for(let c=5;c<=8;c++)P3.h[r][c]=2.1;P3.h[6][4]=.7;P3.h[5][4]=1.4;
+  // floor, rug, walls
+  add(new THREE.BoxGeometry(P3.C+.3,.3,P3.R+.3),'#d9b98f',0,-.2,0);
+  for(let r=0;r<P3.R;r++)for(let c=0;c<P3.C;c++){const h=P3.h[r][c];if(h<0)continue;const p=p3Pos(r,c,h);const t=new THREE.Mesh(new THREE.BoxGeometry(.96,.06,.96),std(h>=2?'#f6d9bd':h>0?'#fbf5e6':(r+c)%2?'#f3e6cf':'#efe0c6',{roughness:.9}));t.position.copy(p).setY(p.y-.03);t.userData.p3=[r,c];t.receiveShadow=true;g.add(t);P3.hits.push(t)}
+  const rug=new THREE.Mesh(new THREE.CircleGeometry(2.6,40),std('#b8a2d9',{roughness:1}));rug.rotation.x=-Math.PI/2;rug.position.set(1.2,Y+.004,2.2);g.add(rug);
+  const W=P3.C+.3,D=P3.R+.3,H=7,wall=(nx,nz)=>{const m=add(new THREE.BoxGeometry(nx?.15:W,H,nz?.15:D),'#f1d9cb',nx*W/2,H/2-.05,nz*D/2);m.userData.n=V(nx,0,nz);
+    const base=new THREE.Mesh(new THREE.BoxGeometry(nx?.04:W,.5,nz?.04:D),std('#b8a2d9'));base.position.set(-nx*.09,-H/2+.25,-nz*.09);m.add(base);P3.walls.push(m);return m};
+  const back=wall(0,-1),left=wall(-1,0);wall(1,0);wall(0,1);
+  // window (left wall), with warm light
+  const wz=-1.5,frame=new THREE.Mesh(new THREE.BoxGeometry(.1,3.8,3.4),std('#e99d56'));frame.position.set(.1,.3,wz);left.add(frame);
+  const pane=new THREE.Mesh(new THREE.PlaneGeometry(3,3.4),new THREE.MeshBasicMaterial({color:0xcfeaf5}));pane.rotation.y=Math.PI/2;pane.position.set(.16,.3,wz);left.add(pane);
+  [[0,0,3.4,.1],[0,0,.1,3]].forEach(([y,z,hh,ww])=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.08,hh,ww),std('#e99d56'));b.position.set(.18,.3+y,wz+z);left.add(b)});
+  const sill=new THREE.Mesh(new THREE.BoxGeometry(.5,.12,3.6),std('#fbf5e6'));sill.position.set(.3,-1.62,wz);left.add(sill);
+  const beam=new THREE.Mesh(new THREE.PlaneGeometry(3,7.5),new THREE.MeshBasicMaterial({color:0xfff1b8,transparent:true,opacity:.16,side:2,depthWrite:false}));beam.position.set(-P3.C/2+2.6,Y+1.9,wz);beam.rotation.set(0,0,-.92);beam.rotation.order='ZYX';g.add(beam);
+  const sunL=new THREE.PointLight(0xffe6b0,.28,16);sunL.position.set(-3.5,Y+4,-1.5);g.add(sunL);
+  // clock + shelf on the back wall
+  const ck=new THREE.Group();ck.position.set(1.6,1.6,.1);back.add(ck);const face=new THREE.Mesh(new THREE.CylinderGeometry(.75,.75,.1,36),std('#fff8e8'));face.rotation.x=Math.PI/2;ck.add(face);
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(.75,.08,10,40),std('#63b3c2'));ck.add(rim);[[.42,0,.07],[.6,Math.PI/2,.05]].forEach(([l,a,w])=>{const hnd=new THREE.Mesh(new THREE.BoxGeometry(w,l,.04),std('#3a2f24'));hnd.position.set(Math.sin(-a)*l/2,Math.cos(a)*l/2,.08);hnd.rotation.z=a;ck.add(hnd)});
+  const shelf=new THREE.Mesh(new THREE.BoxGeometry(2.6,.14,.6),std('#e48c77'));shelf.position.set(-2.4,1.2,.36);back.add(shelf);
+  [['#8bb86c',-.8,.5],['#e9c46e',-.45,.6],['#63b3c2',-.1,.45]].forEach(([c,x,hh])=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.28,hh,.4),std(c));b.position.set(-2.4+x,1.27+hh/2,.36);back.add(b)});
+  const star=new THREE.Mesh(new THREE.OctahedronGeometry(.26),std('#b197fc'));star.position.set(-1.6,1.55,.36);back.add(star);
+  // furniture
+  add(new THREE.BoxGeometry(3.9,1.5,.9),'#e3b17d',-2,.75,-3.5);[-3.3,-2,-.7].forEach(x=>add(new THREE.BoxGeometry(1.1,.5,.7),'#c98f5a',x,.45,-3.42));
+  add(new THREE.BoxGeometry(1.9,1.3,1.9),'#c98f5a',-4,.65,2);add(new THREE.BoxGeometry(2,.14,2),'#e3b17d',-4,1.36,2);
+  const pouf=add(new THREE.SphereGeometry(1,28,18),'#63b3c2',4,.5,-2);pouf.scale.set(1,.55,1);
+  const top=add(new THREE.CylinderGeometry(1,1,.24,48),'#f0c9a8',2,1.95,1.5);top.scale.set(2.25,1,1.75);add(new THREE.CylinderGeometry(.22,.3,1.85,16),'#e48c77',2,.92,1.5);add(new THREE.CylinderGeometry(.9,1,.12,28),'#e48c77',2,.06,1.5);
+  [[6,4,.7,['#3d7fd1']],[5,4,1.4,['#e5484d','#e9c46e']]].forEach(([r,c,h,cols])=>{cols.forEach((col,i)=>{const p=p3Pos(r,c,0);const b=new THREE.Mesh(new THREE.BoxGeometry(.94,h/cols.length-.04,.9),std(col));b.position.set(p.x,Y+(i+.5)*h/cols.length-.03,p.z);b.rotation.y=i*.12;g.add(b)})});
+  // the cube
+  const F=['#e48c77','#e99d56','#e2dbc9','#e9c46e','#8bb86c','#63b3c2'].map(c=>new THREE.MeshStandardMaterial({map:p3FaceTex(c),roughness:.5}));
+  const cb=new THREE.Mesh(new THREE.BoxGeometry(.86,.86,.86),F);cb.userData.p3cube=true;cb.castShadow=true;g.add(cb);P3.cubeM=cb;P3.hits.push(cb);cb.position.copy(p3Pos(P3.cube[0],P3.cube[1])).setY(Y+.43)}
+const p3Free=(r,c)=>r>=0&&r<P3.R&&c>=0&&c<P3.C&&P3.h[r][c]>=0&&!(P3.cube[0]===r&&P3.cube[1]===c);
+const p3Step=(a,b)=>p3Free(b[0],b[1])&&Math.abs(P3.h[a[0]][a[1]]-P3.h[b[0]][b[1]])<=.75;
+async function p3Walk(path){for(const[r,c]of path){const from=player.position.clone(),to=p3Pos(r,c).setY(P3.Y+P3.h[r][c]+.12),up=Math.abs(to.y-from.y)>.1;player.rotation.set(0,Math.atan2(c-P3.at[1],r-P3.at[0]),0);
+    await tween(up?.34:.2,k=>{player.position.lerpVectors(from,to,k);player.position.y+=Math.sin(k*Math.PI)*(up?.3:.1)});P3.at=[r,c]}}
+async function p3Go(r,c){if(busy||!p3Free(r,c))return;const key=p=>p[0]+','+p[1],prev=new Map([[key(P3.at),null]]),q=[P3.at];
+  for(let i=0;i<q.length;i++){const a=q[i];for(const[dr,dc]of[[0,1],[0,-1],[1,0],[-1,0]]){const b=[a[0]+dr,a[1]+dc];if(prev.has(key(b))||!p3Step(a,b))continue;prev.set(key(b),a);q.push(b)}}
+  if(!prev.has(r+','+c)){prSay('The explorer can\'t get there. Look for a way up or around.');return}const path=[];for(let cur=[r,c];prev.get(key(cur));cur=prev.get(key(cur)))path.unshift(cur);busy=true;await p3Walk(path);busy=false}
+async function p3Push(){if(busy)return;const dr=P3.cube[0]-P3.at[0],dc=P3.cube[1]-P3.at[1];if(Math.abs(dr)+Math.abs(dc)!==1||P3.h[P3.at[0]][P3.at[1]]!==P3.h[P3.cube[0]][P3.cube[1]]){prSay('Stand right next to the cube, then tap it to push.');return}
+  const to=[P3.cube[0]+dr,P3.cube[1]+dc],from=P3.cube.slice();if(!(to[0]>=0&&to[0]<P3.R&&to[1]>=0&&to[1]<P3.C)||P3.h[to[0]][to[1]]!==P3.h[from[0]][from[1]]){prSay('The cube won\'t go that way.');return}
+  busy=true;act();player.rotation.set(0,Math.atan2(dc,dr),0);const a=P3.cubeM.position.clone(),b=p3Pos(to[0],to[1]).setY(a.y),ax=dr?'x':'z',sg=dr?dr:-dc,r0=P3.cubeM.rotation[ax];
+  await tween(.45,k=>{P3.cubeM.position.lerpVectors(a,b,k);P3.cubeM.position.y=a.y+Math.sin(k*Math.PI)*.12;P3.cubeM.rotation[ax]=r0+sg*k*Math.PI/2});P3.cube=to;busy=false;await p3Walk([from])}
+function p3Click(e){const h=pick(e,P3.hits);if(!h)return;act();if(h.object.userData.p3cube)p3Push();else p3Go(...h.object.userData.p3)}
+function p3Key(k){if(busy)return;const w=camDir(k),dirs=[[-1,0,V(0,0,-1)],[1,0,V(0,0,1)],[0,1,V(1,0,0)],[0,-1,V(-1,0,0)]],d=dirs.reduce((a,b)=>b[2].dot(w)>a[2].dot(w)?b:a),to=[P3.at[0]+d[0],P3.at[1]+d[1]];
+  if(P3.cube[0]===to[0]&&P3.cube[1]===to[1])p3Push();else if(to[0]>=0&&to[0]<P3.R&&to[1]>=0&&to[1]<P3.C&&p3Step(P3.at,to)){busy=true;p3Walk([to]).then(()=>busy=false)}}
+function p3Frame(){const cp=cam.position;P3.walls.forEach(w=>{w.visible=w.userData.n.dot(V(cp.x,0,cp.z))<3.2})}
+function pr3Start(){if(room)clearRoom();const old=document.getElementById('prGame');if(old)old.remove();if(P3.g){scene.remove(P3.g);P3.g=null}P3.at=[7,3];P3.cube=[4,2];
+  where='playroom';cube.visible=false;document.body.classList.add('playroom-end','pr3');document.getElementById('endCard').classList.remove('on');pr3Build();
+  scene.attach(player);player.quaternion.identity();player.rotation.set(0,0,0);body.rotation.set(-Math.PI/2,0,0);player.position.copy(p3Pos(7,3)).setY(P3.Y+.12);
+  let hn=document.getElementById('prHint');if(!hn){hn=document.createElement('div');hn.id='prHint';document.body.appendChild(hn)}
+  az=-32;el=36;viewZoom=1;camSnap();prSay('Prototype · Tap the floor to walk (or WASD). Stand next to the cube and tap it to push. The books lead up to the table.');hud()}
 
 function ypWin(msg){const R=room;if(R.done)return;R.done=true;hud();setTimeout(()=>{if(room!==R)return;toast(msg||'SOLVED!');markSolved(R.e)},500)}
 function ypCheck(){const R=room;if(R.done)return;
@@ -2193,6 +2251,7 @@ async function useItem(item){act();if(busy)return;if(item.power)return usePower(
 let az=35,el=32,viewZoom=1;const camLook=V(0,0,0);
 function faceCamTo(n){if(Math.abs(n.y)>.5){el=n.y>0?55:-55}else{el=25;az=Math.atan2(n.x,n.z)*180/Math.PI+20}}
 function camGoal(){let tgt,d,e=el;
+  if(where==='playroom'&&P3.g){const dd=15*viewZoom*Math.max(1,1.1/cam.aspect),a=az*Math.PI/180,er=Math.max(12,Math.min(75,el))*Math.PI/180,tg=player.position.clone().lerp(V(0,P3.Y+1.2,0),.6);return{tgt:tg,pos:tg.clone().add(V(Math.sin(a)*Math.cos(er)*dd,Math.sin(er)*dd,Math.cos(a)*Math.cos(er)*dd))}}
   if(where==='house'){const dd=HOUSE_DIST*viewZoom*Math.max(1,1.15/cam.aspect),a=az*Math.PI/180,er=el*Math.PI/180,tg=house&&house.layout==='rows'?V(-3.4,1.4,0):V(0,0,0);return{tgt:tg,pos:tg.clone().add(V(Math.sin(a)*Math.cos(er)*dd,Math.sin(er)*dd,Math.cos(a)*Math.cos(er)*dd))}}
   if(where==='surface'){tgt=player.getWorldPosition(V(0,0,0)).multiplyScalar(.4);d=8.2}
   else if(where==='room'){
@@ -2225,7 +2284,7 @@ ren.domElement.addEventListener('pointermove',e=>{
   if(where==='surface'&&(d.button===2||d.button===0)&&d.st&&!painting&&d.moved&&!d.turned&&!turning&&!busy){const sw=new THREE.Vector2(e.clientX-d.x,e.clientY-d.y);if(sw.length()>=(d.touch?30:20)){const n=frame(d.st).N,P=d.pt,s0=toScreen(P);let best=null;AX.forEach(ax=>{if(Math.abs(ax.dot(n))>.5)return;const dd=toScreen(P.clone().add(ax.clone().cross(P).multiplyScalar(.3))).sub(s0),sc=dd.normalize().dot(sw.clone().normalize());if(!best||Math.abs(sc)>Math.abs(best.sc))best={ax,sc}});if(best&&Math.abs(best.sc)>.32){d.turned=true;act();const mv={ax:best.ax,idx:Math.round(d.st.cubie.position.dot(best.ax)/G),dir:Math.sign(best.sc)};myTurns.push(mv);turn(mv.ax,mv.idx,mv.dir).then(()=>{afterChange();hud()})}}return}
   if(d.moved&&!d.turned&&((where==='surface'&&(d.button===1||!d.st))||where!=='surface')){if(where==='room'&&room&&room.kind==='blueAlign'&&room.phase==='puzzle'&&!room.firstPerson){room.firstPerson=true;az=14;el=0}az-=(e.clientX-d.lx)*.35;const lo=where==='room'&&room&&room.kind==='blueAlign'&&room.phase==='puzzle'?-65:-80,hi=where==='room'&&room&&room.kind==='blueAlign'&&room.phase==='puzzle'?65:80;el=Math.max(lo,Math.min(hi,el+(e.clientY-d.ly)*.3))}d.lx=e.clientX;d.ly=e.clientY});
 const touchEnd=e=>{touchPts.delete(e.pointerId);if(touchPts.size<2)pinch0=null};ren.domElement.addEventListener('pointercancel',e=>{touchEnd(e);if(drag)clearTimeout(drag.timer);drag=null});
-ren.domElement.addEventListener('pointerup',e=>{touchEnd(e);const d=drag;drag=null;if(!d)return;clearTimeout(d.timer);if(where==='house'){if(!d.moved)houseClick(e);return}if(d.moved&&where==='room'&&room&&room.kind==='blueAlign')checkBlueAlignment();if(d.moved||d.held||busy||turning)return;
+ren.domElement.addEventListener('pointerup',e=>{touchEnd(e);const d=drag;drag=null;if(!d)return;clearTimeout(d.timer);if(where==='house'){if(!d.moved)houseClick(e);return}if(where==='playroom'){if(!d.moved&&P3.g)p3Click(e);return}if(d.moved&&where==='room'&&room&&room.kind==='blueAlign')checkBlueAlignment();if(d.moved||d.held||busy||turning)return;
   if(where==='surface'&&d.st){if(d.button===2)spinTile(d.st);else if(d.button===0){if(painting)paintTile(d.st);else if(d.st===on&&entAt(on)&&arrived)enterRoom();else walkTo(d.st)}}
   else if(where==='room'){
     if(room.kind==='sudoku6'&&room.phase==='puzzle'){const h=pick(e,[...room.cells,...room.bankWall,room.helpBack,room.helpSign]);if(h){const d=h.object.userData;d.sudokuHelp?sudokuRoomHelp():d.bankValue?wallNumberClick(d.bankValue):selectSudokuCell(d.r,d.c)}}
@@ -2236,7 +2295,7 @@ ren.domElement.addEventListener('pointerup',e=>{touchEnd(e);const d=drag;drag=nu
     else if(room.kind==='blueAlign'){if(room.phase==='traversal'){const h=pick(e,room.traversalHits);if(h){const d=h.object.userData.blueCell;walkBlueTraversal(d.r,d.c)}}else{const h=pick(e,room.sh.floor);if(h){const i=room.sh.floor.indexOf(h.object);stepBlueFloor(Math.floor(i/3),i%3)}}}
     else if(room.hits){const h=pick(e,room.hits);if(h)tapRoomThing(h.object)}else{const h=pick(e,room.sh.floor);if(h){const i=room.sh.floor.indexOf(h.object);tapRoomCell(Math.floor(i/3),i%3)}}}});
 ren.domElement.addEventListener('contextmenu',e=>e.preventDefault());
-ren.domElement.addEventListener('wheel',e=>{if(where!=='surface'&&where!=='house')return;e.preventDefault();viewZoom=Math.max(.52*(where==='house'?.6:1),Math.min(1.65,viewZoom*Math.exp(e.deltaY*.001)))},{passive:false});
+ren.domElement.addEventListener('wheel',e=>{if(where!=='surface'&&where!=='house'&&where!=='playroom')return;e.preventDefault();viewZoom=Math.max(.52*(where==='house'?.6:1),Math.min(1.65,viewZoom*Math.exp(e.deltaY*.001)))},{passive:false});
 addEventListener('keydown',e=>{const K={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'}[e.key];
   if(K){e.preventDefault();keyStep(K)}if((e.key===' '||e.key==='Enter')&&where==='room'&&room&&room.kind==='waterReveal'&&room.phase==='puzzle'){e.preventDefault();toggleWaterShell(rr,rc)}else if(e.key==='Enter'&&where==='surface'&&entAt(on))enterRoom();if(e.key.toLowerCase()==='r'&&where==='room'&&room&&room.kind==='solar'){e.preventDefault();solarRotate()}if(e.key==='Escape')leaveRooms()});
 
@@ -2344,7 +2403,7 @@ function toast(s,duration=2000){if(!s)return;const el=$('toast');el.innerHTML=s.
 
 // ================= loop =================
 const clock=new THREE.Clock();
-function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime,now=performance.now();player.visible=where!=='house'&&where!=='playroom'&&!(where==='room'&&room&&room.kind==='blueAlign'&&room.phase==='puzzle'&&room.firstPerson);if(window.CHAR){CHAR.item.visible=inv.length>0;CHAR.g.position.y=Math.abs(Math.sin(t*2.2))*.012}
+function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime,now=performance.now();player.visible=where!=='house'&&(where!=='playroom'||!!P3.g)&&!(where==='room'&&room&&room.kind==='blueAlign'&&room.phase==='puzzle'&&room.firstPerson);if(window.CHAR){CHAR.item.visible=inv.length>0;CHAR.g.position.y=Math.abs(Math.sin(t*2.2))*.012}
   stickers.forEach(s=>{if(s.black)s.cover.material.emissive.setRGB(.22+.18*Math.sin(t*4),.06+.05*Math.sin(t*4),0)});
   halo.position.z=.5+Math.sin(t*3)*.03;ENT.forEach((e,i)=>{if(!e.solved&&e.dot.userData.glow)e.dot.userData.glow.material.opacity=.18+.14*Math.sin(t*2+i);const icon=e.dot.userData.icon;if(icon&&icon.visible&&icon.parent){const q=new THREE.Quaternion();icon.parent.getWorldQuaternion(q);const normal=V(0,0,1).applyQuaternion(q),camUp=V(0,1,0).applyQuaternion(cam.quaternion),desired=camUp.clone().sub(normal.clone().multiplyScalar(camUp.dot(normal)));if(desired.lengthSq()>1e-5){desired.normalize().applyQuaternion(q.clone().invert());icon.rotation.set(0,0,Math.atan2(-desired.x,desired.y))}}});NUMBER_ORBS.forEach((o,i)=>{o.g.position.z=o.g.userData.baseZ+Math.sin(t*2.4+i)*.035;const p=o.g.getWorldPosition(V(0,0,0));o.sprite.visible=frame(o.st).N.dot(cam.position.clone().sub(p))>.02});if(beacon.visible){beacon.userData.fr.material.opacity=.6+.4*Math.sin(t*4);beacon.userData.col.material.opacity=.2+.15*Math.sin(t*4)}
   
@@ -2354,7 +2413,7 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.
   if(room&&room.kind==='blueAlign'&&!busy){if(room.phase==='puzzle')room.stars.forEach((s,i)=>s.scale.setScalar(.78+.22*Math.sin(t*(3.1+i%3*.35)+s.userData.twinkle)));room.ambientStars.forEach((s,i)=>s.scale.setScalar(.55+.45*Math.sin(t*(2.2+i%4*.27)+s.userData.twinkle)));if(room.starVoid)room.starVoid.underStars.forEach((s,i)=>s.scale.setScalar(.65+.35*Math.sin(t*(1.8+i%5*.21)+s.userData.twinkle)))}
   if(room&&room.kind==='blueAlign'&&!room.done&&room.phase==='puzzle')checkBlueAlignment();
   if(room&&room.kind==='core')room.holo.rotation.y=t*.4;if(room&&room.ring)room.ring.material.opacity=.55+.45*Math.sin(t*4);
-  if(where==='house')houseFrame();camUpdate(dt);ren.render(scene,cam)}
+  if(where==='house')houseFrame();if(where==='playroom'&&P3.g)p3Frame();camUpdate(dt);ren.render(scene,cam)}
 stickers.forEach(s=>s.homeW=worldExits(s));// remember how every tile is drawn on the finished cube
 var csResolve;var charReady=new Promise(r=>csResolve=r);
 scramble(20);queue.push({axis:AX[0],idx:9,dir:0,dur:0,res:()=>{log.length=log.length;standOn(startSticker());setTimeout(()=>started=true,50);faceCamTo(V(0,1,0));camSnap();jumbleTiles();makeEntrances();tuneStart();refreshGoal();hud();charReady.then(()=>setTimeout(()=>toast('Find a way to the glowing tile'),400))}});
@@ -2504,7 +2563,7 @@ function houseClick(ev){const r=ren.domElement.getBoundingClientRect();ndc.set((
   if(q.get('house')!=='1')return;const t=document.getElementById('title');if(t)t.style.display='none';csResolve();
   const go=()=>{if(!(ENT.length&&started&&where==='surface'&&!busy))return setTimeout(go,200);buildHouse()};setTimeout(go,400)})();
 (function(){const spec=new URLSearchParams(location.search).get('room');if(!spec)return;const t=document.getElementById('title');if(t)t.style.display='none';csResolve();
-  const go=()=>{if(!(ENT.length&&started&&where==='surface'&&!busy))return setTimeout(go,200);spec==='playroom'?startPlayroom():devOpenEntry(spec)};setTimeout(go,400)})();
+  const go=()=>{if(!(ENT.length&&started&&where==='surface'&&!busy))return setTimeout(go,200);spec==='playroom'?startPlayroom():spec==='playroom2d'?startPlayroom2D():devOpenEntry(spec)};setTimeout(go,400)})();
 document.getElementById('t-start').onclick=()=>{document.getElementById('title').classList.add('hide');setTimeout(()=>document.getElementById('title').style.display='none',460);csShow()};
 </script>
 </body>
