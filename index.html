@@ -2317,7 +2317,7 @@ function pr3Start(){if(room)clearRoom();const old=document.getElementById('prGam
   where='playroom';cube.visible=false;document.body.classList.add('playroom-end','pr3');document.getElementById('endCard').classList.remove('on');pr3Build();
   scene.attach(player);player.quaternion.identity();player.rotation.set(0,0,0);body.rotation.set(-Math.PI/2,0,0);player.position.copy(p3Pos(7,3)).setY(P3.Y+.12);
   let hn=document.getElementById('prHint');if(!hn){hn=document.createElement('div');hn.id='prHint';document.body.appendChild(hn)}
-  player.scale.setScalar(1.5);az=18;el=25;viewZoom=1;camSnap();let rb=document.getElementById('p3reset');if(!rb){rb=document.createElement('button');rb.id='p3reset';rb.textContent='↺ Cube back';rb.onclick=p3ResetCube;document.body.appendChild(rb)}let hb=document.getElementById('p3hint');if(!hb){hb=document.createElement('button');hb.id='p3hint';hb.textContent='💡 Hint';hb.onclick=p3Hint;document.body.appendChild(hb)}
+  az=18;el=25;viewZoom=1;camSnap();let rb=document.getElementById('p3reset');if(!rb){rb=document.createElement('button');rb.id='p3reset';rb.textContent='↺ Cube back';rb.onclick=p3ResetCube;document.body.appendChild(rb)}let hb=document.getElementById('p3hint');if(!hb){hb=document.createElement('button');hb.id='p3hint';hb.textContent='💡 Hint';hb.onclick=p3Hint;document.body.appendChild(hb)}
   prSay('The imagination is over, but the cube is still here. Find where it belongs. Tap things in the room, and push the cube.');hud()}
 
 function ypWin(msg){const R=room;if(R.done)return;R.done=true;hud();setTimeout(()=>{if(room!==R)return;toast(msg||'SOLVED!');markSolved(R.e)},500)}
@@ -2600,7 +2600,7 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.
   if(room&&room.kind==='blueAlign'&&!busy){if(room.phase==='puzzle')room.stars.forEach((s,i)=>s.scale.setScalar(.78+.22*Math.sin(t*(3.1+i%3*.35)+s.userData.twinkle)));room.ambientStars.forEach((s,i)=>s.scale.setScalar(.55+.45*Math.sin(t*(2.2+i%4*.27)+s.userData.twinkle)));if(room.starVoid)room.starVoid.underStars.forEach((s,i)=>s.scale.setScalar(.65+.35*Math.sin(t*(1.8+i%5*.21)+s.userData.twinkle)))}
   if(room&&room.kind==='blueAlign'&&!room.done&&room.phase==='puzzle')checkBlueAlignment();
   if(room&&room.kind==='core')room.holo.rotation.y=t*.4;if(room&&room.ring)room.ring.material.opacity=.55+.45*Math.sin(t*4);
-  if(where==='house')houseFrame();if(where==='playroom'&&P3.g)p3Frame();if(where==='room'||where==='house')softenRoom();camUpdate(dt);ren.render(scene,cam)}
+  if(where==='house')houseFrame();if(where==='playroom'&&P3.g)p3Frame();if(where==='room'||where==='house')softenRoom();{const want=where==='surface'?1.65:where==='playroom'?1.5:1;if(Math.abs(player.scale.x-want)>.005)player.scale.setScalar(player.scale.x+(want-player.scale.x)*.2)}camUpdate(dt);ren.render(scene,cam)}
 stickers.forEach(s=>s.homeW=worldExits(s));// remember how every tile is drawn on the finished cube
 var csResolve;var charReady=new Promise(r=>csResolve=r);
 scramble(20);queue.push({axis:AX[0],idx:9,dir:0,dur:0,res:()=>{log.length=log.length;standOn(startSticker());setTimeout(()=>started=true,50);faceCamTo(V(0,1,0));camSnap();jumbleTiles();makeEntrances();tuneStart();refreshGoal();hud();charReady.then(()=>setTimeout(()=>toast('Find a way to the glowing tile'),400))}});
