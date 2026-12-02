@@ -1,6 +1,5 @@
 # Trailer
 
-The 30 to 60 second AI trailer goes in this folder as an MP4 (for example `trailer/magic-cube-trailer.mp4`).
-If the file is too large for GitHub, put the link here instead.
+**[magic-cube-trailer.mp4](magic-cube-trailer.mp4)** (about 57 seconds)
 
-Trailer link: _to be added by the team_
+Every shot is real gameplay recorded from the game: the title, the cube, the first room of each colour, the last door, and the kaleidoscope ending. Music: Hammered Wood, composed by Ying-Ju Chen.
