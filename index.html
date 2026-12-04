@@ -239,6 +239,13 @@
   #tutCard .tt{flex:1}#tutCard .tt b{color:#b9561f;font-size:15px}#tutCard .tt p{margin:2px 0 0}#tutCard .tt p b{color:#4a3d2f;font-size:14px}#tutCard button{flex:none;border:0;background:transparent;color:#8a7a62;font:600 12.5px -apple-system,sans-serif;cursor:pointer;padding:6px}
   #t-continue{border:none;border-radius:999px;cursor:pointer;font:800 18px -apple-system,'Segoe UI',sans-serif;background:var(--acc);color:#fff;padding:13px 46px;box-shadow:0 6px 0 var(--accd),0 10px 30px rgba(232,116,58,.3);display:flex;flex-direction:column;align-items:center;line-height:1.15;margin-bottom:14px}#t-continue small{font:600 12px -apple-system,sans-serif;opacity:.9}
   #gest{display:none!important}
+  #p3prog{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:31;display:none;gap:8px;align-items:center;background:rgba(251,246,234,.9);border:2px solid #e2d6bd;border-radius:999px;padding:7px 12px;box-shadow:0 6px 18px rgba(107,90,69,.18)}
+  #p3prog.on{display:flex}
+  #p3prog .pp{display:flex;align-items:center;gap:6px;border-radius:999px;padding:5px 11px 5px 7px;border:2px dashed #d8c9aa;color:#a8977c;font:700 12.5px -apple-system,Segoe UI,sans-serif;transition:all .35s ease}
+  #p3prog .pp svg{width:20px;height:20px;display:block}
+  #p3prog .pp.ok{border:2px solid #e8743a;background:#fff3df;color:#4a3d2f}
+  #p3prog .pp.pop{animation:ppPop .5s ease}
+  @keyframes ppPop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
   #endCard{align-items:center!important;padding-bottom:0!important}
   #endCard .ec{background:rgba(251,246,234,.62)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-color:rgba(226,214,189,.8)!important;padding:26px 30px!important;width:min(440px,88vw)!important}
   #endCard .ec p{font-size:15.5px;margin:10px 0 16px!important}
@@ -2347,7 +2354,7 @@ function startPlayroom2D(){if(P3.g){scene.remove(P3.g);P3.g=null}{['p3reset','p3
 // ================= THE PLAYROOM IN 3D (prototype) · a tiny explorer in a giant room =================
 const P3={Y:-140,R:8,C:10,g:null,h:[],at:[7,3],cube:[5,2],hits:[],walls:[]};
 // ---- the playroom puzzle in 3D: clock (white) · stars (blue) · window film (yellow) · toy shadow (pink) · mirror (orange)
-const P3_STAND=[2,1],P3_MIRROR=[2,4],P3_RACK=[4,0],P3_SPOTS=[[4,1],[0,7],[4,4]],P3_HOMES=[[3,5],[3,7],[7,7]],P3_CLOCKT=[0,6],P3_CUBE0=[5,2];
+const P3_STAND=[2,1],P3_MIRROR=[2,4],P3_RACK=[4,0],P3_SPOTS=[[4,1],[0,7],[4,4]],P3_HOMES=[[3,5],[3,7],[7,7]],P3_CLOCKT=[0,6],P3_CUBE0=[4,2];
 const p3Target=()=>PR.t===1?-1:PR.m;
 const p3Eq=(a,r,c)=>a[0]===r&&a[1]===c;
 const p3Solid=(r,c)=>p3Eq(P3_STAND,r,c)||p3Eq(P3_MIRROR,r,c)||p3Eq(P3_RACK,r,c)||(P3.toys||[]).some(t=>t&&t.home>=0&&p3Eq(P3_HOMES[t.home],r,c));
@@ -2436,7 +2443,7 @@ function p3Hint(){if(PR.won||!P3.g)return;const tg=p3Target(),vis=prVisible(),on
   else if(tg!==only)h='Tap the mirror until the light lands on the only star you can still see.';
   else h='Everything is ready. Push the cube onto the lit star. Stand next to the cube and tap it.';prSay('💡 '+h)}
 function p3CubeStuck(){const[r,c]=P3.cube,ok=(a,b)=>a>=0&&a<P3.R&&b>=0&&b<P3.C&&P3.h[a][b]===P3.h[r][c]&&!p3Solid(a,b);return![[0,1],[0,-1],[1,0],[-1,0]].some(([dr,dc])=>ok(r-dr,c-dc)&&ok(r+dr,c+dc))}
-function p3ResetCube(){if(busy||PR.won||!P3.g)return;const to=p3Eq(P3_CUBE0,P3.at[0],P3.at[1])?[4,2]:P3_CUBE0;P3.cube=to.slice();P3.cubeM.rotation.set(0,0,0);P3.cubeM.position.copy(p3Pos(to[0],to[1])).setY(P3.Y+.43);prSay('The cube is back where it started.')}
+function p3ResetCube(){if(busy||PR.won||!P3.g)return;const to=p3Eq(P3_CUBE0,P3.at[0],P3.at[1])?[5,2]:P3_CUBE0;P3.cube=to.slice();P3.cubeM.rotation.set(0,0,0);P3.cubeM.position.copy(p3Pos(to[0],to[1])).setY(P3.Y+.43);prSay('The cube is back where it started.')}
 async function p3Win(){PR.won=true;busy=true;prSay('');SFX.play('magic');setTimeout(()=>{try{SFX.play('key')}catch(e){}},350);setTimeout(()=>{try{SFX.play('level')}catch(e){}},800);['p3reset','p3hint'].forEach(i=>{const x=document.getElementById(i);if(x)x.remove()});const cb=P3.cubeM,y0=cb.position.y;
   cb.material.forEach(m=>{m.transparent=true;m.emissive=new THREE.Color('#ffffff');m.emissiveMap=m.map;m.emissiveIntensity=0;m.roughness=.08;m.needsUpdate=true});
   await tween(1.6,k=>{cb.position.y=y0+k*2.9;cb.rotation.y=k*1.2;cb.scale.setScalar(1+k*.5);cb.material.forEach(m=>{m.opacity=1-k*.42;m.emissiveIntensity=k*.18})});
@@ -3254,6 +3261,10 @@ function playroomHelp(){const card=document.getElementById('howtoCard'),hc=card.
     `</div>`+(tip?`<p class="rh-tip">${tip}</p>`:'');
   hc.querySelector(':scope>b').textContent='The playroom';hc.classList.add('rh');hc.classList.remove('rhwide');hc.style.setProperty('--rc','#b9a3e3');hc.style.setProperty('--rk','#6d54a8');card.classList.add('open')}
 (function(){const ps=prSay;prSay=function(t){const r=ps.apply(this,arguments);try{if(where==='playroom'&&P3.g&&t&&!window.PL_QUIET&&!/^The imagination is over/.test(String(t))&&!/^(💡\s*)?(You (put|pick|picked|took|take|carry|are carrying|set|drop|dropped)|Put down|Picked up|Carrying)/i.test(String(t)))toast(String(t).replace(/^💡\s*/,''),4200)}catch(e){}return r}})();
+(function(){const el=document.createElement('div');el.id='p3prog';const ic={clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',shadow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 4.5 19.5 19h-15z"/></svg>',colour:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="15" rx="2.5"/><path d="M5 10h14"/></svg>',mirror:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="10" rx="5.5" ry="6.5"/><path d="M12 16.5V20M8.5 20h7"/></svg>'};
+el.innerHTML=[['clock','Time'],['shadow','Shadow'],['colour','Colour'],['mirror','Mirror']].map(([k,n])=>'<span class="pp" data-k="'+k+'">'+ic[k]+n+'</span>').join('');document.body.appendChild(el);let last='';
+window.p3ProgState=function(){const vis=prVisible(),one=vis.filter(Boolean).length===1,only=vis.indexOf(true);return{clock:PR.t===2,shadow:PR_TOYS[PR.toy].s===PR_STAR_SHAPE,colour:one,mirror:one&&p3Target()===only}};
+setInterval(()=>{try{const show=where==='playroom'&&!!P3.g&&!PR.won;el.classList.toggle('on',show);if(!show){last='';return}const st=p3ProgState(),key=JSON.stringify(st);try{let bm=P3.g.userData.beam;if(!bm){bm=new THREE.Mesh(new THREE.CylinderGeometry(.2,.34,3.4,20,1,true),new THREE.MeshBasicMaterial({color:0xfff2a8,transparent:true,opacity:.42,depthTest:false,depthWrite:false,side:2,blending:THREE.AdditiveBlending}));bm.renderOrder=50;P3.g.add(bm);P3.g.userData.beam=bm}const all=st.clock&&st.shadow&&st.colour&&st.mirror;bm.visible=all;if(all){const o=prVisible().indexOf(true),q=p3Pos(P3_SPOTS[o][0],P3_SPOTS[o][1],0);bm.position.set(q.x,P3.Y+1.7,q.z);bm.material.opacity=.3+.14*Math.sin(performance.now()/380)}}catch(e){}if(key===last)return;const was=last?JSON.parse(last):null;last=key;el.querySelectorAll('.pp').forEach(x=>{const k=x.dataset.k,ok=!!st[k];x.classList.toggle('ok',ok);if(ok&&was&&!was[k]){x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop');try{SFX.play('key')}catch(e){}}})}catch(e){}},250)})();
 setInterval(()=>{try{if(where==='playroom'&&P3.g&&!PR.won&&!busy&&!window.PL_SEEN){window.PL_SEEN=1;setTimeout(playroomHelp,900)}if(where!=='playroom')window.PL_SEEN=0}catch(e){}},500);
 function helpOpen(){if(where==='playroom'&&P3.g){playroomHelp();return}if(where==='room'&&room){roomHelpOpen(false);return}
   const hc=document.querySelector('#howtoCard .hc');hc.classList.remove('rh','rhwide');hc.querySelector(':scope>b').textContent='How to play';document.getElementById('howtoBody').innerHTML=helpHTML();document.getElementById('howtoCard').classList.add('open')}
